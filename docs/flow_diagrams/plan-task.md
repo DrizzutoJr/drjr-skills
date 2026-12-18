@@ -20,10 +20,11 @@ flowchart TD
         Code["Inspect affected code<br/>and implementation patterns"]
         Dependencies["Check external dependencies<br/>against compatibility docs"]
         External["Check configured sources for<br/>requirements and edge cases"]
+        Decisions["lookup-decision-records:<br/>Ask which prior choices constrain the Task"]
         Verification["Identify verification skills<br/>and gaps in coverage"]
     end
-    Dispatch --> Code & Dependencies & External & Verification
-    Code & Dependencies & External & Verification --> Findings["Synthesize findings and record<br/>what each source established"]
+    Dispatch --> Code & Dependencies & External & Verification & Decisions
+    Code & Dependencies & External & Verification & Decisions --> Findings["Synthesize findings and record<br/>what each source established"]
 
     Findings -->|Source inaccessible| Access["Report the gap and ask user<br/>how to proceed"]
     Findings -->|Conflicting evidence| Conflict["Show conflicting sources<br/>and ask user which applies"]
@@ -40,7 +41,8 @@ flowchart TD
     Draft --> Preview["Show the full Task and Jira fields. Ask for approval."]
     Preview -->|User requests changes| Draft
     Preview -->|User approves| Save["Publish: Create or update the Task in Jira"]
-    Save -->|Saved fields confirmed| Key["Return the linked Task key and title"]
+    Save -->|Saved fields confirmed| Record["create-decision-record: Ask before saving<br/>any new qualifying choice via an isolated writer"]
+    Record --> Key["Return the linked Task key and title"]
     Key -.->|Handoff only| Next(["Direct user to implement-task in a new session, then stop"])
 ```
 

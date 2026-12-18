@@ -44,4 +44,6 @@ The skill checks Jira for overlapping work first. It then investigates the affec
 
 Review the complete [Task draft](examples.md) and proposed Jira fields. Check that the acceptance criteria describe the result you want and that verification would demonstrate it. You can request changes before approving publication. The [Task template](template.md) shows what each section covers.
 
-After publication, keep the Jira key and start a **new session** for implementation. The planned `implement-task` skill will use that key to begin work.
+A [decision lookup](../lookup-decision-records/README.md) runs automatically during research. After publication, the planner asks separately before [recording a lasting choice](../create-decision-record/README.md). Declining leaves the published Task intact.
+
+Keep the Jira key and start a **new session** for implementation. The planned `implement-task` skill will use that key to begin work.

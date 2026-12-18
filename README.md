@@ -11,6 +11,12 @@ A shared collection of skills for Claude Code, Codex, and Pi that helps teams tu
 
 For example, deciding how all services should handle sign-in might need an Epic. Applying an agreed sign-in method to 100 services can still be one Task.
 
+## Decision records
+
+Keep the reasons behind important project choices close to the code. [Setup](skills/setup-drjr-skills/README.md#where-should-decisions-live) defaults to `docs/decisions` in the consuming repository, or you can choose another directory or an external store.
+
+No extra commands are needed. [Lookup](skills/lookup-decision-records/README.md) sends a focused question to an isolated subagent and returns a short, cited answer. [Creation](skills/create-decision-record/README.md) is reserved for lasting choices with meaningful trade-offs, not every issue. Planners ask first; unattended implementation records qualifying decisions automatically.
+
 ## Installation
 
 Install the whole package using **one** of the methods below. All three harnesses share the same `skills/` directory and its `_shared/` references.

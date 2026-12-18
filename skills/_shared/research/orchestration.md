@@ -10,7 +10,7 @@ Send only:
 
 - The instruction to read and follow that file, work read-only, return findings directly and never delegate.
 - A concrete objective, the facts or constraints necessary to interpret it, and what to look for.
-- The assigned locations (including the project root for local work), relevant guidance and just the access instructions needed for those sources.
+- The assigned locations (including the project root for local work), any excluded decision directory, relevant guidance and just the access instructions needed for those sources.
 
 Keep the parent skill, planning stage, requested issue type, full conversation and full configuration out of the assignment. Translate the research focus into factual questions. Don't pass secrets or raw transcripts. The investigator doesn't choose the workflow or decide requirements.
 
@@ -22,7 +22,9 @@ Dispatch one investigator to search the configured Jira project for duplicates, 
 
 ## Then: directed investigation
 
-Before the first requirements interview, always assign the current repository, including applicable verification skills and what they cover. The repository needs no registration. Evaluate each `Research Sources` entry in `docs/agents/drjr.md` yourself:
+After Jira discovery and before the first requirements interview, automatically run [lookup-decision-records](../../lookup-decision-records/SKILL.md) in parallel with repository research. Ask which prior choices constrain the specific change and why. Use this helper again for new decision questions. Its dedicated researcher replaces the generic investigator for records. Give ordinary investigators the store location as an exclusion, even within a larger source.
+
+Always assign the current repository, including applicable verification skills and what they cover. The repository needs no registration. Evaluate each `Research Sources` entry in `docs/agents/drjr.md` yourself:
 
 - Honor `Research when` conditions, including mandatory ones. Use each `Description` to assess relevance. Favor investigating plausible connections. Skip unrelated material.
 - For selected entries, pair `Location` and relevant `Guidance` with the system directions named by `Access`. Don't send the selection rules to investigators. Web access permits configured resources and direct supporting references, not general search.

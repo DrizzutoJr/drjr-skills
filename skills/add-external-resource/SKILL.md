@@ -12,7 +12,7 @@ description: >-
 - **During setup:** A yes to the setup prompt authorizes one registration. Reuse the details already supplied. Return the result to setup after this resource, including a duplicate, skipped resource or declined change. Setup owns the next prompt; don't offer the same resource again or restart setup.
 - **Mention during another task:** Finish the user's task and deliver the result first. Don't interrupt the work, expand its research scope or fetch anything just for registration. Then offer to add the user-mentioned resource: “Would you like me to add #platform-engineering to this repository's research sources for future planning?” Wait for an affirmative answer. If declined or unanswered, stop without checking access or writing. Don't repeat a declined offer.
 
-Offer only for resources the user supplied or discussed, not links discovered by a tool or investigator. Skip known registrations, the current repository and ordinary Jira planning targets. For several candidates, ask once which to add and proceed only with those selected.
+Offer only for resources the user supplied or discussed, not links discovered by a tool or investigator. Skip known registrations, the current repository, ordinary Jira planning targets and decision stores. For a request to register a decision store, point to `setup-drjr-skills` instead of fetching or registering it. Exclude decision directories when checking a broader source. For several candidates, ask once which to add and proceed only with those selected.
 
 ## Register the resource
 

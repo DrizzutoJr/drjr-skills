@@ -20,10 +20,11 @@ flowchart TD
         Code["Explore repository code<br/>and current capabilities"]
         Dependencies["Review external dependencies<br/>and documented constraints"]
         External["Check configured sources for<br/>stakeholder needs and prior decisions"]
+        Decisions["lookup-decision-records:<br/>Ask which prior choices constrain the Epic"]
         Verification["Identify verification skills<br/>and the outcomes they cover"]
     end
-    Dispatch --> Code & Dependencies & External & Verification
-    Code & Dependencies & External & Verification --> Findings["Synthesize findings and record<br/>what each source established"]
+    Dispatch --> Code & Dependencies & External & Verification & Decisions
+    Code & Dependencies & External & Verification & Decisions --> Findings["Synthesize findings and record<br/>what each source established"]
 
     Findings -->|Source inaccessible| Access["Report the gap and ask user<br/>how to proceed"]
     Findings -->|Conflicting evidence| Conflict["Show conflicting sources<br/>and ask user which applies"]
@@ -40,7 +41,8 @@ flowchart TD
     Draft --> Preview["Show the full Epic and Jira fields. Ask for approval."]
     Preview -->|User requests changes| Draft
     Preview -->|User approves| Save["Publish: Create or update the Epic in Jira"]
-    Save -->|Saved fields confirmed| Key["Return the linked Epic key and title"]
+    Save -->|Saved fields confirmed| Record["create-decision-record: Ask before saving<br/>any new qualifying choice via an isolated writer"]
+    Record --> Key["Return the linked Epic key and title"]
     Key -.->|Handoff only| Next(["Direct user to create-epic-spec in a new session, then stop"])
 ```
 

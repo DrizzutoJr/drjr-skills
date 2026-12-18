@@ -45,4 +45,6 @@ The skill checks Jira for overlapping work first. It then investigates current c
 
 Review the complete [Epic draft](examples.md) and proposed Jira fields. You can request changes before approving publication. The [Epic template](template.md) shows what each section covers.
 
-After publication, keep the Jira key and start a **new session** for the specification. The planned `create-epic-spec` skill will use that key to begin the design conversation.
+A [decision lookup](../lookup-decision-records/README.md) runs automatically during research. After publication, the planner asks separately before [recording a lasting choice](../create-decision-record/README.md). Declining leaves the published Epic intact.
+
+Keep the Jira key and start a **new session** for the specification. The planned `create-epic-spec` skill will use that key to begin the design conversation.

@@ -1,6 +1,6 @@
 # Plan one Jira issue
 
-Work read-only until the user approves the complete issue under the publication procedure. Don't implement work, write a spec, edit project files, create verification skills or run verification during planning.
+Work read-only until the user approves the complete issue under the publication procedure. Don't implement work, write a spec, create verification skills or run verification. The only project file write allowed is a separately approved decision record after confirmed Jira publication.
 
 If the user mentioned an additional external resource, defer any `add-external-resource` offer until after delivering the planning result. Registration is a separate task, not part of planning.
 
@@ -30,7 +30,7 @@ If Jira is temporarily unavailable or discovery incomplete, notify the user and 
 
 An Epic and a Task are independent. Never decompose an Epic into Tasks, suggest a parent or change relationships. Flag unrelated outcomes, but don't split cohesive work: one decision repeated across 100 services can be a Task, while a small design change can warrant an Epic.
 
-If the other workflow better fits the review needed, explain why and let the user decide. If they switch, stop without writing. Give the other planning skill's explicit command and a paste-ready prompt with the goal, facts, decisions, boundaries, sources, open questions and Jira references. Mark wrong-type issues as background only. Never invoke another skill automatically during planning.
+If the other workflow better fits the review needed, explain why and let the user decide. If they switch, stop without writing. Give the other planning skill's explicit command and a paste-ready prompt with the goal, facts, decisions, boundaries, sources, open questions and Jira references. Mark wrong-type issues as background only. Never invoke another planning or downstream workflow automatically. The decision record helpers run automatically within this workflow.
 
 ## What to carry into the draft
 

@@ -26,6 +26,18 @@ To change an existing setup, describe just the change:
 example-org instead of the CLI. Keep the same project and sources.
 ```
 
+## Where should decisions live?
+
+Setup asks where you keep decision records. Accept `docs/decisions` in this repository, choose another local directory, or identify an external store. For example:
+
+```text
+Use example-org/engineering on GitHub, directory decisions/identity on main.
+Read through the configured GitHub connector. New records must go through
+pull requests against main, never direct updates.
+```
+
+Setup saves the location and access directions in `## Decision Records`, not as a general research source. It adds instructions to `AGENTS.md` to delegate record access. It doesn't open, create or move records. If you haven't configured a store, existing installations use `docs/decisions`. An inaccessible external store never causes a local copy to be created.
+
 ## What happens next
 
 [View the setup-drjr-skills workflow diagram](../../docs/flow_diagrams/setup-drjr-skills.md)

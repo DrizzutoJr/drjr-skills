@@ -11,10 +11,10 @@ Create or refine a self-contained Jira Task that `implement-task` can implement 
 Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval.
 
 1. **Start:** Follow [prerequisite and target checks](../_shared/planning.md) for **Task**. Once the user's goal is clear, flag `plan-epic` if the team needs to agree on the approach first. Leave the choice to the user.
-2. **Research:** [Coordinate isolated investigators](../_shared/research/orchestration.md). Complete Jira discovery and resolve overlap first. Then keep research fast and focused on the affected behavior, implementation patterns, constraints, dependencies, edge cases and verification coverage needed to establish acceptance criteria.
+2. **Research:** [Coordinate isolated investigators](../_shared/research/orchestration.md). Complete Jira discovery and resolve overlap first. Then automatically use `lookup-decision-records` as directed there and keep research focused on the affected behavior, implementation patterns, constraints, dependencies, edge cases and verification coverage needed to establish acceptance criteria.
 3. **Agree:** Apply the readiness test privately. Only if decisions remain, use the [interview method](../_shared/grilling.md). Delegate new research as needed.
 4. **Draft:** Once acceptance criteria are clear, [plan verification](../_shared/verification.md) and fill the [Task template](template.md). Consult [examples](examples.md) only if the level of detail is unclear. For draft-only work, show the issue in chat and stop.
-5. **Publish:** After checks pass and the draft is ready, follow [metadata, approval and publication](../_shared/publication.md) with `drjr-skills:task`. Hand off to `implement-task` in a new session.
+5. **Publish:** After checks pass and the draft is ready, follow [publication and decision recording](../_shared/publication.md) with `drjr-skills:task`. Ask before creating any qualifying record. Hand off to `implement-task` in a new session.
 
 ## Ready for implementation
 
