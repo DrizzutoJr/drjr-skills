@@ -11,13 +11,46 @@ Two explicitly invoked skills are available. Choose by the review the work needs
 
 Before using either skill, [configure the repository](#configure-the-repository) you want to plan for. This package supplies instructions, not external system access.
 
-Invoke a skill with an idea to create an issue or a Jira key or URL to refine one. For example:
+Use the command for your harness. The examples below use Claude Code syntax.
 
-- Claude Code: `/drjr:plan-epic Centralize employee sign-in` or `/drjr:plan-task HOM-123`
-- Codex: `$drjr:plan-epic Centralize employee sign-in` or `$drjr:plan-task HOM-123`
-- Pi: `/skill:plan-epic Centralize employee sign-in` or `/skill:plan-task HOM-123`
+- Claude Code: `/drjr:plan-epic` or `/drjr:plan-task`
+- Codex: `$drjr:plan-epic` or `$drjr:plan-task`
+- Pi: `/skill:plan-epic` or `/skill:plan-task`
 
-Both skills search for overlapping work, resolve open questions and show the full issue for approval before writing. Only issues in Jira's **To Do** category are editable. Start the next stage in a fresh session with the published key. `setup-drjr-skills`, `create-epic-spec` and the implementation skills are still planned.
+### Start a new issue
+
+**Describe the work, not the ticket.** Explain what you want to accomplish, why it matters and any constraints you already know. You don't need a title, a template or all the answers.
+
+```text
+/drjr:plan-epic We need employees to sign in with their company username
+and password. After their first successful sign-in, create an application
+account if they don't already have one. Today an administrator has to
+set up each account by hand, which delays onboarding.
+```
+
+```text
+/drjr:plan-task We keep development logs for 30 days, but engineers often
+need logs from the previous release to investigate regressions. Increase
+retention to 90 days in development. Leave staging and production alone.
+```
+
+### Refine an existing issue
+
+**A Jira key or URL is enough.** You can add context, but you don't have to.
+
+```text
+/drjr:plan-epic HOM-123
+```
+
+```text
+/drjr:plan-task https://example.atlassian.net/browse/HOM-456
+```
+
+The skill reads the issue and relevant comments first. If you provide only the reference, it summarizes its understanding and asks what you'd like to add, change or clarify. For example:
+
+> HOM-456 proposes keeping development logs for 90 days. Should that include audit logs, or only application logs?
+
+Both skills check for overlapping work and show the complete proposed issue for approval before writing. Only issues in Jira's **To Do** category are editable. Start the next stage in a fresh session with the published key. `setup-drjr-skills`, `create-epic-spec` and the implementation skills are still planned.
 
 ## Configure the repository
 
