@@ -1,0 +1,12 @@
+{
+  "name": "drjr",
+  "interface": { "displayName": "DRJR" },
+  "plugins": [
+    {
+      "name": "drjr-skills",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}
