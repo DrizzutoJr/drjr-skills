@@ -4,7 +4,7 @@
 
 Identify the root of the repository where the user will **plan work**. If ambiguous, ask. Read its agent instructions and any existing `docs/agents/drjr.md`. Resolve paths from that root, not from the installed skill. Keep configuration edits and local storage inside the repository. An external decision store is a reference, not a setup write target.
 
-Use the user's request and existing project instructions to fill in known facts. Ask only for missing details and decisions. Record approved access methods, not credentials, signed URLs or private source contents. Setup records directions without contacting services. `add-external-resource` may verify read access to the specific resource the user agreed to register. Neither workflow installs tools, changes permissions or runs broader research.
+Use the user's request and existing project instructions to fill in known facts. Ask only for missing details and decisions. Record approved access methods, not credentials, signed URLs or private source contents. Setup records directions without contacting services. `add-external-resource` may verify read access to the specific resource the user agreed to register. Neither workflow installs connectors, changes repository settings or runs broader research. Setup's optional GitHub workflow is a separate local file edit after resource registration.
 
 ## Project and systems
 

@@ -48,4 +48,14 @@ Once the configuration is saved or already complete, setup asks:
 
 > Do you have any external resources to add?
 
-Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource and checks access to it. Setup asks again after each registration, duplicate or skip. Say “No more resources” to finish and get a summary. Preview-only requests skip this step.
+Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource and checks access to it. Setup asks again after each registration, duplicate or skip. Say “No more resources” to continue. Preview-only requests skip registration and installation.
+
+## Optional GitHub workflow
+
+If this repository stores the decisions and uses GitHub, setup finishes by asking:
+
+> Would you like me to install the GitHub Actions workflow for decision numbering in this repository? Choose **auto-fix** (commits safe renames to eligible PR branches), **check-only** (reports conflicts without writing), or **skip**.
+
+Setup uses your configured directory, copies the workflow and Python script into `.github/`, and asks before changing existing files. It skips a matching installation. It doesn't commit, push or change repository settings. After merging the files, [configure the required check](../../github/decision-records/README.md#protect-against-concurrent-merges) to catch concurrent merges.
+
+If another repository stores the decisions, [install the workflow there](../../github/decision-records/README.md#install) instead. Skipping installation doesn't affect the rest of setup.

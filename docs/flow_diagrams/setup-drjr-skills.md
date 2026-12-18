@@ -30,7 +30,12 @@ flowchart TD
     Save -->|Verified| More{"Ask: Any external<br/>resources to add?"}
     More -->|Yes| Add["Run add-external-resource<br/>for one resource"]
     Add -->|Return to setup| More
-    More -->|No more resources| Done(["Summarize setup, sources added<br/>and remaining prerequisites"])
+    More -->|No more resources| Local{"Local GitHub decision store<br/>without a matching installation?"}
+    Local -->|Yes| Offer{"Install decision numbering?"}
+    Local -->|No| Done
+    Offer -->|Skip| Done
+    Offer -->|Auto-fix or check-only| Install["Prepare workflow and script<br/>Ask before changing existing files"]
+    Install --> Done(["Summarize setup, sources, workflow<br/>outcome and remaining prerequisites"])
 ```
 
 **Repository instruction:** Create `AGENTS.md` if missing. Preserve unrelated instructions and reuse equivalent rules. A missing rule needs approval even if `docs/agents/drjr.md` is already complete.
@@ -39,6 +44,8 @@ flowchart TD
 
 **Readiness:** Require one Jira project, instructions for all four systems and one decision store. Setup doesn't open or migrate records. A source list is optional. Pause on unanswered questions rather than saving a partial configuration. Missing or unknown isolated subagent support blocks planning, not saving the file.
 
-**Resource loop:** Once the base configuration is verified or already complete, ask whether the user has any external resources to add. For each yes, run [add-external-resource](add-external-resource.md) for one resource, then ask again. Reuse any details the user already provided. A duplicate or skipped resource returns to the same prompt. Wait for an answer; finish only when the user says there are no more resources. Preview-only requests never enter the loop.
+**Resource loop:** Once the base configuration is verified or already complete, ask whether the user has any external resources to add. For each yes, run [add-external-resource](add-external-resource.md) for one resource, then ask again. Reuse any details the user already provided. A duplicate or skipped resource returns to the same prompt. Wait for an answer; proceed to the workflow offer only when the user says there are no more resources. Preview-only requests skip both steps.
+
+**Optional workflow:** [Install the numbering workflow](../../skills/setup-drjr-skills/install-numbering.md) only in the repository holding the decisions. For external GitHub stores, provide the installation guide instead. Leave commits and repository settings to the user.
 
 **Access:** Setup records instructions, not credentials. Only `add-external-resource` checks access to the selected resource.

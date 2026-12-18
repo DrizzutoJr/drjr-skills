@@ -17,6 +17,8 @@ Keep the reasons behind important project choices close to the code. [Setup](ski
 
 No extra commands are needed. [Lookup](skills/lookup-decision-records/README.md) sends a focused question to an isolated subagent and returns a short, cited answer. [Creation](skills/create-decision-record/README.md) is reserved for lasting choices with meaningful trade-offs, not every issue. Planners ask first; unattended implementation records qualifying decisions automatically.
 
+For teams working on parallel branches, the optional [GitHub workflow](github/decision-records/README.md) checks or fixes duplicate decision numbers on pull requests. Setup offers to install it at the end when decisions live in the current repository. For a shared external store, install it in the repository that holds the records.
+
 ## Installation
 
 Install the whole package using **one** of the methods below. All three harnesses share the same `skills/` directory and its `_shared/` references.

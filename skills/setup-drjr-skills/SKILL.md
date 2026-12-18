@@ -1,6 +1,6 @@
 ---
 name: setup-drjr-skills
-description: Configure Jira planning and decision record storage, then offer to register external research sources one at a time. Explicit invocation only.
+description: Configure Jira planning and decision storage, register research sources, then offer the optional GitHub numbering workflow. Explicit invocation only.
 disable-model-invocation: true
 ---
 
@@ -27,4 +27,18 @@ Ask **“Do you have any external resources to add?”** and wait for the answer
 
 - **Yes:** Run [add-external-resource](../add-external-resource/SKILL.md) for one resource in this session. Reuse the user's details and any confirmed access. If the user named several, handle one at a time. Don't ask for permission twice.
 - **After each resource:** Return to the same question, including after a duplicate, declined update or skipped resource. If registration is waiting for information or restored access, let the user resolve it or skip that resource before continuing.
-- **No more resources:** Summarize both file paths, confirmed changes, sources added and any remaining planning prerequisites. Silence isn't a no.
+- **No more resources:** Continue to the workflow offer only when the user says they're done. Silence isn't a no.
+
+## Offer the GitHub workflow last
+
+For a **local decision store**, check local repository metadata and the two `.github/` destinations in the [installation steps](install-numbering.md). If eligible, name the configured directory and ask once:
+
+> Would you like me to install the GitHub Actions workflow for decision numbering in this repository? Choose **auto-fix** (commits safe renames to eligible PR branches), **check-only** (reports conflicts without writing), or **skip**.
+
+Wait for a choice. A plain yes needs a mode. Honor an explicit choice already given. Skip the offer if the repository doesn't use GitHub or the workflow is already installed and configured for this store. For an **external store**, don't install here or edit another repository. For an external GitHub repository, point to the [installation guide](../../github/decision-records/README.md#install) for that repository.
+
+On acceptance, follow those installation steps. Skipping or a failed installation doesn't undo setup.
+
+## Finish
+
+Summarize the configuration paths, confirmed changes, sources added, workflow outcome and any remaining prerequisites. Distinguish local workflow files from an active GitHub check.
