@@ -1,0 +1,54 @@
+# Configure a consuming repository
+
+## Locate the file
+
+Identify the root of the repository where the user will **plan work**. If ambiguous, ask. Read its agent instructions and any existing `docs/agents/drjr.md`. Resolve paths from that root, not from the installed skill. Stop if a target points outside the repository.
+
+Use the user's request and existing project instructions to fill in known facts. Ask only for missing details and decisions. Record approved access methods, not credentials, signed URLs or private source contents. Setup records directions without contacting services. `add-external-resource` may verify read access to the specific resource the user agreed to register. Neither workflow installs tools, changes permissions or runs broader research.
+
+## Project and systems
+
+Use this structure for a new file. Replace every placeholder. An empty `Research Sources` section is valid.
+
+```markdown
+# Project
+
+Jira project: <key>
+
+## External Systems
+
+- **Slack:** <how to access the intended workspace>
+- **GitHub:** <how to access the intended organization or repositories>
+- **Jira:** <how to access the intended Jira site>
+- **Web:** <how to read authorized URLs>
+
+## Research Sources
+```
+
+Require exactly one Jira project key and usable directions for **all four systems**, even if no sources use them yet. A project can span repositories. Name the approved tool or method and enough context to select the right account or instance. A tool's availability alone doesn't establish authorization.
+
+## Research source
+
+Each resource is one entry under `## Research Sources`:
+
+```markdown
+### <unique descriptive name>
+
+- **Location:** <specific channel, repository, Jira reference or stable URL>
+- **Access:** <system name from External Systems>
+- **Description:** <what evidence this source provides>
+- **Research when:** <which work requires consulting it>
+- **Guidance:** <optional instructions for interpreting the evidence>
+```
+
+- Reuse the system name exactly, not its access instructions. For example, a GitHub repository URL can use `GitHub` rather than `Web`. Clarify ambiguous locations or access methods.
+- Preserve the user's selection rule, including differences between Epics and Tasks. Ask if unclear; don't turn “for identity changes” into “always.” Omit `Guidance` unless useful. Guidance can't expand access or override planning rules.
+- The local repository and initial Jira project search are automatic. Register only additional, bounded locations. Web access allows specified resources and authorized supporting references, not general search.
+- Compare names and locations, including equivalent URLs and aliases. Skip an identical registration. If the same source has a different rule or a name already identifies another location, resolve the conflict with the user before proposing an edit. Preserve distinct scopes such as a single thread versus a whole channel.
+
+## Review and save
+
+1. Check that the proposed configuration meets the project and system requirements and each new or changed source is complete. Preserve unrelated text, formatting, sources and local edits. If nothing needs changing, skip the write and return to the calling workflow. An unchanged base configuration still leads to setup's resource loop unless the request is preview-only.
+2. Show each proposed path and file or diff for preview-only requests, setup and updates to existing entries. Stop after a preview-only request. For setup, present `docs/agents/drjr.md` and the root `AGENTS.md` together, marking unchanged files. Wait for explicit approval of the full proposal, repeating if revised. If declined, leave all files unchanged. For a new entry via `add-external-resource`, the direct request or accepted offer authorizes that addition; no second confirmation is needed.
+3. Recheck the target files before writing. Reconcile concurrent edits and skip additions already present. Get fresh approval if the intended edit changes. Apply only approved changes. For setup, verify `docs/agents/drjr.md` before adding its instruction to `AGENTS.md`. Create missing parent directories as needed. `add-external-resource` edits only `docs/agents/drjr.md`.
+4. Re-read the results and compare them with the proposal. Report confirmed changes by path. If a write fails or can't be verified, stop and distinguish completed changes from outstanding work.

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Set Up drjr-skills"
+  short_description: "Configure Jira and research access for a repository"
+policy:
+  allow_implicit_invocation: false

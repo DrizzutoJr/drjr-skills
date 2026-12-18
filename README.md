@@ -13,7 +13,9 @@ For example, deciding how all services should handle sign-in might need an Epic.
 
 ## Installation
 
-Install the whole package using **one** of the methods below, then [configure the repository](docs/configuration.md) where you'll use the skills. All three harnesses share the same `skills/` directory and its `_shared/` references.
+Install the whole package using **one** of the methods below. All three harnesses share the same `skills/` directory and its `_shared/` references.
+
+Then open the repository where you'll plan work and run [`setup-drjr-skills`](skills/setup-drjr-skills/README.md). Setup offers to run [`add-external-resource`](skills/add-external-resource/README.md) for each source you want to register. You can also run it directly or mention a resource during a task. The agent finishes the task before offering to register it for future research. See [repository configuration](docs/configuration.md) for the prerequisites and an example.
 
 ### Install from a local checkout
 

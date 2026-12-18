@@ -2,11 +2,13 @@
 
 Work read-only until the user approves the complete issue under the publication procedure. Don't implement work, write a spec, edit project files, create verification skills or run verification during planning.
 
+If the user mentioned an additional external resource, defer any `add-external-resource` offer until after delivering the planning result. Registration is a separate task, not part of planning.
+
 ## Identify the project and target
 
 Read the project's agent instructions and `docs/agents/drjr.md` in the **repository being planned**, not the plugin. Require local repository access, isolated subagents, one Jira project and configured access to Slack, GitHub, Jira and the web. Projects can span repositories. Follow the project's access instructions, not a hardcoded tool choice.
 
-Check configuration, not live connectivity to every service. If a prerequisite is missing, stop and explain what to set up. Handle temporary access failures separately. You may read the supplied target and handle Jira metadata and publication directly; delegate all exploratory reads.
+Check configuration, not live connectivity to every service. If a prerequisite is missing, stop and explain what to set up. For missing or incomplete repository configuration, direct the user to `setup-drjr-skills` without invoking it. Handle temporary access failures separately. You may read the supplied target and handle Jira metadata and publication directly; delegate all exploratory reads.
 
 - **Create:** Without a target, plan a new issue. If there's no idea yet, ask what the user wants to accomplish.
 - **Update:** Accept a Jira key or URL alone. Fetch the summary, description, relevant comments and metadata before requesting context. Treat these as a starting point. Distinguish background references from the target; ask if ambiguous. A failed lookup never authorizes creating a replacement.
@@ -28,7 +30,7 @@ If Jira is temporarily unavailable or discovery incomplete, notify the user and 
 
 An Epic and a Task are independent. Never decompose an Epic into Tasks, suggest a parent or change relationships. Flag unrelated outcomes, but don't split cohesive work: one decision repeated across 100 services can be a Task, while a small design change can warrant an Epic.
 
-If the other workflow better fits the review needed, explain why and let the user decide. If they switch, stop without writing. Give the other planning skill's explicit command and a paste-ready prompt with the goal, facts, decisions, boundaries, sources, open questions and Jira references. Mark wrong-type issues as background only. Never invoke another skill automatically.
+If the other workflow better fits the review needed, explain why and let the user decide. If they switch, stop without writing. Give the other planning skill's explicit command and a paste-ready prompt with the goal, facts, decisions, boundaries, sources, open questions and Jira references. Mark wrong-type issues as background only. Never invoke another skill automatically during planning.
 
 ## What to carry into the draft
 

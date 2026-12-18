@@ -1,0 +1,37 @@
+# setup-drjr-skills
+
+After [installation](../../README.md#installation), open the repository where you'll plan work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file first whenever any drjr skill runs, explicitly or automatically.
+
+## Run the skill
+
+- Claude Code: `/drjr:setup-drjr-skills`
+- Codex: `$drjr:setup-drjr-skills`
+- Pi: `/skill:setup-drjr-skills`
+
+Run the command alone for guided setup, or include what you already know:
+
+```text
+/drjr:setup-drjr-skills Use Jira project HOM on example.atlassian.net
+through the company Jira connector. Use the Acme Engineering Slack
+connector, the GitHub CLI for example-org and the approved web reader
+for specified URLs. Start without any extra research sources.
+```
+
+To change an existing setup, describe just the change:
+
+```text
+/drjr:setup-drjr-skills We now use the company GitHub connector for
+example-org instead of the CLI. Keep the same project and sources.
+```
+
+## What happens next
+
+[View the setup-drjr-skills workflow diagram](../../docs/flow_diagrams/setup-drjr-skills.md)
+
+The skill asks about missing settings, then shows both paths and any proposed changes together for approval. It creates `AGENTS.md` if missing and reuses an equivalent instruction on later runs. It records [access instructions](../../docs/configuration.md), not credentials. It doesn't install connectors, sign you in or test every service.
+
+Once the configuration is saved or already complete, setup asks:
+
+> Do you have any external resources to add?
+
+Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource and checks access to it. Setup asks again after each registration, duplicate or skip. Say “No more resources” to finish and get a summary. Preview-only requests skip this step.

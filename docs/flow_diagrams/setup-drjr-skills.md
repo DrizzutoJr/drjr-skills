@@ -1,0 +1,43 @@
+# setup-drjr-skills workflow
+
+Run [setup-drjr-skills](../../skills/setup-drjr-skills/SKILL.md) explicitly to create or update `docs/agents/drjr.md` and the root `AGENTS.md` in the repository where you'll plan work. See the [usage guide](../../skills/setup-drjr-skills/README.md) for examples.
+
+```mermaid
+flowchart TD
+    Start(["Run setup-drjr-skills"]) --> Inspect["Read the repository instructions<br/>Check isolated subagent support"]
+    Inspect --> Config{"Does drjr.md exist?"}
+    Config -->|No| New["Start a new configuration"]
+    Config -->|Yes| Existing["Preserve settings and sources<br/>Identify gaps and conflicts"]
+    New --> Project["Establish one Jira project key"]
+    Existing --> Project
+    Project --> Systems["Collect access instructions for<br/>Slack, GitHub, Jira and the web"]
+    Systems --> Sources["Keep existing research sources<br/>or start with an empty list"]
+
+    Sources --> Rule["Ensure root AGENTS.md directs every<br/>drjr skill to read docs/agents/drjr.md first"]
+    Rule --> Ready{"Both files ready?"}
+    Ready -->|No| Ask["Ask only for missing details<br/>or unresolved decisions"]
+    Ask -->|User answers| Ready
+    Ready -->|No changes needed| More
+    Ready -->|Ready to create or update| Preview["Show both paths and<br/>proposed changes together"]
+    Preview -->|Preview only or declined| Stop(["Stop without writing"])
+    Preview -->|User requests changes| Revise["Revise and validate the proposal"]
+    Revise --> Preview
+    Preview -->|User approves| Recheck["Recheck for local edits"]
+    Recheck -->|Proposal changed| Revise
+    Recheck -->|Approval still applies| Save["Apply approved edits and verify<br/>drjr.md first, then AGENTS.md"]
+    Save -->|Not verified| Failed(["Report the problem and stop"])
+    Save -->|Verified| More{"Ask: Any external<br/>resources to add?"}
+    More -->|Yes| Add["Run add-external-resource<br/>for one resource"]
+    Add -->|Return to setup| More
+    More -->|No more resources| Done(["Summarize setup, sources added<br/>and remaining prerequisites"])
+```
+
+**Repository instruction:** Create `AGENTS.md` if missing. Preserve unrelated instructions and reuse an equivalent rule. A missing rule needs approval even if `docs/agents/drjr.md` is already complete.
+
+**Project changes:** If the Jira project changes, ask which existing project-specific directions and sources still apply. Don't silently carry them over or discard them.
+
+**Readiness:** Require one Jira project and instructions for all four systems. A source list is optional. Pause on unanswered questions rather than saving a partial configuration. Missing or unknown isolated subagent support blocks planning, not saving the file.
+
+**Resource loop:** Once the base configuration is verified or already complete, ask whether the user has any external resources to add. For each yes, run [add-external-resource](add-external-resource.md) for one resource, then ask again. Reuse any details the user already provided. A duplicate or skipped resource returns to the same prompt. Wait for an answer; finish only when the user says there are no more resources. Preview-only requests never enter the loop.
+
+**Access:** Setup records instructions, not credentials. Only `add-external-resource` checks access to the selected resource.

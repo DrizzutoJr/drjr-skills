@@ -2,7 +2,19 @@
 
 [Install drjr-skills](../README.md#installation), then configure the repository where the work will happen. The suite requires local repository access, a harness that can dispatch isolated subagents, and access to **Slack, GitHub, Jira and the web**. All four systems must be configured even if a particular request uses only some. Use the connectors, CLIs or other approved tools available in your environment.
 
-Until `setup-drjr-skills` is available, create `docs/agents/drjr.md` in the **consuming repository**. Keep the project, access instructions and source list together. Replace the illustrative values below with working instructions. Keep credentials out of this file.
+Run [`setup-drjr-skills`](../skills/setup-drjr-skills/README.md) in the **consuming repository** to create or update `docs/agents/drjr.md`. Setup preserves existing research sources or starts with an empty list. It also ensures the root `AGENTS.md` includes the following direction or its equivalent. If configuring manually, include it too:
+
+> Whenever any skill from `drjr-skills` is invoked, explicitly or automatically, first read `docs/agents/drjr.md` from the repository root.
+
+Setup shows both files' proposed changes together for approval without testing live connections.
+
+Once the configuration is saved or already complete, setup offers to run [`add-external-resource`](../skills/add-external-resource/README.md) one resource at a time until you say there are no more. You can also run it later.
+
+If you share or discuss an external resource, the agent finishes your task before offering to add it. Accepting the offer or directly requesting registration authorizes a new entry. The agent reuses a successful read from the session or checks access to that resource, asks for missing details and saves the entry. If access can't be verified, the file stays unchanged.
+
+## Example `docs/agents/drjr.md`
+
+If configuring manually, replace the illustrative values below with working instructions. Keep credentials out of this file.
 
 ```markdown
 # Project
