@@ -1,0 +1,12 @@
+{
+  "name": "drjr",
+  "description": "DRJR plugins for software development workflows.",
+  "owner": { "name": "Daniel G Rizzuto Jr" },
+  "plugins": [
+    {
+      "name": "drjr",
+      "source": "./",
+      "description": "Shared skills for planning, implementing, and reviewing software changes."
+    }
+  ]
+}
