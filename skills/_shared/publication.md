@@ -1,0 +1,24 @@
+# Publish one approved Jira issue
+
+Enter only after the target and duplicate checks have succeeded. Use the invoking skill's type, label and next skill. No Jira writes before approval.
+
+## Prepare metadata
+
+- **Assignee:** Try to identify the authenticated Jira user. Propose them for a new or unassigned issue if known. If someone else is assigned, explicitly ask whether to keep the assignee or reassign to the current user. Never silently transfer ownership. If identity can't be verified, omit assignment and disclose that in the preview.
+- **Labels:** Add the skill's label once and preserve every existing label. Prefer an additive operation.
+- **Due date:** Only add or update for an explicit, unambiguous user-supplied date. Never solicit, infer or clear a due date. Omit the field when unchanged.
+- Leave other fields, comments, attachments and relationships untouched. If the integration requires unsupported changes, explain the blocker rather than guessing.
+
+## Approve the complete draft
+
+Show the proposed action, project, type, target key if updating, title, full rendered description, assignee, labels and due date or unchanged state. Highlight material changes on updates. Ask explicitly whether to **create or update this issue in Jira**. Wait. Agreement on a recommendation isn't publication approval. If the proposal changes, show it in full again and obtain approval for the revised version.
+
+## Write and confirm
+
+Immediately before updating, re-fetch the target and recheck eligibility: same configured project, expected type and `To Do` status category (`new`). Stop if ineligible or uncertain. Reconcile concurrent changes that affect the proposal and get fresh approval. Use conditional writes when supported. Apply only approved changes; preserve unrelated edits and never replace all metadata.
+
+Confirm the saved fields with Jira. On failure, keep the draft in chat, distinguish confirmed changes from remaining work and offer a retry. If the result is uncertain, look up the target or search for a possible creation before retrying. If still uncertain, stop rather than risk a duplicate. Don't report success or hand off without confirmation.
+
+## Hand off and stop
+
+Return the confirmed linked key and title. Tell the user to start a **new session** with the next skill and key. Use the current harness syntax: Claude Code `/drjr:<skill> KEY`, Codex `$drjr:<skill> KEY`, Pi `/skill:<skill> KEY`. If the skill isn't installed, identify it as the intended next step, not an available command. Never run it yourself.

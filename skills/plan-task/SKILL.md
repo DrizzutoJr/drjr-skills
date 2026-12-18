@@ -8,9 +8,12 @@ disable-model-invocation: true
 
 Turn a request or an existing Task into the complete requirements for an independent implementation agent. Use this path for maintenance, updates and limited additions when **review of the implementation PR is sufficient**. Related changes can travel together, including one change repeated across many services.
 
-1. Read [the shared workflow](../_shared/planning.md) and [interview method](../_shared/grilling.md) relative to this skill file. Follow workflow steps 1–3 for type **Task**. If a shared file is missing, stop rather than bypassing its checks.
-2. Apply the readiness test below. Use it to find missing decisions, not as a script. If the design needs team review before implementation, suggest `plan-epic` and let the user decide.
-3. Read [the Task template](template.md) and follow workflow steps 4–6. Add `drjr-skills:task`. The next skill is `implement-task`, in a **new session**. Consult [examples](examples.md) only if the level of detail is unclear.
+Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval.
+
+1. **Start:** Follow [target and duplicate checks](../_shared/planning.md) for **Task**. If the design needs team review, suggest `plan-epic`.
+2. **Investigate:** Follow [research guidance](../_shared/research.md) before asking questions. Use the readiness test below privately. Only if decisions remain, use the [interview method](../_shared/grilling.md).
+3. **Draft:** Once acceptance criteria are clear, [plan verification](../_shared/verification.md) and fill the [Task template](template.md). Consult [examples](examples.md) only if the level of detail is unclear. For draft-only work, show the issue in chat and stop.
+4. **Publish:** After checks pass and the draft is ready, follow [metadata, approval and publication](../_shared/publication.md) with `drjr-skills:task`. Hand off to `implement-task` in a new session.
 
 ## Ready for implementation
 

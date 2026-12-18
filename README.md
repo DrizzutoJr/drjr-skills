@@ -77,7 +77,7 @@ pi install git:github.com/DrizzutoJr/drjr-skills
 .agents/plugins/marketplace.json  Codex marketplace manifest
 package.json                      Pi package manifest
 skills/
-  _shared/                        Planning workflow and interview method
+  _shared/                        Planning references loaded by stage
   setup-drjr-skills/
   add-external-source/
   create-review-skill/
@@ -91,7 +91,9 @@ skills/
   implement-task/
 ```
 
-Install the whole package so each skill can read its sibling `_shared/` references. Directories containing only `.gitkeep` are placeholders for future skills. The interview method adapts [Matt Pocock’s skills](docs/research/pocock-planning.md) under the [MIT license](skills/_shared/pocock-license.md); no separate installation is required.
+Install the whole package so each skill can read its sibling `_shared/` references. Directories containing only `.gitkeep` are placeholders for future skills.
+
+Both skills start with [target and duplicate checks](skills/_shared/planning.md), then [research](skills/_shared/research.md). They load the [interview method](skills/_shared/grilling.md) only for unresolved decisions, [verification guidance](skills/_shared/verification.md) when drafting, and [publication instructions](skills/_shared/publication.md) only when preparing to publish. Examples are optional. The interview method adapts [Matt Pocock’s skills](docs/research/pocock-planning.md) under the [MIT license](skills/_shared/pocock-license.md); no separate installation is required.
 
 ## License
 

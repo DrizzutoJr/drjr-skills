@@ -8,9 +8,12 @@ disable-model-invocation: true
 
 Turn an idea or an existing Epic into direction a fresh agent and human can use to draft a specification together. Use this path when the **design needs team review before implementation**, including for maintenance. An Epic is not a collection of Tasks.
 
-1. Read [the shared workflow](../_shared/planning.md) and [interview method](../_shared/grilling.md) relative to this skill file. Follow workflow steps 1–3 for type **Epic**. If a shared file is missing, stop rather than bypassing its checks.
-2. Apply the readiness test below. Use it to decide what to investigate or ask, not as a script. If implementation PR review is sufficient, suggest `plan-task` and let the user decide.
-3. Read [the Epic template](template.md) and follow workflow steps 4–6. Add `drjr-skills:epic`. The next skill is `create-epic-spec`, in a **new session**. Consult [examples](examples.md) only if the level of detail is unclear.
+Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval.
+
+1. **Start:** Follow [target and duplicate checks](../_shared/planning.md) for **Epic**. If implementation PR review is enough, suggest `plan-task`.
+2. **Investigate:** Follow [research guidance](../_shared/research.md) before asking questions. Use the readiness test below privately. Only if decisions remain, use the [interview method](../_shared/grilling.md).
+3. **Draft:** Once outcomes are clear, [plan verification](../_shared/verification.md) and fill the [Epic template](template.md). Consult [examples](examples.md) only if the level of detail is unclear. For draft-only work, show the issue in chat and stop.
+4. **Publish:** After checks pass and the draft is ready, follow [metadata, approval and publication](../_shared/publication.md) with `drjr-skills:epic`. Hand off to `create-epic-spec` in a new session.
 
 ## Ready for specification
 
