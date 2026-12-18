@@ -4,10 +4,10 @@ Adapted from Matt Pocock’s [grilling](https://github.com/mattpocock/skills/blo
 
 Ask only about unresolved decisions in the calling skill's readiness test.
 
-1. **Separate facts from decisions.** Use what the user has said, inspect the project and consult relevant sources. Don't ask the user to repeat themselves, look up a fact you can find, or explain an obvious benefit. Don't infer a policy from an obvious benefit: protecting an API is useful, but which endpoints must stay public may still need a decision.
+1. **Separate facts from decisions.** Use the user's answers and investigator findings. Delegate missing fact checks through the research coordinator. Don't ask the user to repeat themselves, look up a fact you can find, or explain an obvious benefit. Don't infer a policy from an obvious benefit: protecting an API is useful, but which endpoints must stay public may still need a decision.
 2. **Trace dependencies.** Focus on decisions affecting the outcome, scope or definition of success at this stage. Leave routine implementation choices to the implementer.
 3. **Work in small rounds.** Group related questions whose prerequisites are settled. Isolate a difficult trade-off. Give a recommendation and a short reason whenever possible; phrase the question so “yes” accepts it. Wait for the answer before asking dependent questions.
 4. **Challenge selectively.** Distinguish the problem from a proposed solution. Flag a contradiction, meaningful risk or substantially simpler alternative when it could change the decision. Respect confirmed constraints; don't reopen settled choices for completeness.
-5. **Reassess after each answer.** Look up newly relevant facts, discard questions the answer resolved, and check the remaining decisions. If the user is unsure, offer a concrete option. Defer only what the calling skill allows. If an essential decision remains open, name it and pause rather than invent an answer.
+5. **Reassess after each answer.** Dispatch targeted follow-ups for new evidence, discard resolved questions and check the remaining decisions. If the user is unsure, offer a concrete option. Defer only what the calling skill allows. If an essential decision remains open, name it and pause rather than invent an answer.
 
 When ready, return to drafting without a separate interview sign-off. If no change is needed, explain why and offer to stop.

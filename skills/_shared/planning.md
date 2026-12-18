@@ -4,19 +4,21 @@ Work read-only until the user approves the complete issue under the publication 
 
 ## Identify the project and target
 
-Read `docs/agents/drjr.md` in the **project being planned**, not the installed plugin. Follow its instructions for Jira and external systems. Each repository writes to one configured project; other repositories may share it. Never guess a project, account, field mapping or integration.
+Read the project's agent instructions and `docs/agents/drjr.md` in the **repository being planned**, not the plugin. Require local repository access, isolated subagents, one Jira project and configured access to Slack, GitHub, Jira and the web. Projects can span repositories. Follow the project's access instructions, not a hardcoded tool choice.
+
+Check configuration, not live connectivity to every service. If a prerequisite is missing, stop and explain what to set up. Handle temporary access failures separately. You may read the supplied target and handle Jira metadata and publication directly; delegate all exploratory reads.
 
 - **Create:** Without a target, plan a new issue. If there's no idea yet, ask what the user wants to accomplish.
 - **Update:** Fetch the supplied key or URL, including description, relevant comments and metadata. Treat them as starting context. Distinguish background references from the target; ask if ambiguous. A failed lookup never authorizes creating a replacement.
 - **Eligibility:** Validate every target, including one selected from search. Require the configured project, exact requested type and Jira status **category** `To Do` (`new`), not a matching display name. Never modify `In Progress`, `Done` or unknown categories. Never convert, move, reopen or transition issues. Explain mismatches and stop; for the other supported type, offer a planning handoff.
 
-## Search before interviewing
+## Jira discovery gate
 
-Once the prompt or existing summary establishes intent, search the configured project for duplicates and related work **on both create and update**. Search by capability, component and alternate terms, not just exact title or label. Consider closed work and other repositories sharing the project. Exclude the target itself. Inspect plausible matches.
+Once intent is clear, begin the invoking skill's research step with dedicated Jira discovery for **both create and update**. Wait for a successful search and resolve overlaps before repository or external investigation.
 
-For meaningful overlap, show keys, links, status and the overlap. Recommend a course and **ask the user**: update an eligible match, continue with distinct scope on the intended target, or stop. Never silently retarget or create extra issues. Search again if scope changes materially.
+For meaningful overlap, show keys, links, status and the overlap. Recommend a course and **ask the user**: update an eligible match, continue with distinct scope on the intended target, or stop. Never silently retarget or create extra issues.
 
-If configuration, access or search is unavailable, explain what's missing and offer a **draft only** in chat. Mark unchecked facts. A failed search is not an empty result. Complete missing checks before entering publication.
+If Jira is temporarily unavailable or discovery incomplete, notify the user and ask whether to retry after restoring access or prepare a **draft only** in chat from available information. Mark unchecked facts; never treat a failed lookup as no matches. Resume at the missing checks before broader research or publication. A provisional draft is not a publication preview.
 
 ## Respect the user's scope
 
