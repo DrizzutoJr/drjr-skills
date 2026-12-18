@@ -36,4 +36,4 @@ flowchart TD
 
 **Access:** A successful read of the exact resource through the configured system counts, including a confirmed investigator read. A pasted excerpt or login screen doesn't. If the location changes, verify the new scope before saving.
 
-**Registration:** Record a name, `Location`, `Access`, `Description` and `Research when`. `Guidance` is optional. A direct request or accepted offer authorizes a new entry without a second prompt. Resolve conflicts with the user and get approval for any revised edit. Preview-only requests stop before writing. See the [configuration example](../configuration.md#example-docsagentsdrjrmd).
+**Registration:** Record a name, `Location`, `Access`, `Description` and `Research when`. `Guidance` is optional. A direct request or accepted offer authorizes a new entry without a second prompt. Resolve conflicts with the user and get approval for any revised edit. Preview-only requests stop before writing. See the [source entry template](../../skills/_shared/configuration.md#research-source).

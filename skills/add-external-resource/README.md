@@ -36,4 +36,4 @@ A direct request or a “yes” starts registration without another confirmation
 
 1. The agent checks for duplicates and verifies read access to the specific resource. If it already read that resource in this session, it reuses the result. If it can't confirm access, it leaves the file unchanged.
 2. It asks for missing details, such as when to consult the source. For the link above, you might answer, “Check for sign-in or provisioning changes. Match the deployed version.”
-3. It saves the [Research Sources entry](../../docs/configuration.md) in `docs/agents/drjr.md` and reports what it added. Changing an existing entry requires separate approval.
+3. It saves the entry under `Research Sources` in `docs/agents/drjr.md` and reports what it added. Changing an existing entry requires separate approval.

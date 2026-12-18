@@ -2,6 +2,8 @@
 
 After [installation](../../README.md#installation), open the repository where you'll plan work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file first whenever any drjr skill runs, explicitly or automatically.
 
+Planning requires local repository access, isolated subagents, one Jira project and access instructions for Slack, GitHub, Jira and the web. All four systems are required even if you register no extra sources.
+
 ## Run the skill
 
 - Claude Code: `/drjr:setup-drjr-skills`
@@ -28,7 +30,7 @@ example-org instead of the CLI. Keep the same project and sources.
 
 [View the setup-drjr-skills workflow diagram](../../docs/flow_diagrams/setup-drjr-skills.md)
 
-The skill asks about missing settings, then shows both paths and any proposed changes together for approval. It creates `AGENTS.md` if missing and reuses an equivalent instruction on later runs. It records [access instructions](../../docs/configuration.md), not credentials. It doesn't install connectors, sign you in or test every service.
+The skill asks about missing settings, then shows both paths and any proposed changes together for approval. It creates `AGENTS.md` if missing and reuses an equivalent instruction on later runs. It records access instructions, not credentials. It doesn't install connectors, sign you in or test every service.
 
 Once the configuration is saved or already complete, setup asks:
 
