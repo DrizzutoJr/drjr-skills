@@ -67,4 +67,7 @@ pi install git:github.com/DrizzutoJr/drjr-skills
 
 ## License
 
-drjr-skills is licensed under [MIT](LICENSE) and adopts skills from Matt Pocock and pstack under their respective licenses.
+drjr-skills is licensed under [MIT](LICENSE) and adopts skills from:
+
+- [Matt Pocock’s skills](https://github.com/mattpocock/skills) — [MIT License](skills/_shared/pocock-license.md), © 2026 Matt Pocock
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack) — [MIT License](skills/_shared/pstack-license.md), © 2026 Lauren Tan
