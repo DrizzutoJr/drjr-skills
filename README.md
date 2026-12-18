@@ -2,7 +2,9 @@
 
 A shared collection of skills for Claude Code, Codex, and Pi. All three harnesses use the same `skills/` directory.
 
-**Status: scaffold only.** You can install the plugin or package now, but none of the nine planned skills will appear until their `SKILL.md` files exist.
+**Status: scaffold only.** You can install the plugin or package now, but each planned skill will appear only after its `SKILL.md` file exists.
+
+Claude Code and Codex use `drjr@drjr` (plugin name followed by marketplace name). Once `plan-epic` is implemented, invoke it with `/drjr:plan-epic` in Claude Code, `$drjr:plan-epic` in Codex, or `/skill:plan-epic` in Pi.
 
 ## Install from a local checkout
 
@@ -12,7 +14,7 @@ Run the commands for your harness from the root of this repository. These are us
 
 ```sh
 claude plugin marketplace add "$PWD"
-claude plugin install drjr-skills@drjr
+claude plugin install drjr@drjr
 claude plugin list
 ```
 
@@ -22,7 +24,7 @@ Start a new Claude Code session or run `/reload-plugins` in an existing session.
 
 ```sh
 codex plugin marketplace add "$PWD"
-codex plugin add drjr-skills@drjr
+codex plugin add drjr@drjr
 codex plugin list --marketplace drjr
 ```
 
@@ -44,11 +46,11 @@ Once the scaffold is pushed to GitHub, you can install without a local checkout.
 ```sh
 # Claude Code
 claude plugin marketplace add DrizzutoJr/drjr-skills
-claude plugin install drjr-skills@drjr
+claude plugin install drjr@drjr
 
 # Codex
 codex plugin marketplace add DrizzutoJr/drjr-skills
-codex plugin add drjr-skills@drjr
+codex plugin add drjr@drjr
 
 # Pi
 pi install git:github.com/DrizzutoJr/drjr-skills
@@ -66,6 +68,8 @@ skills/
   add-external-source/
   create-review-skill/
   create-prove-it-skill/
+  create-adr/
+  search-adrs/
   plan-epic/
   create-epic-spec/
   implement-epic/

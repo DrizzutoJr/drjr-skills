@@ -4,7 +4,7 @@
   "owner": { "name": "Daniel G Rizzuto Jr" },
   "plugins": [
     {
-      "name": "drjr-skills",
+      "name": "drjr",
       "source": "./",
       "description": "Shared skills for planning, implementing, and reviewing software changes."
     }
