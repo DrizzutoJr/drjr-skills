@@ -8,7 +8,7 @@ Only dedicated decision subagents may search, read, write or verify records. Exc
 
 ## Resolve one store
 
-Read `## Decision Records` in the consuming repository's `docs/agents/drjr.md`. If the section is absent, use `docs/decisions` relative to that repository root. For `Access: Local`, resolve `Location` inside that root, checking symlinks. For external access, use only the specified `Location` and the named system's directions. Missing or read-only `Write` instructions block external creation, not lookup. An ambiguous, invalid or inaccessible setting is a blocker, not permission to fall back to local storage.
+Read `## Decision Records` in the consuming repository's `docs/agents/drjr.md`. If the section is absent, use `docs/decisions` relative to that repository root. For `Access: Local`, resolve `Location` inside that root, checking symlinks. For external access, use only the specified `Location` and the named system's directions. Missing or read-only `Write` instructions block external creation, not lookup. If the store is ambiguous, invalid or inaccessible, report an incomplete lookup and skip record writes. This blocks record access, not planning. Never fall back to another store.
 
 ## What earns a record?
 

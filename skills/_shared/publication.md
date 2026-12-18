@@ -21,7 +21,7 @@ Confirm the saved fields with Jira. On failure, keep the draft in chat, distingu
 
 ## Check for lasting decisions
 
-After confirming the Jira write and before handoff, apply the [decision threshold](decision-records.md#what-earns-a-record) to choices settled during planning. For each qualifying choice, automatically run [create-decision-record](../create-decision-record/SKILL.md) with the confirmed issue reference. Ask for separate approval through that skill, even if no interview was needed. Don't prompt for routine work or existing decisions. A declined or blocked record doesn't undo publication or require another Jira write.
+After confirming the Jira write and before handoff, apply the [decision threshold](decision-records.md#what-earns-a-record) to choices settled during planning. Skip any choice whose duplicate check remains incomplete, without prompting or delaying handoff. For each remaining qualifying choice, automatically run [create-decision-record](../create-decision-record/SKILL.md) with the confirmed issue reference. Ask for separate approval through that skill, even if no interview was needed. Don't prompt for routine work or existing decisions. A declined or blocked record doesn't undo publication or require another Jira write.
 
 ## Hand off and stop
 

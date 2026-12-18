@@ -9,6 +9,8 @@ import sys
 
 
 NUMBERED = re.compile(r"([0-9]{4,})-(.+)\.md")
+# Inline links and reference definitions, including angle-bracket destinations.
+LINK_START = re.compile(rb"(?:\]\(|^[ \t]{0,3}\[[^\]\r\n]+\]:)\s*<?\Z", re.MULTILINE)
 
 
 def git(*args):
@@ -49,10 +51,10 @@ def plan(base, common, head):
     previous = -1
     for path in sorted(added, key=lambda p: (number(p), p.name)):
         current = number(path)
-        # Preserve gaps unless a collision forces this record or a successor up.
-        target = max(current, previous + 1)
-        if target in occupied:
-            target = high + 1
+        # Both published and intra-PR collisions must advance past the published range.
+        target = current
+        if current in occupied or current <= previous:
+            target = max(high, previous) + 1
         if target != current:
             slug = path.name.split("-", 1)[1]
             moves[path] = path.with_name(f"{target:04d}-{slug}")
@@ -78,23 +80,34 @@ def reference_edits(common, moves):
         data = path.read_bytes()
         if not pattern.search(data):
             continue
-        before = git("show", f"{common}:{path}") if status == b"M" else b""
-        if pattern.search(before):
-            raise ValueError(f"A reference in {path} predates the PR. Resolve it manually.")
 
         def replace(match):
-            # Allow a bare filename, a repository path or a relative Markdown link.
-            # A URL or another directory with the same basename is ambiguous.
-            line_start = data.rfind(b"\n", 0, match.start()) + 1
-            prefix = re.split(rb"[\s`\[\]()<>'\"]", data[line_start:match.start()])[-1]
-            if prefix.endswith(b"/"):
-                linked = Path(os.fsdecode(prefix).lstrip("/")) / os.fsdecode(match[0])
-                relative = Path(os.path.normpath(path.parent / linked))
-                if linked not in moves and relative not in moves:
-                    raise ValueError(f"Ambiguous link in {path}: {os.fsdecode(prefix + match[0])}")
+            text = match.string
+            line_start = text.rfind(b"\n", 0, match.start()) + 1
+            prefix = re.split(rb"[\s`\[\]()<>'\"]", text[line_start:match.start()])[-1]
+            # A Markdown destination can start on the previous line.
+            start = text.rfind(b"\n", 0, max(0, line_start - 1)) + 1
+            is_link = LINK_START.search(text, start, match.start() - len(prefix))
+            if is_link or prefix.endswith(b"/"):
+                linked = Path(os.fsdecode(prefix + match[0]).lstrip("/"))
+                parent = Path(".") if prefix.startswith(b"/") else path.parent
+                target = Path(os.path.normpath(parent / linked))
+                if target in moves or (not is_link and linked in moves):
+                    return names[match[0]]
+                # A sibling link outside the store isn't a decision reference.
+                if is_link and target.parent == path.parent:
+                    return match[0]
+                raise ValueError(f"Ambiguous link in {path}: {os.fsdecode(prefix + match[0])}")
             return names[match[0]]
 
-        edits[path] = pattern.sub(replace, data)
+        updated = pattern.sub(replace, data)
+        if updated == data:
+            continue
+        if status == b"M":
+            before = git("show", f"{common}:{path}")
+            if pattern.sub(replace, before) != before:
+                raise ValueError(f"A reference in {path} predates the PR. Resolve it manually.")
+        edits[path] = updated
     return edits
 
 

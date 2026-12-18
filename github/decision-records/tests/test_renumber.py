@@ -71,6 +71,16 @@ class NumberingTest(unittest.TestCase):
         self.assertEqual(self.git("show", ":docs/decisions/0006-base.md"), "Base\n")
         self.assertEqual(self.git("show", ":docs/decisions/0020-final.md"), "Final\n")
 
+    def test_duplicate_below_highest_published_number_skips_gaps(self):
+        self.commit({STORE / "0012-latest.md": "Published"})
+        self.git("switch", "feature")
+        self.commit({STORE / "0006-a.md": "A", STORE / "0006-b.md": "B", STORE / "0007-c.md": "C"})
+        self.assertIn("0006-b.md -> docs/decisions/0013-b.md", self.check(expected=1))
+        self.check("--fix")
+        self.assertEqual(self.git("show", ":docs/decisions/0006-a.md"), "A")
+        self.assertEqual(self.git("show", ":docs/decisions/0013-b.md"), "B")
+        self.assertEqual(self.git("show", ":docs/decisions/0014-c.md"), "C")
+
     def test_custom_path_and_duplicate_within_pr(self):
         self.git("switch", "feature")
         self.commit({"team notes/9999-b.md": "B", "team notes/9999-a.md": "A"})
@@ -95,6 +105,22 @@ class NumberingTest(unittest.TestCase):
         self.commit({STORE / "0006-same.md": "Different"})
         self.assertIn("Both branches added", self.check("--fix", expected=1))
         self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_relative_links_only_follow_the_renamed_record(self):
+        siblings = "[sibling](0006-new.md#why)\n[ref]: <0006-new.md>\n[local](./0006-new.md)\n"
+        self.commit({"other/0006-new.md": "Unrelated sibling", "other/index.md": siblings})
+        self.git("branch", "-f", "feature")
+        self.commit({STORE / "0006-on-base.md": "Published"})
+        self.git("switch", "feature")
+        self.commit({
+            STORE / "0006-new.md": "Decision",
+            STORE / "index.md": "[decision](0006-new.md#why)",
+            "other/index.md": siblings + "[decision](../docs/decisions/0006-new.md#why)\n",
+        })
+        self.check("--fix")
+        self.assertEqual(self.git("show", ":docs/decisions/index.md"), "[decision](0007-new.md#why)")
+        self.assertEqual(self.git("show", ":other/index.md"),
+                         siblings + "[decision](../docs/decisions/0007-new.md#why)\n")
 
     def test_ambiguous_reference_blocks_before_edits(self):
         self.commit({STORE / "0006-on-base.md": "Published"})

@@ -55,8 +55,8 @@ The workflow runs without a path filter so required checks can complete on unrel
 ## What gets changed
 
 - Only numbered Markdown files directly inside `DECISION_DIR` are considered (`0001-short-description.md`, at least four digits). The workflow compares the PR head with its merge base to identify additions, then checks them against the actual destination branch, not a hardcoded `main`.
-- A collision starts at the highest published number plus one. Later PR records move up only as needed to preserve order. Ties within a PR use filename order. Existing gaps aren't filled and published records aren't renumbered.
-- The script updates unambiguous full filenames and local links in added or modified `.md` and `.mdx` files. It doesn't rewrite bare numbers, source code or external systems. Check other references during review.
+- Renumbering starts above both the highest published number and the preceding PR record. Later PR records move up only as needed to preserve order. Ties within a PR use filename order. Existing gaps aren't filled and published records aren't renumbered.
+- The script updates unambiguous full filenames and local links in added or modified `.md` and `.mdx` files. Relative Markdown links resolve from the referring file, so links to same-named siblings outside the store stay unchanged. It doesn't rewrite bare numbers, source code or external systems. Check other references during review.
 - Resolve ambiguous references, exact filename collisions, or numbering conflicts combined with edits to published decisions manually. GitHub may not start a `pull_request` workflow at all when the branches have a Git merge conflict. Resolve that conflict first; keep the published file and give the new one an unused number.
 
 ## Run locally

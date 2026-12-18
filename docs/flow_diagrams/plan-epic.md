@@ -26,7 +26,9 @@ flowchart TD
     Dispatch --> Code & Dependencies & External & Verification & Decisions
     Code & Dependencies & External & Verification & Decisions --> Findings["Synthesize findings and record<br/>what each source established"]
 
-    Findings -->|Source inaccessible| Access["Report the gap and ask user<br/>how to proceed"]
+    Findings -->|Decision lookup incomplete| Gap["Note the gap and continue<br/>without assuming no match"]
+    Gap --> Assess
+    Findings -->|Other source inaccessible| Access["Report the gap and ask user<br/>how to proceed"]
     Findings -->|Conflicting evidence| Conflict["Show conflicting sources<br/>and ask user which applies"]
     Access -->|User chooses how to proceed| Assess
     Conflict -->|User resolves conflict| Assess
@@ -41,14 +43,14 @@ flowchart TD
     Draft --> Preview["Show the full Epic and Jira fields. Ask for approval."]
     Preview -->|User requests changes| Draft
     Preview -->|User approves| Save["Publish: Create or update the Epic in Jira"]
-    Save -->|Saved fields confirmed| Record["create-decision-record: Ask before saving<br/>any new qualifying choice via an isolated writer"]
+    Save -->|Saved fields confirmed| Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
     Record --> Key["Return the linked Epic key and title"]
     Key -.->|Handoff only| Next(["Direct user to create-epic-spec in a new session, then stop"])
 ```
 
 **Ready for specification:** Could someone outside the project understand the initiative from Summary and Why? Could a fresh agent start the spec conversation without rediscovering the agreed direction, scope, decisions, outcomes and initial verification strategy? Leave detailed design to the specification. The Epic is not a collection of Tasks.
 
-**Research:** Always investigate the repository. Group or split the parallel assignments as needed. Use only configured external sources and authorized supporting references. Keep findings in the session and cite contributing sources in the Epic. If a source is inaccessible, ask whether to retry, accept user-provided information, use an authorized alternative or continue without it.
+**Research:** Always investigate the repository. Group or split the parallel assignments as needed. Use only configured external sources and authorized supporting references. Keep findings in the session and cite contributing sources in the Epic. For incomplete decision lookup, ask only about outstanding choices that materially affect the Epic. For other inaccessible sources, ask whether to retry, accept user-provided information, use an authorized alternative or continue without it.
 
 **Jira discovery:** Repeat discovery if scope changes materially. If discovery is incomplete, offer a provisional chat draft only. Wait for a successful search before broader research or publication.
 
