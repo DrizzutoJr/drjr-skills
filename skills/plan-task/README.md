@@ -1,0 +1,47 @@
+# plan-task
+
+Use `plan-task` when the work can begin without a team discussion about the approach. It creates a self-contained Jira Task that `implement-task` can use to make and verify the change without a separate specification or access to your planning conversation.
+
+If your team needs to agree on the approach first, use [`plan-epic`](../plan-epic/README.md) instead.
+
+## Run the skill
+
+- Claude Code: `/drjr:plan-task`
+- Codex: `$drjr:plan-task`
+- Pi: `/skill:plan-task`
+
+The examples below use Claude Code syntax. In Codex or Pi, replace the command and keep the rest of the prompt.
+
+### Start a new Task
+
+Explain what happens today, what should change and what should stay the same. Include the reason if you know it. You don't need to write the acceptance criteria yourself.
+
+```text
+/drjr:plan-task We keep development logs for 30 days, but engineers often
+need logs from the previous release to investigate regressions. Increase
+retention to 90 days in development. Leave staging and production alone.
+```
+
+### Refine an existing Task
+
+A Jira key or URL is enough. Only Tasks in the configured project's **To Do** status category can be updated.
+
+```text
+/drjr:plan-task https://example.atlassian.net/browse/HOM-456
+```
+
+If you provide only the key or URL, the skill reads the Task and its comments, then asks:
+
+> What would you like to change?
+
+You can also describe the change alongside the key or URL.
+
+## What happens next
+
+[View the plan-task workflow diagram](../../docs/flow_diagrams/plan-task.md)
+
+The skill checks Jira for overlapping work first. It then investigates the affected code, existing patterns and verification options. If the requirements are already clear, it can go straight to a draft.
+
+Review the complete [Task draft](examples.md) and proposed Jira fields. Check that the acceptance criteria describe the result you want and that verification would demonstrate it. You can request changes before approving publication. The [Task template](template.md) shows what each section covers.
+
+After publication, keep the Jira key and start a **new session** for implementation. The planned `implement-task` skill will use that key to begin work.

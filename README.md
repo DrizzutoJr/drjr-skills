@@ -1,16 +1,25 @@
 # drjr-skills
 
-A shared collection of skills for Claude Code, Codex, and Pi. All three harnesses use the same `skills/` directory.
+A shared collection of skills for Claude Code, Codex, and Pi that helps teams turn ideas into Jira issues an AI agent can act on.
 
-**Status: scaffold only.** You can install the plugin or package now, but each planned skill will appear only after its `SKILL.md` file exists.
+## Which planning skill should I use?
 
-Claude Code and Codex use `drjr@drjr` (plugin name followed by marketplace name). Once `plan-epic` is implemented, invoke it with `/drjr:plan-epic` in Claude Code, `$drjr:plan-epic` in Codex, or `/skill:plan-epic` in Pi.
+**Does the team need to agree on the approach before work begins?**
 
-## Install from a local checkout
+- **Yes — use [`plan-epic`](skills/plan-epic/README.md).** An Epic captures the goal and scope so you and an agent can write a specification for the team to review.
+- **No — use [`plan-task`](skills/plan-task/README.md).** A Task gives an agent everything it needs to implement and verify the change without a separate specification.
+
+For example, deciding how all services should handle sign-in might need an Epic. Applying an agreed sign-in method to 100 services can still be one Task.
+
+## Installation
+
+Install the whole package using **one** of the methods below, then [configure the repository](docs/configuration.md) where you'll use the skills. All three harnesses share the same `skills/` directory and its `_shared/` references.
+
+### Install from a local checkout
 
 Run the commands for your harness from the root of this repository. These are user-level installs. Keep the checkout in place so the harness can find it.
 
-### Claude Code
+#### Claude Code
 
 ```sh
 claude plugin marketplace add "$PWD"
@@ -20,7 +29,7 @@ claude plugin list
 
 Start a new Claude Code session or run `/reload-plugins` in an existing session.
 
-### Codex
+#### Codex
 
 ```sh
 codex plugin marketplace add "$PWD"
@@ -30,7 +39,7 @@ codex plugin list --marketplace drjr
 
 Start a new Codex session to load the plugin.
 
-### Pi
+#### Pi
 
 ```sh
 pi install "$PWD"
@@ -39,9 +48,9 @@ pi list
 
 Pi reads the local checkout directly. Start a new session or run `/reload` after editing skills.
 
-## Install from GitHub
+### Install from GitHub
 
-Once the scaffold is pushed to GitHub, you can install without a local checkout. Use these commands **instead of** the local install for your harness:
+Use these commands instead of the local install to get the version on the default branch:
 
 ```sh
 # Claude Code
@@ -56,29 +65,9 @@ codex plugin add drjr@drjr
 pi install git:github.com/DrizzutoJr/drjr-skills
 ```
 
-## Repository layout
-
-```text
-.claude-plugin/                   Claude Code plugin and marketplace manifests
-.codex-plugin/plugin.json         Codex plugin manifest
-.agents/plugins/marketplace.json  Codex marketplace manifest
-package.json                      Pi package manifest
-skills/
-  setup-drjr-skills/
-  add-external-source/
-  create-review-skill/
-  create-prove-it-skill/
-  create-adr/
-  search-adrs/
-  plan-epic/
-  create-epic-spec/
-  implement-epic/
-  plan-task/
-  implement-task/
-```
-
-Each skill directory contains only a `.gitkeep` so Git tracks it. When implementing a skill, replace its `.gitkeep` with `SKILL.md`. Start with YAML frontmatter containing a `name` that matches the directory and a `description` explaining when to use the skill, then add the instructions. No per-harness copies are needed.
-
 ## License
 
-[MIT](LICENSE)
+drjr-skills is licensed under [MIT](LICENSE) and adopts skills from:
+
+- [Matt Pocock’s skills](https://github.com/mattpocock/skills) — [MIT License](skills/_shared/pocock-license.md), © 2026 Matt Pocock
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack) — [MIT License](skills/_shared/pstack-license.md), © 2026 Lauren Tan
