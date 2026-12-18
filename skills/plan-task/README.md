@@ -38,6 +38,8 @@ You can also describe the change alongside the key or URL.
 
 ## What happens next
 
+[View the plan-task workflow diagram](../../docs/flow_diagrams/plan-task.md)
+
 The skill checks Jira for overlapping work first. It then investigates the affected code, existing patterns and verification options. If the requirements are already clear, it can go straight to a draft.
 
 Review the complete [Task draft](examples.md) and proposed Jira fields. Check that the acceptance criteria describe the result you want and that verification would demonstrate it. You can request changes before approving publication. The [Task template](template.md) shows what each section covers.

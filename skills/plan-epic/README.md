@@ -39,6 +39,8 @@ You can also describe the change alongside the key or URL.
 
 ## What happens next
 
+[View the plan-epic workflow diagram](../../docs/flow_diagrams/plan-epic.md)
+
 The skill checks Jira for overlapping work first. It then investigates current capabilities, constraints and relevant discussions. It asks about decisions that affect the initiative and leaves detailed design for the specification.
 
 Review the complete [Epic draft](examples.md) and proposed Jira fields. You can request changes before approving publication. The [Epic template](template.md) shows what each section covers.
