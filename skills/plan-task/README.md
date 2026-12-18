@@ -1,12 +1,10 @@
 # plan-task
 
-Use `plan-task` when an agent can implement the change directly and the team only needs to review the implementation PR. The result is a self-contained Jira Task with acceptance criteria and a way to verify the change. No separate specification is required.
+Use `plan-task` when the work can begin without a team discussion about the approach. It creates a self-contained Jira Task that `implement-task` can use to make and verify the change without a separate specification or access to your planning conversation.
 
-Repeating one agreed change across many services can still be a Task. If the team needs to review the design first, use [`plan-epic`](../plan-epic/README.md) instead.
+If your team needs to agree on the approach first, use [`plan-epic`](../plan-epic/README.md) instead.
 
 ## Run the skill
-
-[Install the suite](../../README.md#installation) and [configure the repository](../../docs/configuration.md) you're planning for. Start the skill explicitly with the command for your harness:
 
 - Claude Code: `/drjr:plan-task`
 - Codex: `$drjr:plan-task`
@@ -32,9 +30,11 @@ A Jira key or URL is enough. Only Tasks in the configured project's **To Do** st
 /drjr:plan-task https://example.atlassian.net/browse/HOM-456
 ```
 
-The skill reads the Task and relevant comments. If you provide only the reference, it summarizes its understanding and asks what to add, change or clarify. For example:
+If you provide only the key or URL, the skill reads the Task and its comments, then asks:
 
-> HOM-456 proposes keeping development logs for 90 days. Should that include audit logs, or only application logs?
+> What would you like to change?
+
+You can also describe the change alongside the key or URL.
 
 ## What happens next
 

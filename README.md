@@ -2,12 +2,14 @@
 
 A shared collection of skills for Claude Code, Codex, and Pi that helps teams turn ideas into Jira issues an AI agent can act on.
 
-## Available skills
+## Which planning skill should I use?
 
-- [`plan-epic`](skills/plan-epic/README.md) — Plan an initiative that needs a team-reviewed design before implementation.
-- [`plan-task`](skills/plan-task/README.md) — Prepare a self-contained change that can go straight to implementation.
+**Does the team need to agree on the approach before work begins?**
 
-Each skill's README includes commands, example prompts and what to expect.
+- **Yes — use [`plan-epic`](skills/plan-epic/README.md).** An Epic captures the goal and scope so you and an agent can write a specification for the team to review.
+- **No — use [`plan-task`](skills/plan-task/README.md).** A Task gives an agent everything it needs to implement and verify the change without a separate specification.
+
+For example, deciding how all services should handle sign-in might need an Epic. Applying an agreed sign-in method to 100 services can still be one Task.
 
 ## Installation
 
@@ -65,4 +67,4 @@ pi install git:github.com/DrizzutoJr/drjr-skills
 
 ## License
 
-[MIT](LICENSE). The interview method adapts [Matt Pocock’s skills](docs/research/pocock-planning.md) under the [MIT license](skills/_shared/pocock-license.md). No separate installation is required.
+drjr-skills is licensed under [MIT](LICENSE) and adopts skills from Matt Pocock and pstack under their respective licenses.

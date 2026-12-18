@@ -1,12 +1,10 @@
 # plan-epic
 
-Use `plan-epic` when the team needs to review the design before implementation begins. The result is a Jira Epic that gives you and a fresh agent enough context to draft the specification together. It doesn't create child Tasks.
+Use `plan-epic` when your team needs to agree on an approach before work begins. The Jira Epic captures what you want to accomplish and why, so you and an agent can write a specification for the team to review.
 
-If reviewing the implementation PR is enough, use [`plan-task`](../plan-task/README.md) instead.
+If the work can begin without that team discussion, use [`plan-task`](../plan-task/README.md) instead.
 
 ## Run the skill
-
-[Install the suite](../../README.md#installation) and [configure the repository](../../docs/configuration.md) you're planning for. Start the skill explicitly with the command for your harness:
 
 - Claude Code: `/drjr:plan-epic`
 - Codex: `$drjr:plan-epic`
@@ -33,9 +31,11 @@ A Jira key or URL is enough. Only Epics in the configured project's **To Do** st
 /drjr:plan-epic HOM-123
 ```
 
-The skill reads the Epic and relevant comments. If you provide only the reference, it summarizes its understanding and asks what to add, change or clarify. For example:
+If you provide only the key or URL, the skill reads the Epic and its comments, then asks:
 
-> HOM-123 covers new employees signing in for the first time. Should existing employees also be able to sign in with their company credentials?
+> What would you like to change?
+
+You can also describe the change alongside the key or URL.
 
 ## What happens next
 

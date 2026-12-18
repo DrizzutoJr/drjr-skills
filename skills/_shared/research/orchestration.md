@@ -30,7 +30,7 @@ Before the first requirements interview, always assign the current repository, i
 
 ## Synthesize and follow up
 
-- Separate observations, confirmed decisions, proposals and unknowns. For conflicting evidence, show the user the competing claims and references, recommend a resolution if possible and ask them to decide. Never silently pick a winner.
+- Separate observations, confirmed decisions, proposals and unknowns. For conflicting evidence, show the competing claims and references, then ask the user which applies. Never silently pick a winner.
 - Report inaccessible sources together: what failed, what remains unverified and the impact. Ask how to proceed: reauthenticate and retry, supply information, use an authorized alternative or continue without the source. Retain successful findings. Skipping a source never waives mandatory Jira checks. Don't cite inaccessible material as evidence.
 - Carry forward only findings that matter. In `Sources`, pair each contributing link or stable reference with what it established. Prefer a message over an entire channel. Respect the intended audience; don't expose private content. If none contributed, say so.
 - During the interview and drafting, reuse established facts. Delegate targeted follow-ups for new leads or gaps that could materially affect the issue. Stop when more research is unlikely to change it. If no work is needed, explain why and offer to stop.

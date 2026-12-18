@@ -12,17 +12,17 @@ Check configuration, not live connectivity to every service. If a prerequisite i
 - **Update:** Accept a Jira key or URL alone. Fetch the summary, description, relevant comments and metadata before requesting context. Treat these as a starting point. Distinguish background references from the target; ask if ambiguous. A failed lookup never authorizes creating a replacement.
 - **Eligibility:** Validate every target, including one selected from search. Require the configured project, exact requested type and Jira status **category** `To Do` (`new`), not a matching display name. Never modify `In Progress`, `Done` or unknown categories. Never convert, move, reopen or transition issues. Explain mismatches and stop; for the other supported type, offer a planning handoff.
 
+## Let the user define the change
+
+For an eligible issue supplied by key or URL alone, ask only **“What would you like to change?”** and wait. Don't summarize the issue, propose changes or infer intent from comments. If the user already described the change, use that direction without asking again. Keep work outside the requested change intact.
+
 ## Jira discovery gate
 
 Once intent is clear, begin the invoking skill's research step with dedicated Jira discovery for **both create and update**. Wait for a successful search and resolve overlaps before repository or external investigation.
 
-For meaningful overlap, show keys, links, status and the overlap. Recommend a course and **ask the user**: update an eligible match, continue with distinct scope on the intended target, or stop. Never silently retarget or create extra issues.
+For meaningful overlap, show keys, links, status and the overlap. Ask how the user wants to proceed: update an eligible match, continue with distinct scope on the intended target, or stop. Never silently retarget or create extra issues.
 
 If Jira is temporarily unavailable or discovery incomplete, notify the user and ask whether to retry after restoring access or prepare a **draft only** in chat from available information. Mark unchecked facts; never treat a failed lookup as no matches. Resume at the missing checks before broader research or publication. A provisional draft is not a publication preview.
-
-## When the user supplies only a key or URL
-
-Use the issue to start discovery. If it's too sparse to search, ask what the user wants to accomplish first. Otherwise, after initial research, briefly summarize what you understand and ask what to add, change or clarify. Use a concrete open question when possible. Wait for the answer without asking the user to restate the ticket. If they have nothing to add, proceed with the existing context and resolve only remaining gaps. Repeat discovery if the scope changes materially.
 
 ## Respect the user's scope
 
