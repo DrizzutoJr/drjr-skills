@@ -2,9 +2,22 @@
 
 A shared collection of skills for Claude Code, Codex, and Pi. All three harnesses use the same `skills/` directory.
 
-**Status: scaffold only.** You can install the plugin or package now, but each planned skill will appear only after its `SKILL.md` file exists.
+## Plan work in Jira
 
-Claude Code and Codex use `drjr@drjr` (plugin name followed by marketplace name). Once `plan-epic` is implemented, invoke it with `/drjr:plan-epic` in Claude Code, `$drjr:plan-epic` in Codex, or `/skill:plan-epic` in Pi.
+Two explicitly invoked skills are available. Choose by the review the work needs, not the number of files it touches:
+
+- [`plan-epic`](skills/plan-epic/SKILL.md) — agree on direction before the team reviews a design. The [Epic](skills/plan-epic/examples.md) feeds a separate specification, not a set of child Tasks.
+- [`plan-task`](skills/plan-task/SKILL.md) — prepare a [self-contained Task](skills/plan-task/examples.md) when reviewing the implementation PR is sufficient. No separate spec.
+
+In the repository you're planning for, `docs/agents/drjr.md` must identify one Jira project and explain how to use your existing Jira integration and any configured research sources. This package doesn't supply Jira access. If setup or search is unavailable, you can still draft in chat but can't publish.
+
+Invoke a skill with an idea to create an issue or a Jira key or URL to refine one. For example:
+
+- Claude Code: `/drjr:plan-epic Centralize employee sign-in` or `/drjr:plan-task HOM-123`
+- Codex: `$drjr:plan-epic Centralize employee sign-in` or `$drjr:plan-task HOM-123`
+- Pi: `/skill:plan-epic Centralize employee sign-in` or `/skill:plan-task HOM-123`
+
+Both skills search for overlapping work, resolve open questions and show the full issue for approval before writing. Only issues in Jira's **To Do** category are editable. Start the next stage in a fresh session with the published key. `setup-drjr-skills`, `create-epic-spec` and the implementation skills are still planned.
 
 ## Install from a local checkout
 
@@ -41,7 +54,7 @@ Pi reads the local checkout directly. Start a new session or run `/reload` after
 
 ## Install from GitHub
 
-Once the scaffold is pushed to GitHub, you can install without a local checkout. Use these commands **instead of** the local install for your harness:
+Use these commands **instead of** the local install to get the version on the default branch:
 
 ```sh
 # Claude Code
@@ -64,6 +77,7 @@ pi install git:github.com/DrizzutoJr/drjr-skills
 .agents/plugins/marketplace.json  Codex marketplace manifest
 package.json                      Pi package manifest
 skills/
+  _shared/                        Planning workflow and interview method
   setup-drjr-skills/
   add-external-source/
   create-review-skill/
@@ -77,7 +91,7 @@ skills/
   implement-task/
 ```
 
-Each skill directory contains only a `.gitkeep` so Git tracks it. When implementing a skill, replace its `.gitkeep` with `SKILL.md`. Start with YAML frontmatter containing a `name` that matches the directory and a `description` explaining when to use the skill, then add the instructions. No per-harness copies are needed.
+Install the whole package so each skill can read its sibling `_shared/` references. Directories containing only `.gitkeep` are placeholders for future skills. The interview method adapts [Matt Pocock’s skills](docs/research/pocock-planning.md) under the [MIT license](skills/_shared/pocock-license.md); no separate installation is required.
 
 ## License
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan Epic"
+  short_description: "Agree on a Jira Epic before writing a team-reviewed spec"
+policy:
+  allow_implicit_invocation: false
