@@ -1,0 +1,5 @@
+interface:
+  display_name: "Add External Resource"
+  short_description: "Register a planning source and when to consult it"
+policy:
+  allow_implicit_invocation: true
