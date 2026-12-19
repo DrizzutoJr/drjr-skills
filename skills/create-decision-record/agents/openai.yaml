@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create Decision Record"
+  short_description: "Capture a lasting project choice and its trade-off"
+policy:
+  allow_implicit_invocation: true

@@ -19,6 +19,10 @@ Immediately before updating, re-fetch the target and recheck eligibility: same c
 
 Confirm the saved fields with Jira. On failure, keep the draft in chat, distinguish confirmed changes from remaining work and offer a retry. If the result is uncertain, look up the target or search for a possible creation before retrying. If still uncertain, stop rather than risk a duplicate. Don't report success or hand off without confirmation.
 
+## Check for lasting decisions
+
+After confirming the Jira write and before handoff, apply the [decision threshold](decision-records.md#what-earns-a-record) to choices settled during planning. Skip any choice whose duplicate check remains incomplete, without prompting or delaying handoff. For each remaining qualifying choice, automatically run [create-decision-record](../create-decision-record/SKILL.md) with the confirmed issue reference. Ask for separate approval through that skill, even if no interview was needed. Don't prompt for routine work or existing decisions. A declined or blocked record doesn't undo publication or require another Jira write.
+
 ## Hand off and stop
 
 Return the confirmed linked key and title. Tell the user to start a **new session** with the next skill and key. Use the current harness syntax: Claude Code `/drjr:<skill> KEY`, Codex `$drjr:<skill> KEY`, Pi `/skill:<skill> KEY`. If the skill isn't installed, identify it as the intended next step, not an available command. Never run it yourself.

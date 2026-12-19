@@ -10,7 +10,7 @@ Send only:
 
 - The instruction to read and follow that file, work read-only, return findings directly and never delegate.
 - A concrete objective, the facts or constraints necessary to interpret it, and what to look for.
-- The assigned locations (including the project root for local work), relevant guidance and just the access instructions needed for those sources.
+- The assigned locations (including the project root for local work), any excluded decision directory, relevant guidance and just the access instructions needed for those sources.
 
 Keep the parent skill, planning stage, requested issue type, full conversation and full configuration out of the assignment. Translate the research focus into factual questions. Don't pass secrets or raw transcripts. The investigator doesn't choose the workflow or decide requirements.
 
@@ -22,7 +22,9 @@ Dispatch one investigator to search the configured Jira project for duplicates, 
 
 ## Then: directed investigation
 
-Before the first requirements interview, always assign the current repository, including applicable verification skills and what they cover. The repository needs no registration. Evaluate each `Research Sources` entry in `docs/agents/drjr.md` yourself:
+After Jira discovery and before the first requirements interview, automatically run [lookup-decision-records](../../lookup-decision-records/SKILL.md) in parallel with repository research. Ask which prior choices constrain the specific change and why. Use this helper again for new decision questions. Its dedicated researcher replaces the generic investigator for records. Give ordinary investigators the store location as an exclusion, even within a larger source.
+
+Always assign the current repository, including applicable verification skills and what they cover. The repository needs no registration. Evaluate each `Research Sources` entry in `docs/agents/drjr.md` yourself:
 
 - Honor `Research when` conditions, including mandatory ones. Use each `Description` to assess relevance. Favor investigating plausible connections. Skip unrelated material.
 - For selected entries, pair `Location` and relevant `Guidance` with the system directions named by `Access`. Don't send the selection rules to investigators. Web access permits configured resources and direct supporting references, not general search.
@@ -31,6 +33,7 @@ Before the first requirements interview, always assign the current repository, i
 ## Synthesize and follow up
 
 - Separate observations, confirmed decisions, proposals and unknowns. For conflicting evidence, show the competing claims and references, then ask the user which applies. Never silently pick a winner.
-- Report inaccessible sources together: what failed, what remains unverified and the impact. Ask how to proceed: reauthenticate and retry, supply information, use an authorized alternative or continue without the source. Retain successful findings. Skipping a source never waives mandatory Jira checks. Don't cite inaccessible material as evidence.
+- **Incomplete decision lookup:** Briefly tell the user what couldn't be checked. Continue planning without asking them to restore access or approve proceeding. Ask only about a specific unresolved choice that could materially change the issue and that other evidence can't settle. Never treat incomplete access as no match. Skip recording if duplicates can't be ruled out.
+- For **other inaccessible sources**, report together what failed, what remains unverified and the impact. Ask how to proceed: reauthenticate and retry, supply information, use an authorized alternative or continue without the source. Retain successful findings. Skipping a source never waives mandatory Jira checks. Don't cite inaccessible material as evidence.
 - Carry forward only findings that matter. In `Sources`, pair each contributing link or stable reference with what it established. Prefer a message over an entire channel. Respect the intended audience; don't expose private content. If none contributed, say so.
 - During the interview and drafting, reuse established facts. Delegate targeted follow-ups for new leads or gaps that could materially affect the issue. Stop when more research is unlikely to change it. If no work is needed, explain why and offer to stop.

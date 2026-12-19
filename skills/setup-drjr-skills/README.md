@@ -26,6 +26,18 @@ To change an existing setup, describe just the change:
 example-org instead of the CLI. Keep the same project and sources.
 ```
 
+## Where should decisions live?
+
+Setup asks where you keep decision records. Accept `docs/decisions` in this repository, choose another local directory, or identify an external store. For example:
+
+```text
+Use example-org/engineering on GitHub, directory decisions/identity on main.
+Read through the configured GitHub connector. New records must go through
+pull requests against main, never direct updates.
+```
+
+Setup saves the location and access directions in `## Decision Records`, not as a general research source. It adds instructions to `AGENTS.md` to delegate record access. It doesn't open, create or move records. If you haven't configured a store, existing installations use `docs/decisions`. An inaccessible external store never causes a local copy to be created.
+
 ## What happens next
 
 [View the setup-drjr-skills workflow diagram](../../docs/flow_diagrams/setup-drjr-skills.md)
@@ -36,4 +48,14 @@ Once the configuration is saved or already complete, setup asks:
 
 > Do you have any external resources to add?
 
-Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource and checks access to it. Setup asks again after each registration, duplicate or skip. Say “No more resources” to finish and get a summary. Preview-only requests skip this step.
+Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource and checks access to it. Setup asks again after each registration, duplicate or skip. Say “No more resources” to continue. Preview-only requests skip registration and installation.
+
+## Optional GitHub workflow
+
+If this repository stores the decisions and uses GitHub, setup finishes by asking:
+
+> Would you like me to install the GitHub Actions workflow for decision numbering in this repository? Choose **auto-fix** (commits safe renames to eligible PR branches), **check-only** (reports conflicts without writing), or **skip**.
+
+Setup uses your configured directory, copies the workflow and Python script into `.github/`, and asks before changing existing files. It skips a matching installation. It doesn't commit, push or change repository settings. After merging the files, [configure the required check](../../github/decision-records/README.md#protect-against-concurrent-merges) to catch concurrent merges.
+
+If another repository stores the decisions, [install the workflow there](../../github/decision-records/README.md#install) instead. Skipping installation doesn't affect the rest of setup.

@@ -20,12 +20,15 @@ flowchart TD
         Code["Inspect affected code<br/>and implementation patterns"]
         Dependencies["Check external dependencies<br/>against compatibility docs"]
         External["Check configured sources for<br/>requirements and edge cases"]
+        Decisions["lookup-decision-records:<br/>Ask which prior choices constrain the Task"]
         Verification["Identify verification skills<br/>and gaps in coverage"]
     end
-    Dispatch --> Code & Dependencies & External & Verification
-    Code & Dependencies & External & Verification --> Findings["Synthesize findings and record<br/>what each source established"]
+    Dispatch --> Code & Dependencies & External & Verification & Decisions
+    Code & Dependencies & External & Verification & Decisions --> Findings["Synthesize findings and record<br/>what each source established"]
 
-    Findings -->|Source inaccessible| Access["Report the gap and ask user<br/>how to proceed"]
+    Findings -->|Decision lookup incomplete| Gap["Note the gap and continue<br/>without assuming no match"]
+    Gap --> Assess
+    Findings -->|Other source inaccessible| Access["Report the gap and ask user<br/>how to proceed"]
     Findings -->|Conflicting evidence| Conflict["Show conflicting sources<br/>and ask user which applies"]
     Access -->|User chooses how to proceed| Assess
     Conflict -->|User resolves conflict| Assess
@@ -40,13 +43,14 @@ flowchart TD
     Draft --> Preview["Show the full Task and Jira fields. Ask for approval."]
     Preview -->|User requests changes| Draft
     Preview -->|User approves| Save["Publish: Create or update the Task in Jira"]
-    Save -->|Saved fields confirmed| Key["Return the linked Task key and title"]
+    Save -->|Saved fields confirmed| Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
+    Record --> Key["Return the linked Task key and title"]
     Key -.->|Handoff only| Next(["Direct user to implement-task in a new session, then stop"])
 ```
 
 **Ready for implementation:** Could a fresh agent implement and verify the change using just the Task and repository? Resolve every decision that affects acceptance criteria. Include at least one independently verifiable criterion and a way to prove each one, including important regressions.
 
-**Research:** Always investigate the repository. Keep assignments focused on the requested change and group related questions to avoid redundant work. Use only configured external sources and authorized supporting references. Keep findings in the session and cite contributing sources in the Task. If a source is inaccessible, ask whether to retry, accept user-provided information, use an authorized alternative or continue without it.
+**Research:** Always investigate the repository. Keep assignments focused on the requested change and group related questions to avoid redundant work. Use only configured external sources and authorized supporting references. Keep findings in the session and cite contributing sources in the Task. For incomplete decision lookup, ask only about outstanding choices that materially affect the Task. For other inaccessible sources, ask whether to retry, accept user-provided information, use an authorized alternative or continue without it.
 
 **Jira discovery:** Repeat discovery if scope changes materially. If discovery is incomplete, offer a provisional chat draft only. Wait for a successful search before broader research or publication.
 

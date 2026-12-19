@@ -2,9 +2,9 @@
 
 ## Locate the file
 
-Identify the root of the repository where the user will **plan work**. If ambiguous, ask. Read its agent instructions and any existing `docs/agents/drjr.md`. Resolve paths from that root, not from the installed skill. Stop if a target points outside the repository.
+Identify the root of the repository where the user will **plan work**. If ambiguous, ask. Read its agent instructions and any existing `docs/agents/drjr.md`. Resolve paths from that root, not from the installed skill. Keep configuration edits and local storage inside the repository. An external decision store is a reference, not a setup write target.
 
-Use the user's request and existing project instructions to fill in known facts. Ask only for missing details and decisions. Record approved access methods, not credentials, signed URLs or private source contents. Setup records directions without contacting services. `add-external-resource` may verify read access to the specific resource the user agreed to register. Neither workflow installs tools, changes permissions or runs broader research.
+Use the user's request and existing project instructions to fill in known facts. Ask only for missing details and decisions. Record approved access methods, not credentials, signed URLs or private source contents. Setup records directions without contacting services. `add-external-resource` may verify read access to the specific resource the user agreed to register. Neither workflow installs connectors, changes repository settings or runs broader research. Setup's optional GitHub workflow is a separate local file edit after resource registration.
 
 ## Project and systems
 
@@ -22,10 +22,24 @@ Jira project: <key>
 - **Jira:** <how to access the intended Jira site>
 - **Web:** <how to read authorized URLs>
 
+## Decision Records
+
+- **Location:** docs/decisions
+- **Access:** Local
+
 ## Research Sources
 ```
 
 Require exactly one Jira project key and usable directions for **all four systems**, even if no sources use them yet. A project can span repositories. Name the approved tool or method and enough context to select the right account or instance. A tool's availability alone doesn't establish authorization.
+
+## Decision store
+
+Setup records one authoritative store, separate from `Research Sources`. Keep only directions here, never a record index or contents.
+
+- **Local:** Use `Local` and a repository-relative directory (default `docs/decisions`). Reject paths escaping the repository, including via symlinks. Older configurations without this section use the default until updated.
+- **External:** Use a stable location including the exact repository and directory or equivalent scope, and an `Access` name from `External Systems`. Add `- **Write:** <authorized creation method and destination, or read-only>`. Clarify the intended ref and review route where relevant. Read access alone never grants write access. If the store is read-only or write instructions are missing, allow lookup but report creation as blocked.
+
+Don't register a decision store as a research source. If a broader source includes the store, exclude the decision directory from ordinary research. Changing the location doesn't migrate existing files.
 
 ## Research source
 
@@ -48,7 +62,7 @@ Each resource is one entry under `## Research Sources`:
 
 ## Review and save
 
-1. Check that the proposed configuration meets the project and system requirements and each new or changed source is complete. Preserve unrelated text, formatting, sources and local edits. If nothing needs changing, skip the write and return to the calling workflow. An unchanged base configuration still leads to setup's resource loop unless the request is preview-only.
+1. Check project and system requirements, the selected store during setup and completeness of each new or changed source. Preserve unrelated text, formatting, sources and local edits. If nothing needs changing, skip the write and return to the calling workflow. An unchanged base configuration still leads to setup's resource loop unless the request is preview-only.
 2. Show each proposed path and file or diff for preview-only requests, setup and updates to existing entries. Stop after a preview-only request. For setup, present `docs/agents/drjr.md` and the root `AGENTS.md` together, marking unchanged files. Wait for explicit approval of the full proposal, repeating if revised. If declined, leave all files unchanged. For a new entry via `add-external-resource`, the direct request or accepted offer authorizes that addition; no second confirmation is needed.
 3. Recheck the target files before writing. Reconcile concurrent edits and skip additions already present. Get fresh approval if the intended edit changes. Apply only approved changes. For setup, verify `docs/agents/drjr.md` before adding its instruction to `AGENTS.md`. Create missing parent directories as needed. `add-external-resource` edits only `docs/agents/drjr.md`.
 4. Re-read the results and compare them with the proposal. Report confirmed changes by path. If a write fails or can't be verified, stop and distinguish completed changes from outstanding work.

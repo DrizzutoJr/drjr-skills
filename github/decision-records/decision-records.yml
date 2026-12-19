@@ -1,0 +1,77 @@
+name: Decision records
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  merge_group:
+    types: [checks_requested]
+
+# For validation only, set MODE to check-only and contents to read.
+permissions:
+  contents: write
+
+env:
+  MODE: auto-fix
+  DECISION_DIR: docs/decisions
+
+concurrency:
+  group: decision-records-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  numbering:
+    name: Decision record numbering
+    runs-on: ubuntu-latest
+    env:
+      CAN_PUSH: >-
+        ${{ github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name == github.repository &&
+            github.event.pull_request.user.login != 'dependabot[bot]' }}
+    steps:
+      - name: Check out the proposed commit, not the simulated PR merge
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          fetch-depth: 0
+          persist-credentials: ${{ env.MODE == 'auto-fix' && env.CAN_PUSH == 'true' }}
+
+      - name: Check numbering using the base branch's script
+        id: check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git cat-file -e "$BASE_SHA^{commit}"
+          path=.github/scripts/renumber-decisions.py
+          if ! git cat-file -e "$BASE_SHA:$path" 2>/dev/null &&
+             ! git cat-file -e "$BASE_SHA:.github/workflows/decision-records.yml" 2>/dev/null &&
+             git cat-file -e "HEAD:$path"; then
+            echo 'Installing decision numbering. Checks begin after this PR merges.'
+            exit 0
+          fi
+          script="$RUNNER_TEMP/renumber-decisions.py"
+          git show "$BASE_SHA:$path" > "$script"
+          check=(python3 -I "$script" --base "$BASE_SHA" --directory "$DECISION_DIR")
+          case "$MODE" in
+            auto-fix|check-only) ;;
+            *) echo 'MODE must be auto-fix or check-only'; exit 1 ;;
+          esac
+          if [[ "$MODE" == auto-fix && "$CAN_PUSH" == true ]]; then
+            "${check[@]}" --fix
+            if ! git diff --cached --quiet; then
+              git -c user.name='github-actions[bot]' \
+                  -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                  commit -m 'Renumber new decision records'
+              "${check[@]}"
+              echo 'fixed=true' >> "$GITHUB_OUTPUT"
+            fi
+          else
+            "${check[@]}"
+          fi
+
+      - name: Push only to the PR branch
+        if: steps.check.outputs.fixed == 'true'
+        env:
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: git push origin "HEAD:refs/heads/$HEAD_BRANCH"
