@@ -17,7 +17,8 @@ flowchart TD
     Research --> Design
     Design -->|Feasibility unclear| Experiment[Announce and run an isolated experiment]
     Experiment --> Design
-    Design --> Coverage{Missing verification coverage?}
+    Design --> Seams[Agree which interfaces and outcomes to test]
+    Seams --> Coverage{Missing verification coverage?}
     Coverage -->|Yes| Choice{Ask how to verify the gap}
     Choice -->|Create or extend| Prereq[Add a verification story before dependent work]
     Choice -->|No reusable tooling| Process[Agree on a repeatable check]

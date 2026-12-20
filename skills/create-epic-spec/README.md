@@ -16,9 +16,13 @@ A Jira issue URL containing the key also works. Without one identifiable Epic ID
 
 [View the workflow diagram](../../docs/flow_diagrams/create-epic-spec.md) · [See the spec template](template.md) · [Read a completed sign-in spec](examples.md)
 
-The agent reads the Epic and any existing proposal. It checks relevant [decisions](../lookup-decision-records/README.md), tells you when it's researching and asks focused questions about unresolved choices. You can share evidence during the discussion. [add-external-resource](../add-external-resource/README.md) can offer to register a source **after** the task; using it now doesn't register it.
+The agent reads the Epic and any existing proposal, checks relevant [decisions](../lookup-decision-records/README.md) and tells you when it's researching. You can share evidence during the discussion. [add-external-resource](../add-external-resource/README.md) can offer to register a source **after** the task; using it now doesn't register it.
 
-The spec opens with the problem and proposed solution. When a diagram would help reviewers, the solution ends with a Mermaid diagram. The agent can run isolated feasibility experiments without adding experimental code to the proposal.
+The design process and [template](template.md) are adapted from Matt Pocock’s [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) ([MIT license](../_shared/pocock-license.md)). The agent builds on what you've already settled and asks only about remaining design choices.
+
+The problem and solution describe the change from the user's perspective. When a diagram helps, the solution ends with Mermaid. The agent can run isolated feasibility experiments. The spec records what they establish, not the experimental code.
+
+Before drafting, you agree on where to test the behavior. For example, can the existing sign-in and protected request tests show that an employee lost access, or do you need another way to observe the result? The agent looks for similar tests in the project before proposing a new approach.
 
 Stories are numbered in suggested implementation order. When proof is missing, the agent asks whether to extend an existing skill or process, create one, or document a repeatable check. Approved verification work becomes an early story, before the behavior it verifies. Independent stories can proceed in parallel.
 

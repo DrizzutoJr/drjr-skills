@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Create an Epic spec
 
+Spec design and template adapted from Matt Pocock’s [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) ([MIT license](../_shared/pocock-license.md)).
+
 Write for a fresh `implement-epic` session, not for someone who remembers this conversation. The deliverable is a proposal, not an implementation. The only Jira writes allowed are new, approved comments on the validated Epic: one when the spec PR is raised and one for each published spec revision. Never edit prior comments, change fields or transition the Epic. Resolve references relative to this file; stop if a required reference is missing.
 
 ## 1. Validate one Epic
@@ -27,15 +29,15 @@ Check the working copy, base, local and remote proposal branches and matching PR
 
 ## 3. Design together
 
-Follow the [research coordinator's specification path](../_shared/research/orchestration.md#choose-the-starting-point), including `lookup-decision-records`. Tell the user the question and sources before researching, including follow-ups. Reuse verified facts. Distinguish what the Epic requires, what the repository does today and what you're proposing.
+Start with the Epic, comments, existing proposal and decisions already made together. Distinguish requirements, current behavior and proposed changes. Follow the [research coordinator's specification path](../_shared/research/orchestration.md#choose-the-starting-point), including `lookup-decision-records`. Tell the user the question and sources before each investigation. Reuse confirmed findings; delegate gaps in current behavior, project terminology, affected interfaces and comparable tests. Use the project's glossary if available and define unfamiliar terms on first use. Honor prior decisions and resolve material conflicts with the user.
 
-Use the [grilling method](../_shared/grilling.md). Walk through the intended behavior with the user, starting with decisions that constrain later ones. Talk through a concrete success case and the most consequential failure or boundary case. For revisions, focus the conversation on the disputed behavior and knock-on effects. Pause for answers. Resolve material gaps; leave routine implementation details to `implement-epic`.
+Walk through a concrete success case and the most consequential failure or boundary case with the user. Use the [grilling method](../_shared/grilling.md) only for unresolved choices, starting with decisions that constrain later ones. On revisions, focus on the disputed behavior and its consequences. If the evidence already settles a question, don't interview the user again. Leave routine implementation details to `implement-epic`.
 
-If feasibility could change the design, use a [bounded experiment](../_shared/research/orchestration.md#spec-only-feasibility-checks). During the interview, [resolve verification gaps and order the stories](verification.md) with the user. Capture the order as a recommendation except for actual dependencies.
+If feasibility could change the design, use a [bounded experiment](../_shared/research/orchestration.md#spec-only-feasibility-checks). With the user, [agree where to test, resolve verification gaps and order the stories](verification.md).
 
 Draft the [spec](template.md) in chat. Consult the [completed example](examples.md) if the level of detail is unclear. Consider whether a diagram would make an interaction, boundary or state change clearer. If so, end Solution with Mermaid, check its syntax and keep it consistent with the text through revisions. Don't add one just to repeat the prose.
 
-Before presenting the draft and after changes, check story order, references, verification coverage and the rationale for every implementation decision. Could a fresh agent implement and prove each Epic outcome without making a product, security or compatibility decision? If not, return to the relevant question. Show the complete draft and wait for explicit agreement before dispatching reviewers. This isn't permission to publish.
+Before presenting the draft and after changes, check that the stories cover every agreed actor and outcome. Check story order, references, verification coverage and the rationale for every implementation decision. Could a fresh agent implement and prove each Epic outcome without making a product, security or compatibility decision? If not, return to the relevant question. Show the complete draft and wait for explicit agreement before dispatching reviewers. This isn't permission to publish.
 
 ## 4. Review independently and resolve findings
 

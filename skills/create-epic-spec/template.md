@@ -4,29 +4,33 @@ Link the Jira Epic. Replace the guidance below with the agreed design. Write for
 
 ## Problem Statement
 
-Explain who is affected, what happens today, why it matters and where the current approach falls short.
+Write from the affected person's perspective. What are they trying to do, what gets in their way today and what does that cost them? Keep the proposed fix out of the problem.
 
 ## Solution
 
-Describe the proposed behavior, how the parts interact and what changes for users. Explain significant boundaries, dependencies, failure paths, recovery and rollout constraints. Make the design understandable without the diagram.
+Describe what people will be able to do and what they will observe, including important failures, recovery and rollout differences. Explain interactions only as needed to understand the change. Put technical commitments in Implementation Decisions. The prose should stand on its own.
 
 If a diagram helps a reviewer follow the proposed design, end this section with a GitHub-compatible Mermaid diagram. Otherwise omit it.
 
 ## User Stories
 
-Number the stories in suggested implementation order. Lead with prerequisites, including agreed verification work. Identify real dependencies; ordering alone doesn't make independent stories sequential. These are outcomes in this spec, not Jira issues or a coding checklist.
+Cover every distinct in-scope outcome across actors, including alternate paths, denials, recovery, migration and behavior that must be preserved where relevant. Give each story an actor, capability and benefit. Don't inflate the list with duplicate scenarios or coding tasks.
+
+Number stories in suggested implementation order. Lead with prerequisites, including agreed verification work. Identify mandatory dependencies; independent stories can proceed in parallel. These aren't Jira issues.
 
 1. **US-1:** As a <role>, I want <capability> so that <outcome>.
 
 ## Implementation Decisions
 
-Number consequential choices and agreed constraints. Include a brief rationale with **every** decision: what requirement, risk or trade-off explains the choice? One sentence is enough. Cite relevant prior decisions and leave routine implementation choices open.
+Record the agreed responsibilities of new or changed modules, their interfaces and interactions, schema or API contracts and architectural constraints where consequential. Explain **why** for every decision, citing applicable prior decisions. Leave routine implementation choices open.
+
+Describe durable behavior and contracts, not source paths or code. If a prototype clarified a contract, capture the precise rule (for example, a required field or state transition) in words or the Solution diagram. Leave experimental code out of the spec.
 
 1. **ID-1:** <Decision and rationale, including any ordering constraint.>
 
 ## Testing Decisions
 
-Explain what tests the implementation should add or change, at which level and why. Cover fixtures, failure cases and regressions that matter. Distinguish tests to build from the proof below.
+List the tests to add or change. Name the modules under test, which interfaces to exercise, at what level and why. Describe observable results and side effects, not private calls or internal structure. Include relevant fixtures, failures and regressions. Identify comparable project tests and what to reuse from them; don't invent a precedent. Keep the separate proof plan below.
 
 ## Verification
 
@@ -44,4 +48,4 @@ List one bullet per verification skill or repeatable process. State what to do, 
 
 ## Further Notes
 
-Include useful context not covered above: repository paths, feasibility findings and limitations, supporting references and choices left to implementation. Cite sources alongside the facts they establish. Don't defer unresolved requirements here.
+Include useful context not covered above: feasibility findings and limitations, stable references and choices left to implementation. Keep source locations here as supporting evidence, not instructions about where to edit. Cite sources alongside the facts they establish. Don't defer unresolved requirements here.
