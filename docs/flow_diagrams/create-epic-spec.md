@@ -15,12 +15,24 @@ flowchart TD
     Feedback --> Design[Check prior decisions and discuss design gaps]
     Design -->|Evidence needed| Research[Announce and delegate focused research]
     Research --> Design
-    Design --> Draft{User agrees on draft?}
+    Design -->|Feasibility unclear| Experiment[Announce and run an isolated experiment]
+    Experiment --> Design
+    Design --> Coverage{Missing verification coverage?}
+    Coverage -->|Yes| Choice{Ask how to verify the gap}
+    Choice -->|Create or extend| Prereq[Add a verification story before dependent work]
+    Choice -->|No reusable tooling| Process[Agree on a repeatable check]
+    Coverage -->|No| Order
+    Prereq & Process --> Order[Order stories and map every story and decision to proof]
+    Order --> Draft{User agrees on draft?}
     Draft -->|No| Design
-    Draft -->|Yes| Review[Send the same revision to two reviewers]
+    Draft -->|Yes| Review[Same draft and evidence, fixed prompts, read-only repository access]
     Review --> Security[Security review]
-    Review --> Logic[Logic review]
-    Security & Logic --> Assess[Main agent resolves and verifies clear fixes]
+    Review --> Logic[Logic review including order and verification coverage]
+    Review --> Ready[Implementation-readiness review]
+    Security & Logic & Ready --> Reports{All three reviews complete?}
+    Reports -->|No| Missing[Resolve missing evidence and resume incomplete work or pause]
+    Missing -->|Resumed| Reports
+    Reports -->|Yes| Assess[Main agent resolves and verifies clear fixes]
     Assess --> Open{Anything unresolved?}
     Open -->|No| Material{Material changes still needing approval?}
     Open -->|Unclear or conflicting findings| Check[Propose a fix and ask affected reviewers for one focused check]
@@ -35,12 +47,20 @@ flowchart TD
     Material -->|No| Save[Write and present the reviewed spec locally]
     Save --> File{User approves file?}
     File -->|Changes requested| Design
-    File -->|Yes| Share{Ready to publish and share?}
+    File -->|Yes| Share{Approve PR, Epic comment and Slack delivery?}
     Share -->|No| Resolve[Ask what needs resolving]
     Resolve -->|Revise| Design
     Resolve -->|Stop| Local([Keep local proposal])
     Share -->|Yes| PR[Create or update and verify one PR]
-    PR -->|Confirmed| History{Already announced in Slack?}
+    PR -->|Open and ready for review| Posted{This PR revision recorded on the Epic?}
+    Posted -->|Missing initial publication| Raised[Append PR raised comment]
+    Posted -->|Missing revision| Updated[Append new comment with change summary]
+    Raised & Updated --> Comment[Verify Jira comment for this publication]
+    Posted -->|Already recorded| History{Already announced in Slack?}
+    Posted -->|Unknown| JiraRetry[Report blocker and offer Jira-only retry]
+    Comment -->|Confirmed| History
+    Comment -->|Failed or uncertain| JiraRetry
+    JiraRetry -->|Continue approved Slack delivery| History
     History -->|No| New[Post one announcement in the approval channel]
     History -->|Same revision| Team
     History -->|New revision| Age{Original announcement older than one hour?}
@@ -54,4 +74,4 @@ flowchart TD
     Team -->|User merges| Next([New session with implement-epic and the key])
 ```
 
-**Resuming:** Check existing state before taking action. Preserve unrelated work. If the approved PR is already open and only Slack delivery is missing, resume there with permission. If the spec is merged, base any new proposal on the current merged spec.
+**Resuming:** Check existing state before taking action. Preserve unrelated work. For a confirmed ready PR, check Jira and Slack independently. Retry only the missing delivery with permission. If the spec is merged, base any new proposal on the current merged spec.

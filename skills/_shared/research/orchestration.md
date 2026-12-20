@@ -1,6 +1,6 @@
 # Coordinate research
 
-Coordinate the investigation; the user decides scope and resolves conflicts. Delegate **all investigation**, including Jira discovery, repository exploration, fact checks and verification skill discovery. Keep only useful findings in this session. Never create research files or caches.
+Coordinate the investigation; the user decides scope and resolves conflicts. Delegate **all investigation**, including Jira discovery, repository exploration, fact checks and verification skill or process discovery. Ordinary investigation stays read-only. The separate experiment path below applies only to Epic specification. Keep only useful findings in this session. Never create research files or caches.
 
 ## Dispatch contract
 
@@ -35,10 +35,16 @@ For issue planning, always assign the current repository, including applicable v
 - For selected entries, pair `Location` and relevant `Guidance` with the system directions named by `Access`. Don't send the selection rules to investigators. Web access permits configured resources and direct supporting references, not general search.
 - Group by source, question or both. Run independent assignments in parallel. Choose depth and number based on uncertainty, not a quota. Wait for results before asking questions they could answer.
 
+## Spec-only feasibility checks
+
+When a design decision turns on behavior that inspection can't settle, announce the question and the smallest useful test. Dispatch a separate isolated subagent for that experiment, not the read-only investigator. Give it the question, permitted commands and inputs, excluded decision store and cleanup requirements. No further delegation.
+
+Use a disposable sandbox with test fixtures for local code, tests or a minimal prototype. Keep production systems, credentials, persistent data and the working tree untouched. If safe isolation or authorization is unclear, pause and ask. Return the observation, reproduction steps and limits; discard temporary artifacts. Record findings that affect the design, not experimental code. This is not verification of the finished Epic.
+
 ## Synthesize and follow up
 
 - Separate observations, confirmed decisions, proposals and unknowns. For conflicting evidence, show the competing claims and references, then ask the user which applies. Never silently pick a winner.
 - **Incomplete decision lookup:** Briefly tell the user what couldn't be checked. Continue planning without asking them to restore access or approve proceeding. Ask only about a specific unresolved choice that could materially change the issue and that other evidence can't settle. Never treat incomplete access as no match. Skip recording if duplicates can't be ruled out.
 - For **other inaccessible sources**, report together what failed, what remains unverified and the impact. Ask how to proceed: reauthenticate and retry, supply information, use an authorized alternative or continue without the source. Retain successful findings. Skipping a source never waives mandatory Jira checks. Don't cite inaccessible material as evidence.
-- Carry forward only findings that matter. In `Sources`, pair each contributing link or stable reference with what it established. Prefer a message over an entire channel. Respect the intended audience; don't expose private content. If none contributed, say so.
+- Carry forward only findings that matter. Pair each contributing reference with what it established in the issue’s `Sources` or alongside the relevant fact in a spec. Prefer a message over an entire channel. Respect the intended audience; don't expose private content. If none contributed, say so.
 - During the interview and drafting, reuse established facts. Delegate targeted follow-ups for new leads or gaps that could materially affect the issue. Stop when more research is unlikely to change it. If no work is needed, explain why and offer to stop.

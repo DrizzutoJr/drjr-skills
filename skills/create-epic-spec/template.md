@@ -1,31 +1,47 @@
 # <EPIC_ID>: <short description>
 
-Link the Jira Epic. Replace the guidance below with the agreed design. Write a self-contained spec, not a transcript or a sequence of coding tasks.
+Link the Jira Epic. Replace the guidance below with the agreed design. Write for a reviewer and an implementer who didn't attend the design session.
 
-## Goal and scope
+## Problem Statement
 
-Explain the current problem, who benefits, the observable change and what stays out of scope. Account for each Epic outcome.
+Explain who is affected, what happens today, why it matters and where the current approach falls short.
 
-## Behavior
+## Solution
 
-Walk through the main flow and important alternatives. For each consequential edge case, state the starting conditions, action and observable result. Identify who can do what, including denial and recovery where relevant.
+Describe the proposed behavior, how the parts interact and what changes for users. Explain significant boundaries, dependencies, failure paths, recovery and rollout constraints. Make the design understandable without the diagram.
 
-## Design and decisions
+If a diagram helps a reviewer follow the proposed design, end this section with a GitHub-compatible Mermaid diagram. Otherwise omit it.
 
-Anchor the change in the affected components or repository paths. Explain responsibilities, interfaces, data flow, state transitions and invariants where they matter. Distinguish current behavior from proposed behavior. Give reasons for consequential choices and relevant alternatives ruled out. Include applicable decision references with the constraints they impose.
+## User Stories
 
-## Dependencies and safeguards
+Number the stories in suggested implementation order. Lead with prerequisites, including agreed verification work. Identify real dependencies; ordering alone doesn't make independent stories sequential. These are outcomes in this spec, not Jira issues or a coding checklist.
 
-Identify prerequisites, cross-system ownership, security and privacy requirements. Cover compatibility, migration, rollout, monitoring and rollback only where they affect safe delivery. State what happens when dependencies fail.
+1. **US-1:** As a <role>, I want <capability> so that <outcome>.
 
-## Acceptance and verification
+## Implementation Decisions
 
-For every outcome, specify independently checkable criteria and how to prove each one. Include meaningful failures and regressions. Name confirmed verification skills and their coverage, or describe the action, expected result and evidence to capture. These are planned checks, not test results.
+Number consequential choices and agreed constraints. Include a brief rationale with **every** decision: what requirement, risk or trade-off explains the choice? One sentence is enough. Cite relevant prior decisions and leave routine implementation choices open.
 
-## Left to implementation
+1. **ID-1:** <Decision and rationale, including any ordering constraint.>
 
-List only meaningful choices `implement-epic` can make within the agreed constraints. Omit this section if empty. Return unresolved requirements to the user rather than burying them here.
+## Testing Decisions
 
-## Sources
+Explain what tests the implementation should add or change, at which level and why. Cover fixtures, failure cases and regressions that matter. Distinguish tests to build from the proof below.
 
-Pair each contributing stable reference with what it establishes. Include the substance needed to implement the design without access to private conversations. Keep sensitive details out of the spec.
+## Verification
+
+List one bullet per verification skill or repeatable process. State what to do, what must happen and what evidence to retain. Under each, list the stories and decisions it verifies with a specific claim for each reference. Omit an empty subgroup.
+
+- **<Skill or process> — <Existing, Create, Update or manual process>.** <Action, expected observation and evidence.>
+  - **User Stories**
+    - **US-1** — <Observable outcome this check proves.>
+  - **Implementation Decisions**
+    - **ID-1** — <Evidence that the decision was followed.>
+
+## Out of Scope
+
+- <Explicit exclusion or behavior that must remain unchanged.>
+
+## Further Notes
+
+Include useful context not covered above: repository paths, feasibility findings and limitations, supporting references and choices left to implementation. Cite sources alongside the facts they establish. Don't defer unresolved requirements here.

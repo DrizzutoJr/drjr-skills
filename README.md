@@ -13,7 +13,7 @@ For example, deciding how all services should handle sign-in might need an Epic.
 
 ## From Epic to reviewed spec
 
-Run [`create-epic-spec`](skills/create-epic-spec/README.md) with a Jira Epic key to design the change, get independent security and logic reviews, and review the spec locally. With your approval, the skill opens a PR and posts it to your team's Slack approval channel. Run it again with the same key to address feedback on that PR.
+Run [`create-epic-spec`](skills/create-epic-spec/README.md) with a Jira Epic key to design the change, get independent security, logic and implementation-readiness reviews, and review the spec locally. With your approval, the skill opens a PR, links it in a comment on the Jira Epic and posts it to your team's Slack approval channel. Run it again with the same key to address feedback on that PR. Each published spec revision adds a new Epic comment summarizing what changed.
 
 [Setup](skills/setup-drjr-skills/README.md#where-do-specs-and-pr-announcements-go) records the spec directory, proposal branch pattern and Slack approval channel. If you installed an earlier version, rerun setup to add these settings.
 

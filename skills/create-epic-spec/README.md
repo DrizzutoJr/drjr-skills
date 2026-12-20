@@ -1,6 +1,6 @@
 # create-epic-spec
 
-Turn a Jira Epic into a spec that an implementation agent can use without the design conversation. You and the agent settle what matters, two reviewers check the proposal, and your engineering team reviews the spec in a pull request. This skill doesn't edit Jira, implement the change or merge the PR.
+Turn a Jira Epic into a spec that an implementation agent can use without the design conversation. You and the agent settle what matters, three independent reviewers check the proposal, and your engineering team reviews the spec in a pull request. It records the initial PR and each published spec revision in separate Jira comments. It never changes Epic fields or status, implements the change or merges the PR.
 
 ## Run the skill
 
@@ -18,13 +18,45 @@ A Jira issue URL containing the key also works. Without one identifiable Epic ID
 
 The agent reads the Epic and any existing proposal. It checks relevant [decisions](../lookup-decision-records/README.md), tells you when it's researching and asks focused questions about unresolved choices. You can share evidence during the discussion. [add-external-resource](../add-external-resource/README.md) can offer to register a source **after** the task; using it now doesn't register it.
 
-After you agree on the draft, separate security and logic reviewers check the same version. The main agent fixes and verifies straightforward findings without another review. If a finding is unclear, it proposes a resolution and asks only the affected reviewers for one focused follow-up. If they still disagree or the choice is yours to make, the agent explains the trade-offs and asks you to decide. Material changes always need your agreement before the file is saved.
+The spec opens with the problem and proposed solution. When a diagram would help reviewers, the solution ends with a Mermaid diagram. The agent can run isolated feasibility experiments without adding experimental code to the proposal.
 
-With the setup defaults, review `docs/specs/HOM-123.md` on `HOM-123/epic-spec-proposal`. Approving the file doesn't publish it. You get a separate preview and a choice about opening the PR and sharing it in Slack. Say what's missing to keep revising, or stop with the local file.
+Stories are numbered in suggested implementation order. When proof is missing, the agent asks whether to extend an existing skill or process, create one, or document a repeatable check. Approved verification work becomes an early story, before the behavior it verifies. Independent stories can proceed in parallel.
+
+**Implementation Decisions** gives a reason for every numbered choice. **Testing Decisions** explains what tests to build and why. **Verification** groups the evidence by skill or process, with the user stories and implementation decisions each one proves listed underneath.
+
+### Independent reviews
+
+After you agree on the draft, three reviewers work in parallel. Each receives the same draft and evidence, the [shared review instructions](reviewers/shared.md) and one fixed role prompt:
+
+- **[Security](reviewers/security.md):** Are access boundaries, sensitive data and safeguards preserved even when something goes wrong?
+- **[Logic](reviewers/logic.md):** Does the design cover the Epic, and would the planned checks catch incorrect behavior?
+- **[Implementation readiness](reviewers/implementation-readiness.md):** Could a fresh agent implement and verify the spec without the original conversation or a missing product decision?
+
+Each reviewer can independently inspect local code, configuration, documentation, tests and verification definitions. They don't run code, edit files, access decision records directly or contact external services. The [dispatch template](SKILL.md#4-review-independently-and-resolve-findings) shows exactly what they receive.
+
+For example, in the [sign-in spec](examples.md#verification), checking only that a disabled employee can't sign in would miss a session left open through deactivation and reactivation. A reviewer would identify US-3 and ID-3, explain how the old session could regain access and describe the check that would catch it.
+
+The main agent fixes and verifies straightforward findings without another review. If a finding is unclear, it proposes a resolution and asks only the affected reviewers for one focused follow-up. If they still disagree or the choice is yours to make, the agent explains the trade-offs and asks you to decide. Material changes always need your agreement before the file is saved.
+
+With the setup defaults, review `docs/specs/HOM-123.md` on `HOM-123/epic-spec-proposal`. Approving the file doesn't publish it. You get a separate preview and a choice about opening the PR, commenting on the Epic and sharing the PR in Slack. Say what's missing to keep revising, or stop with the local file.
 
 ## What the team sees
 
 Example PR title: `(spec)HOM-123 : Introduce centralized sign-in for internal applications`. The PR description includes every review talking point. For Slack’s **Important Notes**, the agent selects up to five of those points, most important first. Both Slack messages link to the PR, proposed spec and Epic, then mention the Jira assignee when their Slack identity is confirmed. The spec link follows the proposal branch in Slack and the PR description.
+
+### Jira Epic comments
+
+When the PR is ready for review, the agent comments on the Epic:
+
+> The spec PR for HOM-123 has been raised and is ready for review: https://github.com/example/app/pull/42
+
+Each published spec revision gets a new comment so readers can follow how the proposal evolved:
+
+> The spec PR for HOM-123 has been updated and is ready for review: https://github.com/example/app/pull/42
+>
+> Summary of Change: Both apps must now reject sessions opened before deactivation, even after the employee is re-enabled. This prevents an idle session from regaining access.
+
+Earlier comments stay intact. Retrying the same revision checks for delivery first, without reopening the PR or repeating a successful Slack announcement.
 
 ### Initial announcement
 
@@ -64,7 +96,7 @@ Continue in the same session or start a new one with the same key. For example:
 ```text
 /drjr:create-epic-spec HOM-123 The team wants the spec to clarify what
 happens to an open session if an employee is disabled and re-enabled
-between requests. Resolve the conflict in the acceptance criteria
+between requests. Resolve the conflict in the verification steps
 against main and update the existing PR.
 ```
 

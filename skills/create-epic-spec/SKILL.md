@@ -1,12 +1,12 @@
 ---
 name: create-epic-spec
-description: Design or revise an implementation-ready spec for one Jira Epic, review it with two subagents and share the approved PR with engineering. Explicit invocation only.
+description: Design or revise an implementation-ready spec for one Jira Epic, review it with three independent subagents and share the approved PR with engineering. Explicit invocation only.
 disable-model-invocation: true
 ---
 
 # Create an Epic spec
 
-Write for a fresh `implement-epic` session, not for someone who remembers this conversation. The deliverable is a proposal, not an implementation. Keep Jira read-only. Resolve references relative to this file; stop if a required reference is missing.
+Write for a fresh `implement-epic` session, not for someone who remembers this conversation. The deliverable is a proposal, not an implementation. The only Jira writes allowed are new, approved comments on the validated Epic: one when the spec PR is raised and one for each published spec revision. Never edit prior comments, change fields or transition the Epic. Resolve references relative to this file; stop if a required reference is missing.
 
 ## 1. Validate one Epic
 
@@ -31,23 +31,49 @@ Follow the [research coordinator's specification path](../_shared/research/orche
 
 Use the [grilling method](../_shared/grilling.md). Walk through the intended behavior with the user, starting with decisions that constrain later ones. Talk through a concrete success case and the most consequential failure or boundary case. For revisions, focus the conversation on the disputed behavior and knock-on effects. Pause for answers. Resolve material gaps; leave routine implementation details to `implement-epic`.
 
-[Plan verification](../_shared/verification.md) and draft the [spec](template.md) in chat. Consult the [completed example](examples.md) only if the level of detail is unclear. Could a fresh agent implement and prove each Epic outcome using the spec and repository without making a product, security or compatibility decision? If not, return to the relevant question. Show the complete draft and ask whether it captures the agreed design. Wait for explicit agreement before dispatching reviewers. This isn't permission to publish.
+If feasibility could change the design, use a [bounded experiment](../_shared/research/orchestration.md#spec-only-feasibility-checks). During the interview, [resolve verification gaps and order the stories](verification.md) with the user. Capture the order as a recommendation except for actual dependencies.
 
-## 4. Resolve review findings
+Draft the [spec](template.md) in chat. Consult the [completed example](examples.md) if the level of detail is unclear. Consider whether a diagram would make an interaction, boundary or state change clearer. If so, end Solution with Mermaid, check its syntax and keep it consistent with the text through revisions. Don't add one just to repeat the prose.
 
-Start **two independent, isolated, read-only subagents in parallel**. Give both the same numbered draft, relevant Epic requirements, confirmed constraints and applicable team feedback, not the conversation or credentials. For each finding, ask for the affected section, concrete scenario, impact, proposed correction and how to tell it's resolved. Otherwise ask for a clear “no findings.” No edits, further delegation, direct decision-store access or external actions.
+Before presenting the draft and after changes, check story order, references, verification coverage and the rationale for every implementation decision. Could a fresh agent implement and prove each Epic outcome without making a product, security or compatibility decision? If not, return to the relevant question. Show the complete draft and wait for explicit agreement before dispatching reviewers. This isn't permission to publish.
 
-- **Security reviewer:** Check access boundaries, data handling, privacy, safe failure and whether the spec requires evidence for relevant safeguards.
-- **Logic reviewer:** Trace outcomes through the design and acceptance criteria. Check contradictions, impossible states, ordering, retries, dependencies, regressions and missing cases.
+## 4. Review independently and resolve findings
 
-You own resolution. Read both reviews, combine related findings and handle each as follows:
+Tell the user the reviewers will check the draft against the repository. Resolve [shared instructions](reviewers/shared.md) and each role prompt to absolute paths. If isolation, instructions or repository access are unavailable, pause rather than substituting an inline review.
+
+Start **three fresh, isolated, read-only subagents in parallel**, one each for [security](reviewers/security.md), [logic](reviewers/logic.md) and [implementation readiness](reviewers/implementation-readiness.md). Enforce read-only permissions where supported.
+
+Use this dispatch verbatim, filling only the placeholders. Each full review gets the same numbered draft, repository snapshot and evidence; only the role path differs. Pass relevant facts, not the conversation, credentials, raw decision records, your assessment or another reviewer's findings. Don't summarize or rewrite the prompts.
+
+```text
+Read and follow both instruction files before reviewing independently:
+{absolute_shared_path}
+{absolute_role_path}
+
+Mode: {Full review or Focused follow-up}
+Repository: {absolute_project_root and revision}
+Excluded decision store: {configured location, default docs/decisions}
+Epic: {canonical key and requirements}
+Relevant Epic comments: {facts}
+Confirmed constraints and prior decisions: {constraints and stable references}
+Research and feasibility evidence: {findings, sources and limits}
+Team feedback: {relevant feedback}
+Focus: {none for full review; otherwise finding IDs, scenarios, objections and proposed resolution}
+Draft revision: {revision identifier}
+Specification:
+{complete numbered draft for full review; affected passages for focused follow-up}
+```
+
+Wait for all three full reports. A failed or **Incomplete** review isn't a clean result. Resolve missing inputs through the appropriate research or decision lookup path and resume only the missing review work. If blocked, report why and pause.
+
+You own resolution. Combine related findings, retaining their IDs, and handle each as follows:
 
 - **Clear fix:** If the agreed design already determines the answer, make the correction and check it against the reported scenario and the rest of the spec. For example, align a contradictory example with the agreed access rule. If the draft already covers the case, identify the passage that resolves it. Move on without another review.
-- **Uncertain or conflicting findings:** Propose a resolution. Send the relevant passages, objections and reasoning to just the affected reviewer, or both if the issue spans their concerns. Ask for one focused check of what remains unresolved, not another full review. Apply and verify the resolution if clear.
+- **Uncertain or conflicting findings:** Propose a resolution. Use the same dispatch in **Focused follow-up** mode once for each affected role only. Include the relevant objections without attributing them or requesting consensus. Apply and verify a clear resolution. Escalate remaining disagreement or missing evidence to the user rather than repeating the exchange.
 - **Still unresolved or requires a user decision:** Stop the exchange. Explain the concrete disagreement, options and trade-offs, ask the user the specific question that will settle it and wait. Go directly to the user for a policy choice the agents can't make. Apply their answer and check the affected scenarios without reopening settled findings.
 
-Proceed once both reviews have returned and every finding is accounted for. A failed review isn't a clean review. Before saving, get user agreement on any material change to scope, behavior, contracts, security, rollout or acceptance criteria, even if the fix was quick. Don't ask twice about a change the user already approved.
+Proceed once all three reviews are complete and every finding is accounted for. Before saving, get user agreement on any material change to scope, behavior, contracts, security, rollout or acceptance criteria, even if the fix was quick. Don't ask twice about a change the user already approved.
 
 ## 5. Save, share and hand off
 
-Follow [local review and publication](publication.md). Keep the spec local until the user approves both the file and sharing. For feedback at any point, including after publication, resume at the existing proposal, repeat design and review for changes to meaning, and obtain fresh approval before publishing the revision.
+Follow [local review and publication](publication.md). Keep the spec local until the user approves both the file and sharing. Confirm the PR is ready for review before commenting on the Epic or announcing it in Slack. For feedback at any point, including after publication, resume at the existing proposal, repeat design and review for changes to meaning, and obtain fresh approval before publishing the revision.

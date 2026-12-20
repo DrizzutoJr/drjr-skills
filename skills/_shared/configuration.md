@@ -19,7 +19,7 @@ Jira project: <key>
 
 - **Slack:** <workspace, read method and approved sender for PR announcements>
 - **GitHub:** <how to access the intended organization or repositories>
-- **Jira:** <how to access the intended Jira site>
+- **Jira:** <site, access method and how to post approved spec PR comments, or read-only>
 - **Web:** <how to read authorized URLs>
 
 ## Decision Records

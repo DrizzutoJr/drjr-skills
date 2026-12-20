@@ -1,49 +1,92 @@
-This fictional spec continues the [centralized sign-in Epic](../plan-epic/examples.md#introduce-centralized-sign-in-for-internal-applications). The paths, provider contract and verification skill below are examples, not project requirements.
+This fictional spec continues the [centralized sign-in Epic](../plan-epic/examples.md#introduce-centralized-sign-in-for-internal-applications). The paths, provider contract and verification skill are illustrative.
 
 # HOM-123: Introduce centralized sign-in for internal applications
 
 [Epic HOM-123](https://example.atlassian.net/browse/HOM-123)
 
-## Goal and scope
+## Problem Statement
 
-Employees currently use separate passwords for Inventory and Orders. After migration, disabling one company identity must prevent access to both applications, including through an open session. Each application can migrate independently. Keep existing employee accounts and roles. Customer sign-in, role management and replacing the identity provider are out of scope.
+Employees have separate passwords for Inventory and Orders. Administrators must disable access twice when someone leaves, and the [offboarding review](https://issues.example.com/browse/OPS-17) found accounts that stayed active. Disabling one company identity needs to prevent access to both applications, including through sessions that are already open.
 
-## Behavior
+## Solution
 
-- An active employee signs in through the company provider and returns to the requested local page with the same permissions as before. Someone with access only to Orders still cannot enter Inventory. Customer sessions never authorize employee operations, even for someone with both accounts.
-- An identity without exactly one active, linked account in the requested app gets a generic access denial. Never create an account, guess a match by email or grant a default role.
-- Disabling an identity blocks new sign-ins and invalidates all prior sessions, even if the identity is re-enabled before the next request. A request already authorized may finish. Re-enabling requires fresh authentication.
-- If the provider cannot confirm status, return a temporary-unavailable response without performing the protected operation. Allow a retry when the provider recovers. Never fall back to a local employee password.
+Migrate one application at a time. In each migrated app, an employee signs in through the company provider and returns to the requested local page with the same permissions. The provider confirms identity; the application still decides what the employee may do. An Orders-only employee cannot enter Inventory.
 
-## Design and decisions
+The provider increments a session generation whenever it disables an identity. Bind each session to the generation at authentication. Check the current status and generation at session creation and on every protected request. A request already authorized may finish. Even if an employee is re-enabled before their next request, the old session remains invalid and they must sign in again.
 
-Use the existing company sign-in adapter in `shared/identity` to validate the login response for the requesting application. Link its stable issuer and subject pair to the existing local account. Email addresses can be reassigned, so a matching address is not proof of identity.
+For each protected employee operation after migration:
 
-The provider increments an identity's session generation on every deactivation. The sign-in adapter binds each session to the generation at authentication. At session creation and on every protected request, require an active identity, a matching current generation and an eligible local account. Reject stale sessions rather than refreshing their generation. Use the local account for permissions. We accept the extra status lookup rather than letting a disabled employee retain access until a session expires. Do not reuse a cached “active” result across requests.
+```mermaid
+flowchart TD
+    Request[Employee operation] --> Session{Valid employee session?}
+    Session -->|No| Deny[Deny without performing operation]
+    Session -->|Yes| Status{Provider status available?}
+    Status -->|No| Retry[Return temporarily unavailable]
+    Status -->|Yes| Active{Active and generation matches?}
+    Active -->|No| Revoke[Invalidate session and deny]
+    Active -->|Yes| Local{Linked account permits operation?}
+    Local -->|No| Deny
+    Local -->|Yes| Allow[Perform operation]
+```
 
-## Dependencies and safeguards
+## User Stories
 
-The identity team registers each application's callback and provides the status endpoint and verified account mappings. Before switching an app, reconcile only that app's active local employee accounts against the mappings. Missing or duplicate links block that app's cutover, not the other app's.
+1. **US-1:** As an engineer, I want `verify-employee-access` to detect stale sessions so I can catch an offboarding failure before rollout.
+2. **US-2:** As an employee, I want to sign in with my company identity without losing or gaining permissions.
+3. **US-3:** As an administrator, I want disabling one identity to stop both new and existing access so offboarding works even if a session is idle.
+4. **US-4:** As a customer, I want my sign-in, password recovery and open sessions to keep working during employee migration.
+5. **US-5:** As an operator, I want to migrate and pause each application independently so a configuration error in one does not interrupt the other.
 
-At cutover, retire existing employee sessions and disable local employee sign-in and password reset together. Monitor sign-in denials and status-check failures per app. Record counts and reason codes, not tokens or provider responses. If access checks fail, pause the next rollout and restore the last working provider-enabled release or place employee access in maintenance mode. Do not restore the password bypass.
+Complete US-1 before implementing US-3. The account-linking work in US-2 and the verifier in US-1 can proceed in parallel. Verify US-2, US-3 and US-4 in staging before each app’s cutover in US-5.
 
-## Acceptance and verification
+## Implementation Decisions
 
-Use a test workspace and retain redacted evidence. These checks apply to both apps unless noted.
+1. **ID-1:** Extend the existing verifier before changing session enforcement. It already covers new sign-ins, but they can fail correctly while an old session still works.
+2. **ID-2:** Use the adapter in `shared/identity` to validate responses for the requesting app. Match issuer and subject to exactly one active local account. Deny unmatched identities without provisioning or matching by email; addresses can be reassigned. Keep role checks local.
+3. **ID-3:** Require a fresh status and generation check on each request. Never refresh a stale generation in place. The extra lookup prevents an old session from regaining access after reactivation.
+4. **ID-4:** If status is unavailable, allow retry after recovery but grant no session or protected operation. Without current status, the app cannot rule out deactivation. Count denials and failures by app and reason so operators can diagnose outages without logging tokens or provider payloads.
+5. **ID-5:** Block an app's cutover on missing or duplicate mappings for its active local employees. At cutover retire employee sessions, local passwords and reset links together. On failure restore a working provider-enabled release or use employee maintenance mode. Restoring local passwords would let disabled employees bypass the provider.
+6. **ID-6:** Keep customer authentication separate. A customer session must never authorize an employee operation because a dual-role user can retain customer access after losing employee privileges.
 
-1. **Independent migration.** Switch only Inventory. Capture successful provider sign-in there and unchanged Orders and customer sign-in flows. Confirm old Inventory employee sessions, passwords and reset links no longer work. An Orders-only employee without an Inventory mapping must not block cutover. Repeat with the apps reversed.
-2. **Permissions stay local.** Compare account IDs and allowed operations before and after sign-in. Confirm an Orders-only employee cannot enter Inventory. Try an unlinked identity with the same email as an existing account; verify denial and unchanged account and role counts.
-3. **Offboarding covers open sessions.** Use `verify-employee-access` to sign in to both apps, disable the identity and capture denied new sign-ins. Separately replay an authenticated request in each open session. Confirm denial, invalidation and no protected change. Repeat with no requests between disable and re-enable. Old sessions must fail and fresh sign-in must succeed.
-4. **Failure is safe and recoverable.** In staging, simulate a status timeout during sign-in and a protected write. Capture temporary-unavailable responses, no new session or write, and a successful retry after recovery. Check that logs contain no tokens or provider payloads.
-5. **Cutover can stop safely.** Omit the mapping for an active Orders account, then try a duplicate mapping. Show that Orders stays on its previous configuration and Inventory remains usable. Exercise maintenance mode after cutover and verify employee passwords still fail.
-6. **Customer access is independent.** Before and after each cutover and during employee maintenance, verify customer sign-in, existing sessions, normal operations and password recovery. For a dual-role user, disable employee access and confirm a customer session still cannot perform an employee write.
+## Testing Decisions
 
-## Left to implementation
+1. Use deterministic provider fixtures for active, disabled, re-enabled and unavailable states. Include a session issued before deactivation so the test can detect an implementation that checks only current status.
+2. Exercise the real adapter and permissions in both apps against the test provider. Include a reassigned email, a response for the wrong app and an Orders-only employee.
+3. Rehearse each migration order in staging. Keep a customer session open through cutover and employee maintenance to detect changes to shared routes.
 
-Choose how the applications share the access checks and how operators inspect mapping discrepancies. Neither choice may weaken the access checks or expose identity data in logs.
+## Verification
 
-## Sources
+- **Verifier baseline — manual process.** Before implementing session enforcement, run the updated verifier against known stale-session and correctly rejecting fixtures. Retain both results and the change history.
+  - **User Stories**
+    - **US-1** — The verifier flags the stale session that still works and passes the rejecting fixture.
+  - **Implementation Decisions**
+    - **ID-1** — The verifier change and baseline run precede the US-3 behavior change.
+- **`verify-employee-access` — Update.** In both apps capture redacted sign-in and protected-write results before and after disabling an employee. Repeat with no requests between disable and re-enable.
+  - **User Stories**
+    - **US-2** — The active employee reaches the requested page using company sign-in.
+    - **US-3** — While disabled, new sign-ins and existing sessions fail without a write. After reactivation only fresh sign-in restores access.
+  - **Implementation Decisions**
+    - **ID-3** — A provider trace shows a fresh check on consecutive requests. The pre-deactivation session fails even when the current status is active.
+- **Account and role comparison — manual process.** Compare account IDs, role assignments, account counts and allowed operations before and after migration. Capture denial results for invalid identities.
+  - **User Stories**
+    - **US-2** — Existing permissions are unchanged. Orders-only employees cannot access Inventory.
+  - **Implementation Decisions**
+    - **ID-2** — Inspect the adapter's issuer and subject lookup. A reused email or wrong-app response grants no access and creates no account.
+- **Outage and rollout rehearsal — manual process.** Record each app's cutover state, customer checks, provider failure counters and redacted logs. Simulate missing and duplicate mappings, a status timeout and employee maintenance.
+  - **User Stories**
+    - **US-4** — Customer sign-in, password recovery and an existing customer operation still work before, during and after each transition.
+    - **US-5** — Only the incorrectly mapped app stops rollout. An Orders-only employee without an Inventory account does not block Inventory.
+  - **Implementation Decisions**
+    - **ID-4** — A timeout issues no session and commits no write. The retry succeeds after recovery. Counters reflect the failure without sensitive log content.
+    - **ID-5** — Old employee sessions, passwords and reset links fail after cutover, including during recovery.
+    - **ID-6** — A dual-role user's customer session still cannot perform an employee write.
 
-- [HOM-123](https://example.atlassian.net/browse/HOM-123) — affected applications, independent rollout and unchanged roles.
-- [Access review OPS-17](https://issues.example.com/browse/OPS-17) — missed deactivations motivated centralized offboarding.
-- `docs/identity/consumers.md` — provider registration, stable identifiers, status and session generation.
+## Out of Scope
+
+- Replacing the company identity provider.
+- Creating employee accounts or changing application roles.
+- Changing customer authentication or recovery policy.
+
+## Further Notes
+
+The identity team registers each callback and provides verified account mappings. See `docs/identity/consumers.md` for the provider's status and session generation contract. The implementation agent can choose how to share the access checks and how operators inspect mapping discrepancies without exposing identity data.

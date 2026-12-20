@@ -1,0 +1,16 @@
+# Plan verification during design
+
+Use the [shared verification rules](../_shared/verification.md) for evidence. Verification is a plan for implementation, not a claim that the proposal works.
+
+## Resolve gaps with the user
+
+1. Sketch the stories and implementation decisions. Have the repository investigator check the actual coverage of existing skills and repeatable processes, including partial coverage. Reuse confirmed findings. If access is incomplete, report what's unknown rather than declaring a gap.
+2. For each uncovered behavior, explain the missing proof and ask whether to **extend** a suitable existing skill or process, **create** a new one, or **document a repeatable check** without building reusable tooling. Offer only viable options. Recommend an extension when the behavior fits an existing responsibility. Group gaps with the same remedy, then wait for a choice.
+3. If approved, add the creation or update as an early engineering user story. Name what it must detect, mark it **Create** or **Update** in Verification and identify the dependent stories. The implementation agent builds it **before** the behavior it checks, using `create-prove-it-skill` for skills when available. Don't create permanent tooling or Jira issues during speccing.
+4. If the user declines reusable tooling, agree on a manual or other repeatable process with a clear pass condition and evidence. If no credible check is possible, explain the remaining gap and pause for a decision.
+
+## Order and check the draft
+
+- Order all stories by prerequisites and then a sensible delivery sequence. Say which dependencies are mandatory. Leave independent work free to proceed in parallel. Resolve cycles before proposing the order.
+- Verify the verifier separately. For approved verification work, include a process showing it detects the missing behavior before implementation where feasible, then passes after the change. Use known failing and passing fixtures if a live baseline isn't possible. A verifier cannot prove its own correctness just by reporting success.
+- Map every story and implementation decision to at least one concrete check. Use inspection of code, configuration or change history where runtime behavior alone cannot prove a decision. Multiple checks may cover the same ID. Check that every reference resolves, the evidence proves the stated claim and every Epic outcome is covered. Repeat after revisions; preserve existing IDs where possible and update references together.
