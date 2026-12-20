@@ -12,7 +12,9 @@ flowchart TD
     Existing --> Project
     Project --> Systems["Collect access instructions for<br/>Slack, GitHub, Jira and the web"]
     Systems --> Store["Confirm decision store: docs/decisions by default,<br/>another local directory or external source"]
-    Store --> Sources["Keep existing research sources<br/>or start with an empty list"]
+    Store --> Specs["Confirm spec directory and proposal branch pattern"]
+    Specs --> Slack["Choose the Slack approval channel for all drjr PRs"]
+    Slack --> Sources["Keep existing research sources<br/>or start with an empty list"]
 
     Sources --> Rule["Set AGENTS.md rules for reading drjr.md<br/>and delegating decision record access"]
     Rule --> Ready{"Both files ready?"}
@@ -42,7 +44,7 @@ flowchart TD
 
 **Project changes:** If the Jira project changes, ask which existing project-specific directions and sources still apply. Don't silently carry them over or discard them.
 
-**Readiness:** Require one Jira project, instructions for all four systems and one decision store. Setup doesn't open or migrate records. A source list is optional. Pause on unanswered questions rather than saving a partial configuration. Missing or unknown isolated subagent support blocks planning, not saving the file.
+**Readiness:** Require one Jira project, instructions for all four systems, one decision store, a spec directory and branch pattern, and a Slack approval channel. Setup doesn't open or migrate records. A source list is optional. Pause on unanswered questions rather than saving a partial configuration. Missing or unknown isolated subagent support blocks planning, not saving the file.
 
 **Resource loop:** Once the base configuration is verified or already complete, ask whether the user has any external resources to add. For each yes, run [add-external-resource](add-external-resource.md) for one resource, then ask again. Reuse any details the user already provided. A duplicate or skipped resource returns to the same prompt. Wait for an answer; proceed to the workflow offer only when the user says there are no more resources. Preview-only requests skip both steps.
 

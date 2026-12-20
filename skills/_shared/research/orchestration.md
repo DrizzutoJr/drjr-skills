@@ -14,6 +14,11 @@ Send only:
 
 Keep the parent skill, planning stage, requested issue type, full conversation and full configuration out of the assignment. Translate the research focus into factual questions. Don't pass secrets or raw transcripts. The investigator doesn't choose the workflow or decide requirements.
 
+## Choose the starting point
+
+- **Planning a Jira issue:** Start with Jira discovery below.
+- **Specifying a validated Epic:** The target is already fixed. Start at directed investigation. Use the existing Epic, spec and reviewed evidence first. Run decision lookup and honor required source rules; delegate repository, Jira, verification and other checks only for remaining gaps. Tell the user what you're checking and why before each research round. Ask if unsure whether an optional investigation is worthwhile. For a source the user offers as evidence, confirm the intended scope if unclear and use only the authorized location and access method. Using evidence doesn't register it.
+
 ## First: Jira discovery alone
 
 Dispatch one investigator to search the configured Jira project for duplicates, similar or completed work and dependencies. Restrict this assignment to that project only, even when tickets link elsewhere. Give it the intent, project, any target key to exclude, and Jira access instructions. Ask it to search capability, component and alternate terms across issue types, statuses and repositories, not just exact titles or labels. Have it inspect plausible matches and return keys, links, types, status categories and concrete overlap or relevance. Require an explicit search result: matches, no matches, or incomplete Jira access. Links outside the project are leads for later, not failed Jira checks.
@@ -22,9 +27,9 @@ Dispatch one investigator to search the configured Jira project for duplicates, 
 
 ## Then: directed investigation
 
-After Jira discovery and before the first requirements interview, automatically run [lookup-decision-records](../../lookup-decision-records/SKILL.md) in parallel with repository research. Ask which prior choices constrain the specific change and why. Use this helper again for new decision questions. Its dedicated researcher replaces the generic investigator for records. Give ordinary investigators the store location as an exclusion, even within a larger source.
+Before the first requirements interview, automatically run [lookup-decision-records](../../lookup-decision-records/SKILL.md) in parallel with any repository research. Ask which prior choices constrain the specific change and why. Use this helper again for new decision questions. Its dedicated researcher replaces the generic investigator for records. Give ordinary investigators the store location as an exclusion, even within a larger source.
 
-Always assign the current repository, including applicable verification skills and what they cover. The repository needs no registration. Evaluate each `Research Sources` entry in `docs/agents/drjr.md` yourself:
+For issue planning, always assign the current repository, including applicable verification skills and what they cover. The repository needs no registration. Evaluate each `Research Sources` entry in `docs/agents/drjr.md` yourself:
 
 - Honor `Research when` conditions, including mandatory ones. Use each `Description` to assess relevance. Favor investigating plausible connections. Skip unrelated material.
 - For selected entries, pair `Location` and relevant `Guidance` with the system directions named by `Access`. Don't send the selection rules to investigators. Web access permits configured resources and direct supporting references, not general search.

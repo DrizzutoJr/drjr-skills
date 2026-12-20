@@ -1,0 +1,58 @@
+# Local review and publication
+
+## Save the reviewed proposal
+
+1. Recheck the target path, branches, working tree and any open PR against the starting point. Confirm the path stays inside the configured directory and repository on the target branch, with no symlink redirection or decision-store overlap. Pause for unexpected changes, unrelated staged work, unsafe switches or branch collisions. Never discard work, reset a branch or force-push.
+2. Use the existing proposal branch for revisions or create the configured branch from the current base for a new proposal. Check the destination again after switching. Resolve only agreed spec conflicts, preserving both sides' intent. If incorporating base changes requires a merge, explain the operation and get permission first. Stop on unrelated conflicts. If a resolution changes meaning, return to design and review.
+3. Create missing directories and write the agreed Markdown to `<Directory>/<EPIC_ID>.md`. Update an existing spec in place. Reread the file, check for conflict markers and compare it with the reviewed version. Present the path, branch and final spec to the user. Highlight changes and wait for explicit approval of the file. If they request changes, revise and present it again. Stop here for local-only work.
+
+## Ask separately about sharing
+
+Show the GitHub repository, base, head, proposed PR title and body, Slack destination and message. Include the intended assignee mention in the initial announcement preview. Use placeholders for the PR and spec links until their URLs are available. For an existing PR, identify exactly what will change and preview the thread reply, including the one-hour broadcast rule below. Ask:
+
+> Is the spec ready to raise as a PR and share in `<approval channel>`?
+
+For revisions ask about updating the existing PR and sharing the update. Wait for an explicit yes. If no, ask what needs resolving and pause. After resolving it, repeat the affected reviews, show the updated file and ask again. Respect a request to stop. Approval is specific to this version and these destinations; never infer it from earlier design or file approval.
+
+## Publish one spec PR
+
+- **Title:** `(spec)<Epic_ID> : <short description>` — for example, `(spec)HOM-123 : Provision accounts on first sign-in`. This is the PR title, not a Jira rename.
+- **Summary:** Link the Epic and spec. Explain the proposed behavior, why it matters and the scope boundary. Make clear the PR adds a spec, not the implementation.
+- **Key decisions:** Summarize consequential choices and rationale, including trade-offs, dependencies and risks. For revisions, call out what changed in response to review.
+- **Review focus:** Give engineers specific questions or scenarios to check, including how success and regressions will be verified. Don't claim implementation tests ran.
+
+Immediately before publishing, verify the approved file, target, base, remote head and PR state are still current. Reconcile changes and renew approval if needed. Stage and commit only the approved spec, skipping unchanged steps. Inspect the complete proposed PR file list and spec diff before pushing. Stop on unrelated changes. Push only the proposal branch. Create one ready-for-review PR or update the existing one, preserving unrelated description content and review history. Verify the URL, open state, head commit, base, title, body, changed files and resolution of spec conflicts before announcing.
+
+If a step fails or its outcome is uncertain, report confirmed progress and the blocker. Check remote state by repository, head and Epic before retrying. Resume at the missing step; don't duplicate commits, PRs or announcements. Never announce an unconfirmed or draft PR.
+
+## Announce and hand off
+
+Follow [shared Slack delivery](../_shared/slack.md). For the initial announcement, use this Slack `mrkdwn` layout. Replace all braced fields, preserving the line breaks, emphasis and closing request:
+
+```text
+:eyeglasses: *Spec PR Raised : {EPIC_ID} - {short description}*
+
+_Epic_: <{epic_url}|{epic_label}>
+_PR :_ <{pr_url}|{pr_label}>
+_Spec_: <{spec_url}|{spec_label}>
+_Assignee_: {assignee}
+
+*Summary*
+{Short description of the Epic and its intended outcome.}
+
+*Important Notes*
+• {Decision, outcome or risk the team should pay attention to during review.}
+
+:pray: Please review and merge or discuss/comment any findings so the spec can be updated.
+```
+
+- Use the canonical Jira key and the PR's short description. Link directly to the Epic, PR and rendered spec file at the verified PR head, not the base branch. Use readable URL labels without the scheme; shorten the spec path with an ellipsis while keeping the filename. Repeat the bullet for each important point.
+- Mention the Jira Epic assignee as `<@SLACK_USER_ID>` only when their identity in the configured workspace is confirmed. Otherwise use their plain display name, or `Unassigned` for an unassigned Epic. Never guess a Slack ID or mention someone based on a name match alone.
+
+For an existing announcement, reply once per approved revision: `Spec updated: <PR URL> — <what changed and what to recheck>.` Skip unchanged revisions.
+
+At send time, compare the current time with the **original announcement's creation timestamp**, not its edit time or latest reply. Set `reply_broadcast=true` only when the elapsed time is **greater than 3,600 seconds**. At exactly one hour or less, use `reply_broadcast=false` (thread only). If the parent timestamp can't be confirmed, pause and ask for the original message link. Crossing the threshold alone never triggers another send.
+
+Return the PR link and Slack outcome separately. Ask the user to review with the team and merge the PR when approved. They can bring feedback here or rerun `create-epic-spec` with the same key in a new session. **After merge**, direct them to start a new session with `implement-epic` and the key. Use the [harness syntax](../_shared/publication.md#hand-off-and-stop) only if installed. Never merge, start implementation or modify Jira.
+
+For settled choices only, apply the [decision threshold](../_shared/decision-records.md#what-earns-a-record). Use `create-decision-record` with separate permission for qualifying choices, outside the spec PR. A proposal awaiting team agreement isn't a settled decision.

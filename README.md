@@ -1,6 +1,6 @@
 # drjr-skills
 
-A shared collection of skills for Claude Code, Codex, and Pi that helps teams turn ideas into Jira issues an AI agent can act on.
+A shared collection of skills for Claude Code, Codex, and Pi that helps teams turn ideas into Jira issues and team-reviewed specifications an AI agent can act on.
 
 ## Which planning skill should I use?
 
@@ -10,6 +10,12 @@ A shared collection of skills for Claude Code, Codex, and Pi that helps teams tu
 - **No — use [`plan-task`](skills/plan-task/README.md).** A Task gives an agent everything it needs to implement and verify the change without a separate specification.
 
 For example, deciding how all services should handle sign-in might need an Epic. Applying an agreed sign-in method to 100 services can still be one Task.
+
+## From Epic to reviewed spec
+
+Run [`create-epic-spec`](skills/create-epic-spec/README.md) with a Jira Epic key to design the change, get independent security and logic reviews, and review the spec locally. With your approval, the skill opens a PR and posts it to your team's Slack approval channel. Run it again with the same key to address feedback on that PR.
+
+[Setup](skills/setup-drjr-skills/README.md#where-do-specs-and-pr-announcements-go) records the spec directory, proposal branch pattern and Slack approval channel. If you installed an earlier version, rerun setup to add these settings.
 
 ## Decision records
 

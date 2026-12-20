@@ -47,4 +47,4 @@ Review the complete [Epic draft](examples.md) and proposed Jira fields. You can 
 
 A [decision lookup](../lookup-decision-records/README.md) runs automatically during research. After publication, the planner asks separately before [recording a lasting choice](../create-decision-record/README.md). Declining leaves the published Epic intact.
 
-Keep the Jira key and start a **new session** for the specification. The planned `create-epic-spec` skill will use that key to begin the design conversation.
+Keep the Jira key and start a **new session** with [`create-epic-spec`](../create-epic-spec/README.md) and that key to begin the design conversation.

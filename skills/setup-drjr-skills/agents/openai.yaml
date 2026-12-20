@@ -1,5 +1,5 @@
 interface:
   display_name: "Set Up drjr-skills"
-  short_description: "Configure Jira, decision records and research access"
+  short_description: "Configure Jira, specs, PR alerts, decisions and research"
 policy:
   allow_implicit_invocation: false

@@ -16,7 +16,8 @@ Run the command alone for guided setup, or include what you already know:
 /drjr:setup-drjr-skills Use Jira project HOM on example.atlassian.net
 through the company Jira connector. Use the Acme Engineering Slack
 connector, the GitHub CLI for example-org and the approved web reader
-for specified URLs. Start without any extra research sources.
+for specified URLs. Use the default spec directory and branch pattern.
+Announce PRs in #engineering-reviews. Start without any extra research sources.
 ```
 
 To change an existing setup, describe just the change:
@@ -37,6 +38,16 @@ pull requests against main, never direct updates.
 ```
 
 Setup saves the location and access directions in `## Decision Records`, not as a general research source. It adds instructions to `AGENTS.md` to delegate record access. It doesn't open, create or move records. If you haven't configured a store, existing installations use `docs/decisions`. An inaccessible external store never causes a local copy to be created.
+
+## Where do specs and PR announcements go?
+
+Setup asks for three settings and saves them in `docs/agents/drjr.md`:
+
+- **Epic Specs → Directory:** `docs/specs` by default. For example, [`create-epic-spec`](../create-epic-spec/README.md) writes `docs/specs/HOM-123.md`.
+- **Epic Specs → Branch:** `<EPIC_ID>/epic-spec-proposal` by default. You can choose another pattern, such as `proposals/<EPIC_ID>` for `proposals/HOM-123`.
+- **Pull Requests → Approval channel:** the Slack channel where all drjr skills announce PRs for engineering review. Choose a channel in the configured workspace. There is no default.
+
+Rerun setup to fill missing settings or change them. Setup preserves confirmed values, doesn't move files or create branches, and doesn't send a message or add the approval channel as a research source.
 
 ## What happens next
 
