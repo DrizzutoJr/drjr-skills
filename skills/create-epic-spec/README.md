@@ -24,13 +24,13 @@ With the setup defaults, review `docs/specs/HOM-123.md` on `HOM-123/epic-spec-pr
 
 ## What the team sees
 
-Example PR title: `(spec)HOM-123 : Provision accounts on first sign-in`. The PR description explains the proposed behavior, important choices and what to check. The initial Slack announcement links directly to the Epic, PR and proposed spec. It mentions the Jira assignee when their Slack identity is confirmed. For example:
+Example PR title: `(spec)HOM-123 : Provision accounts on first sign-in`. The PR description includes every review talking point. For Slack’s **Important Notes**, the agent selects up to five of those points, most important first. The initial Slack announcement links directly to the PR, proposed spec and Epic. Both Slack and the PR description link to the spec on the proposal branch, so reviewers see the latest revision. It mentions the Jira assignee when their Slack identity is confirmed. For example:
 
 > 👓 **Spec PR Raised : HOM-123 - Provision accounts on first sign-in**
 >
-> *Epic*: [example.atlassian.net/browse/HOM-123](https://example.atlassian.net/browse/HOM-123)<br>
 > *PR :* [github.com/example/app/pull/42](https://github.com/example/app/pull/42)<br>
 > *Spec*: [github.com/example/app/blob/…/HOM-123.md](https://github.com/example/app/blob/HOM-123/epic-spec-proposal/docs/specs/HOM-123.md)<br>
+> *Epic*: [example.atlassian.net/browse/HOM-123](https://example.atlassian.net/browse/HOM-123)<br>
 > *Assignee*: @Alex
 >
 > **Summary**<br>

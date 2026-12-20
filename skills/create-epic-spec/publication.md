@@ -16,9 +16,13 @@ For revisions ask about updating the existing PR and sharing the update. Wait fo
 
 ## Publish one spec PR
 
+Use the same branch-based spec link in the PR description and Slack announcement: `https://github.com/<head-owner>/<head-repo>/blob/<head-branch>/<spec-path>`. Use the PR’s actual source branch, not a commit SHA or the base branch, so the link follows revisions. Before announcing, verify the link opens the approved file.
+
+Include the full list of review talking points across **Key decisions** and **Review focus**. Don’t cap the PR description or omit points to fit the Slack announcement.
+
 - **Title:** `(spec)<Epic_ID> : <short description>` — for example, `(spec)HOM-123 : Provision accounts on first sign-in`. This is the PR title, not a Jira rename.
 - **Summary:** Link the Epic and spec. Explain the proposed behavior, why it matters and the scope boundary. Make clear the PR adds a spec, not the implementation.
-- **Key decisions:** Summarize consequential choices and rationale, including trade-offs, dependencies and risks. For revisions, call out what changed in response to review.
+- **Key decisions:** Explain consequential choices and rationale, including trade-offs, dependencies and risks. For revisions, call out what changed in response to review.
 - **Review focus:** Give engineers specific questions or scenarios to check, including how success and regressions will be verified. Don't claim implementation tests ran.
 
 Immediately before publishing, verify the approved file, target, base, remote head and PR state are still current. Reconcile changes and renew approval if needed. Stage and commit only the approved spec, skipping unchanged steps. Inspect the complete proposed PR file list and spec diff before pushing. Stop on unrelated changes. Push only the proposal branch. Create one ready-for-review PR or update the existing one, preserving unrelated description content and review history. Verify the URL, open state, head commit, base, title, body, changed files and resolution of spec conflicts before announcing.
@@ -32,9 +36,9 @@ Follow [shared Slack delivery](../_shared/slack.md). For the initial announcemen
 ```text
 :eyeglasses: *Spec PR Raised : {EPIC_ID} - {short description}*
 
-_Epic_: <{epic_url}|{epic_label}>
 _PR :_ <{pr_url}|{pr_label}>
 _Spec_: <{spec_url}|{spec_label}>
+_Epic_: <{epic_url}|{epic_label}>
 _Assignee_: {assignee}
 
 *Summary*
@@ -46,7 +50,8 @@ _Assignee_: {assignee}
 :pray: Please review and merge or discuss/comment any findings so the spec can be updated.
 ```
 
-- Use the canonical Jira key and the PR's short description. Link directly to the Epic, PR and rendered spec file at the verified PR head, not the base branch. Use readable URL labels without the scheme; shorten the spec path with an ellipsis while keeping the filename. Repeat the bullet for each important point.
+- Use the canonical Jira key and the PR's short description. Link directly to the PR, the branch-based spec URL above and the Epic. Use readable URL labels without the scheme; shorten the spec path with an ellipsis while keeping the filename.
+- For **Important Notes**, rank the PR’s talking points by their impact on the review. Include only the top five, most important first, one bullet per point. If fewer than five apply, include them all without padding.
 - Mention the Jira Epic assignee as `<@SLACK_USER_ID>` only when their identity in the configured workspace is confirmed. Otherwise use their plain display name, or `Unassigned` for an unassigned Epic. Never guess a Slack ID or mention someone based on a name match alone.
 
 For an existing announcement, reply once per approved revision: `Spec updated: <PR URL> — <what changed and what to recheck>.` Skip unchanged revisions.
