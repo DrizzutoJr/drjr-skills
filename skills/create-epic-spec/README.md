@@ -10,7 +10,7 @@ Run [setup](../setup-drjr-skills/README.md#where-do-specs-and-pr-announcements-g
 - Codex: `$drjr:create-epic-spec HOM-123`
 - Pi: `/skill:create-epic-spec HOM-123`
 
-A Jira issue URL containing the key also works. Without one identifiable Epic ID, the skill stops and asks you to try again.
+A Jira issue URL from the configured site also works. The skill stops if it cannot verify the site, even if the configured site has an Epic with the same key. Without one identifiable Epic ID, the skill stops and asks you to try again.
 
 ## Design and review
 

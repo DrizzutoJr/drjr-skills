@@ -41,6 +41,8 @@ Jira project: <key>
 
 Require exactly one Jira project key and usable directions for **all four systems**, even if no sources use them yet. A project can span repositories. Name the approved tool or method and enough context to select the right account or instance. A tool's availability alone doesn't establish authorization.
 
+Collect Slack sending and Jira spec-comment directions during setup and check them before the corresponding publication step. Neither is a prerequisite for ordinary issue planning or research source registration. Existing read access remains sufficient for reading; it never authorizes a write.
+
 ## Decision store
 
 Setup records one authoritative store, separate from `Research Sources`. Keep only directions here, never a record index or contents.

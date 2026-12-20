@@ -6,7 +6,9 @@ Run [create-epic-spec](../../skills/create-epic-spec/SKILL.md) explicitly with a
 flowchart TD
     Start([Run create-epic-spec]) --> Key{One Epic ID supplied?}
     Key -->|No| Retry([Stop and ask for a Jira Epic ID])
-    Key -->|Yes| Jira[Read the Epic through configured Jira access]
+    Key -->|Yes| Site{Bare key or verified Jira site?}
+    Site -->|No| Stop
+    Site -->|Yes| Jira[Read the Epic through configured Jira access]
     Jira --> Valid{Readable Epic in the project?}
     Valid -->|No| Stop([Explain failure and stop])
     Valid -->|Yes| State[Check setup, spec, proposal branch and PR]
@@ -25,7 +27,7 @@ flowchart TD
     Coverage -->|No| Order
     Prereq & Process --> Order[Order stories and map every story and decision to proof]
     Order --> Draft{User agrees on draft?}
-    Draft -->|No| Design
+    Draft -->|No| Resolve
     Draft -->|Yes| Review[Same draft and evidence, fixed prompts, read-only repository access]
     Review --> Security[Security review]
     Review --> Logic[Logic review including order and verification coverage]
@@ -43,15 +45,15 @@ flowchart TD
     Ask --> Apply
     Apply --> Material
     Material -->|Yes| Discuss{User agrees to changes?}
-    Discuss -->|No| Design
+    Discuss -->|No| Resolve
     Discuss -->|Yes| Save
     Material -->|No| Save[Write and present the reviewed spec locally]
     Save --> File{User approves file?}
-    File -->|Changes requested| Design
+    File -->|No| Resolve
     File -->|Yes| Share{Approve PR, Epic comment and Slack delivery?}
-    Share -->|No| Resolve[Ask what needs resolving]
+    Share -->|No| Resolve[Ask what needs resolving if unclear]
     Resolve -->|Revise| Design
-    Resolve -->|Stop| Local([Keep local proposal])
+    Resolve -->|Stop| Local([Stop without publishing])
     Share -->|Yes| PR[Create or update and verify one PR]
     PR -->|Open and ready for review| Posted{This PR revision recorded on the Epic?}
     Posted -->|Missing initial publication| Raised[Append PR raised comment]
