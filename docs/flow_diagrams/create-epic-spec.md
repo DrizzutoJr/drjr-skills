@@ -1,0 +1,80 @@
+# create-epic-spec workflow
+
+Run [create-epic-spec](../../skills/create-epic-spec/SKILL.md) explicitly with a Jira Epic ID. See the [usage guide](../../skills/create-epic-spec/README.md) for examples.
+
+```mermaid
+flowchart TD
+    Start([Run create-epic-spec]) --> Key{One Epic ID supplied?}
+    Key -->|No| Retry([Stop and ask for a Jira Epic ID])
+    Key -->|Yes| Site{Bare key or verified Jira site?}
+    Site -->|No| Stop
+    Site -->|Yes| Jira[Read the Epic through configured Jira access]
+    Jira --> Valid{Readable Epic in the project?}
+    Valid -->|No| Stop([Explain failure and stop])
+    Valid -->|Yes| State[Check setup, spec, proposal branch and PR]
+    State -->|Existing| Feedback[Reconcile team feedback and conflicts]
+    State -->|New| Design
+    Feedback --> Design[Check prior decisions and discuss design gaps]
+    Design -->|Evidence needed| Research[Announce and delegate focused research]
+    Research --> Design
+    Design -->|Feasibility unclear| Experiment[Announce and run an isolated experiment]
+    Experiment --> Design
+    Design --> Seams[Agree which interfaces and outcomes to test]
+    Seams --> Coverage{Missing verification coverage?}
+    Coverage -->|Yes| Choice{Ask how to verify the gap}
+    Choice -->|Create or extend| Prereq[Add a verification story before dependent work]
+    Choice -->|No reusable tooling| Process[Agree on a repeatable check]
+    Coverage -->|No| Order
+    Prereq & Process --> Order[Order stories and map every story and decision to proof]
+    Order --> Draft{User agrees on draft?}
+    Draft -->|No| Resolve
+    Draft -->|Yes| Review[Same draft and evidence, fixed prompts, read-only repository access]
+    Review --> Security[Security review]
+    Review --> Logic[Logic review including order and verification coverage]
+    Review --> Ready[Implementation-readiness review]
+    Security & Logic & Ready --> Reports{All three reviews complete?}
+    Reports -->|No| Missing[Resolve missing evidence and resume incomplete work or pause]
+    Missing -->|Resumed| Reports
+    Reports -->|Yes| Assess[Main agent resolves and verifies clear fixes]
+    Assess --> Open{Anything unresolved?}
+    Open -->|No| Material{Material changes still needing approval?}
+    Open -->|Unclear or conflicting findings| Check[Propose a fix and ask affected reviewers for one focused check]
+    Open -->|User decision needed| Ask[Explain trade-offs and wait for the user to decide]
+    Check -->|Resolved| Apply[Apply resolution and verify affected scenarios]
+    Check -->|Still unresolved| Ask
+    Ask --> Apply
+    Apply --> Material
+    Material -->|Yes| Discuss{User agrees to changes?}
+    Discuss -->|No| Resolve
+    Discuss -->|Yes| Save
+    Material -->|No| Save[Write and present the reviewed spec locally]
+    Save --> File{User approves file?}
+    File -->|No| Resolve
+    File -->|Yes| Share{Approve PR, Epic comment and Slack delivery?}
+    Share -->|No| Resolve[Ask what needs resolving if unclear]
+    Resolve -->|Revise| Design
+    Resolve -->|Stop| Local([Stop without publishing])
+    Share -->|Yes| PR[Create or update and verify one PR]
+    PR -->|Open and ready for review| Posted{This PR revision recorded on the Epic?}
+    Posted -->|Missing initial publication| Raised[Append PR raised comment]
+    Posted -->|Missing revision| Updated[Append new comment with change summary]
+    Raised & Updated --> Comment[Verify Jira comment for this publication]
+    Posted -->|Already recorded| History{Already announced in Slack?}
+    Posted -->|Unknown| JiraRetry[Report blocker and offer Jira-only retry]
+    Comment -->|Confirmed| History
+    Comment -->|Failed or uncertain| JiraRetry
+    JiraRetry -->|Continue approved Slack delivery| History
+    History -->|No| New[Post one announcement in the approval channel]
+    History -->|Same revision| Team
+    History -->|New revision| Age{Original announcement older than one hour?}
+    Age -->|No| Reply[Reply in thread only]
+    Age -->|Yes| Broadcast[Reply in thread with Also send to channel]
+    New & Reply & Broadcast --> Slack[Verify Slack delivery]
+    Slack -->|Failed| RetrySlack[Report PR and offer Slack-only retry]
+    RetrySlack -->|Retry| History
+    Slack -->|Confirmed| Team[Team reviews the PR]
+    Team -->|Changes requested| Feedback
+    Team -->|User merges| Next([New session with implement-epic and the key])
+```
+
+**Resuming:** Check existing state before taking action. Preserve unrelated work. For a confirmed ready PR, check Jira and Slack independently. Retry only the missing delivery with permission. If the spec is merged, base any new proposal on the current merged spec.

@@ -8,7 +8,7 @@ Use the user's request and existing project instructions to fill in known facts.
 
 ## Project and systems
 
-Use this structure for a new file. Replace every placeholder. An empty `Research Sources` section is valid.
+Use this structure for a new file. Fill in each setting, keeping `<EPIC_ID>` literal in branch patterns. An empty `Research Sources` section is valid.
 
 ```markdown
 # Project
@@ -17,9 +17,9 @@ Jira project: <key>
 
 ## External Systems
 
-- **Slack:** <how to access the intended workspace>
+- **Slack:** <workspace, read method and approved sender for PR announcements>
 - **GitHub:** <how to access the intended organization or repositories>
-- **Jira:** <how to access the intended Jira site>
+- **Jira:** <site, access method and how to post approved spec PR comments, or read-only>
 - **Web:** <how to read authorized URLs>
 
 ## Decision Records
@@ -27,10 +27,21 @@ Jira project: <key>
 - **Location:** docs/decisions
 - **Access:** Local
 
+## Epic Specs
+
+- **Directory:** `docs/specs`
+- **Branch:** `<EPIC_ID>/epic-spec-proposal`
+
+## Pull Requests
+
+- **Approval channel:** <Slack channel name or ID>
+
 ## Research Sources
 ```
 
 Require exactly one Jira project key and usable directions for **all four systems**, even if no sources use them yet. A project can span repositories. Name the approved tool or method and enough context to select the right account or instance. A tool's availability alone doesn't establish authorization.
+
+Collect Slack sending and Jira spec-comment directions during setup and check them before the corresponding publication step. Neither is a prerequisite for ordinary issue planning or research source registration. Existing read access remains sufficient for reading; it never authorizes a write.
 
 ## Decision store
 
@@ -40,6 +51,14 @@ Setup records one authoritative store, separate from `Research Sources`. Keep on
 - **External:** Use a stable location including the exact repository and directory or equivalent scope, and an `Access` name from `External Systems`. Add `- **Write:** <authorized creation method and destination, or read-only>`. Clarify the intended ref and review route where relevant. Read access alone never grants write access. If the store is read-only or write instructions are missing, allow lookup but report creation as blocked.
 
 Don't register a decision store as a research source. If a broader source includes the store, exclude the decision directory from ordinary research. Changing the location doesn't migrate existing files.
+
+## Specs and PR announcements
+
+During setup, confirm all three settings. Reuse confirmed values on reruns. The examples for `Directory` and `Branch` above are setup defaults; `<EPIC_ID>` stays literal in the saved template. Older installations need these settings before creating specs, not for ordinary planning or registering sources.
+
+- **Directory:** Use a repository-relative directory for `<EPIC_ID>.md`. Reject paths outside the repository (including via symlinks), Git metadata and overlap with the local decision store. Changing it doesn't move existing specs.
+- **Branch:** Store the chosen branch pattern as text, not a command. Substitute the canonical Jira key for `<EPIC_ID>` (e.g. `HOM-123/epic-spec-proposal`). Check the result with `git check-ref-format --branch` as a literal argument; reject shorthand, the base branch and ambiguous substitutions. Recommend including the key to keep proposals separate. Never reuse a branch belonging to another change.
+- **Approval channel:** Require one unambiguous channel in the configured Slack workspace for **all** drjr PR announcements. Prefer a stable ID or channel link if available. There's no default. This is a delivery destination, not a research source or permission to post. Changing workspace requires reconfirming the destination. Record which Slack method may send formatted messages and broadcast thread replies. Ask if the existing directions cover only reading. Setup doesn't contact Slack.
 
 ## Research source
 
@@ -57,12 +76,12 @@ Each resource is one entry under `## Research Sources`:
 
 - Reuse the system name exactly, not its access instructions. For example, a GitHub repository URL can use `GitHub` rather than `Web`. Clarify ambiguous locations or access methods.
 - Preserve the user's selection rule, including differences between Epics and Tasks. Ask if unclear; don't turn “for identity changes” into “always.” Omit `Guidance` unless useful. Guidance can't expand access or override planning rules.
-- The local repository and initial Jira project search are automatic. Register only additional, bounded locations. Web access allows specified resources and authorized supporting references, not general search.
+- During issue planning the local repository and initial Jira project search are automatic. Register only additional, bounded locations. Web access allows specified resources and authorized supporting references, not general search.
 - Compare names and locations, including equivalent URLs and aliases. Skip an identical registration. If the same source has a different rule or a name already identifies another location, resolve the conflict with the user before proposing an edit. Preserve distinct scopes such as a single thread versus a whole channel.
 
 ## Review and save
 
-1. Check project and system requirements, the selected store during setup and completeness of each new or changed source. Preserve unrelated text, formatting, sources and local edits. If nothing needs changing, skip the write and return to the calling workflow. An unchanged base configuration still leads to setup's resource loop unless the request is preview-only.
+1. Check project and system requirements, the selected store and spec/PR settings during setup, and completeness of each new or changed source. Preserve unrelated text, formatting, sources and local edits. If nothing needs changing, skip the write and return to the calling workflow. An unchanged base configuration still leads to setup's resource loop unless the request is preview-only.
 2. Show each proposed path and file or diff for preview-only requests, setup and updates to existing entries. Stop after a preview-only request. For setup, present `docs/agents/drjr.md` and the root `AGENTS.md` together, marking unchanged files. Wait for explicit approval of the full proposal, repeating if revised. If declined, leave all files unchanged. For a new entry via `add-external-resource`, the direct request or accepted offer authorizes that addition; no second confirmation is needed.
 3. Recheck the target files before writing. Reconcile concurrent edits and skip additions already present. Get fresh approval if the intended edit changes. Apply only approved changes. For setup, verify `docs/agents/drjr.md` before adding its instruction to `AGENTS.md`. Create missing parent directories as needed. `add-external-resource` edits only `docs/agents/drjr.md`.
 4. Re-read the results and compare them with the proposal. Report confirmed changes by path. If a write fails or can't be verified, stop and distinguish completed changes from outstanding work.
