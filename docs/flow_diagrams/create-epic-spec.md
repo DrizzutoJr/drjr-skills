@@ -22,7 +22,7 @@ flowchart TD
     Design --> Seams[Agree which interfaces and outcomes to test]
     Seams --> Coverage{Missing verification coverage?}
     Coverage -->|Yes| Choice{Ask how to verify the gap}
-    Choice -->|Create or extend| Prereq[Add a verification story before dependent work]
+    Choice -->|Create or extend| Prereq[Plan verification prerequisites and live proof]
     Choice -->|No reusable tooling| Process[Agree on a repeatable check]
     Coverage -->|No| Order
     Prereq & Process --> Order[Order stories and map every story and decision to proof]

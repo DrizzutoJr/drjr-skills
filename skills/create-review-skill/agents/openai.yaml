@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create Review Skill"
+  short_description: "Teach a project how to run and resolve a PR review"
+policy:
+  allow_implicit_invocation: false

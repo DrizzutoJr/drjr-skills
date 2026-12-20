@@ -22,6 +22,10 @@ Write one or more checkboxes (`- [ ]`) stating observable conditions for complet
 
 Name the project verification skills to use and what they must demonstrate. For any uncovered criteria, describe the action, expected observation and evidence to collect.
 
+## Review Exclusions
+
+Optional. Follow the [review exclusion rules](../_shared/review-skills.md#review-exclusions).
+
 ## Scope
 
 ### Included

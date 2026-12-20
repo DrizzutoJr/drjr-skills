@@ -42,6 +42,10 @@ List one bullet per verification skill or repeatable process. State what to do, 
   - **Implementation Decisions**
     - **ID-1** — <Evidence that the decision was followed.>
 
+## Review Exclusions
+
+Optional. Follow the [review exclusion rules](../_shared/review-skills.md#review-exclusions).
+
 ## Out of Scope
 
 - <Explicit exclusion or behavior that must remain unchanged.>

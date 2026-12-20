@@ -1,8 +1,16 @@
 # setup-drjr-skills
 
-After [installation](../../README.md#installation), open the repository where you'll plan work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file first whenever any drjr skill runs, explicitly or automatically.
+After [installation](../../README.md#installation), open the repository where you'll plan work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file whenever any drjr skill runs, explicitly or automatically.
 
 Planning requires local repository access, isolated subagents, one Jira project and access instructions for Slack, GitHub, Jira and the web. All four systems are required even if you register no extra sources.
+
+## Run pstack setup first
+
+Install [pstack](https://github.com/cursor/plugins/tree/main/pstack#install) in the same harness and run its native `setup-pstack` (Claude Code: `/pstack:setup-pstack`). Start a new session before running drjr setup. This is per user and harness, not per repository.
+
+Setup checks [pstack installation and configuration](../_shared/pstack.md) before any project work, including previews and updates. It stops if the native verification skill generator is unavailable or it can't confirm `setup-pstack` completed.
+
+Pstack's offer to generate verification skills is optional. If the project has none, drjr warns and recommends native `create-verification-skill`. An existing app harness can be reused. No review or Prove It skills are required.
 
 ## Run the skill
 

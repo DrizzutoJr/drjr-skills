@@ -60,6 +60,10 @@ During setup, confirm all three settings. Reuse confirmed values on reruns. The 
 - **Branch:** Store the chosen branch pattern as text, not a command. Substitute the canonical Jira key for `<EPIC_ID>` (e.g. `HOM-123/epic-spec-proposal`). Check the result with `git check-ref-format --branch` as a literal argument; reject shorthand, the base branch and ambiguous substitutions. Recommend including the key to keep proposals separate. Never reuse a branch belonging to another change.
 - **Approval channel:** Require one unambiguous channel in the configured Slack workspace for **all** drjr PR announcements. Prefer a stable ID or channel link if available. There's no default. This is a delivery destination, not a research source or permission to post. Changing workspace requires reconfirming the destination. Record which Slack method may send formatted messages and broadcast thread replies. Ask if the existing directions cover only reading. Setup doesn't contact Slack.
 
+## Implementation PR reviews
+
+Keep the optional [review registry](review-skills.md#registry) separate from `Research Sources`. Only `create-review-skill` adds review entries. Don't populate it during setup or reorder it on updates.
+
 ## Research source
 
 Each resource is one entry under `## Research Sources`:

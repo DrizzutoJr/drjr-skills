@@ -24,9 +24,13 @@ The problem and solution describe the change from the user's perspective. When a
 
 Before drafting, you agree on where to test the behavior. For example, can the existing sign-in and protected request tests show that an employee lost access, or do you need another way to observe the result? The agent looks for similar tests in the project before proposing a new approach.
 
-Stories are numbered in suggested implementation order. When proof is missing, the agent asks whether to extend an existing skill or process, create one, or document a repeatable check. Approved verification work becomes an early story, before the behavior it verifies. Independent stories can proceed in parallel.
+Stories are numbered in suggested implementation order. When proof is missing, the agent asks whether to extend an existing skill or process, create one, or document a repeatable check. Schedule verification prerequisites early. For new app-driving skills use pstack's native `create-verification-skill`; prove each new journey once the behavior exists. Independent stories can proceed in parallel.
 
 **Implementation Decisions** gives a reason for every numbered choice. **Testing Decisions** explains what tests to build and why. **Verification** groups the evidence by skill or process, with the user stories and implementation decisions each one proves listed underneath.
+
+### Implementation PR reviews
+
+All [registered reviews](../create-review-skill/README.md) apply by default. To skip one for this Epic, give its name and a short reason, e.g. “Skip review-local because the local reviewer is offline.” The optional **Review Exclusions** section has no effect on the three reviews of this spec.
 
 ### Independent reviews
 
