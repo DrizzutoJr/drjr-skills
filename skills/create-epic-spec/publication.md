@@ -8,7 +8,7 @@
 
 ## Ask separately about sharing
 
-Show the GitHub repository, base, head, proposed PR title and body, Slack destination and message. Include the intended assignee mention in the initial announcement preview. Use placeholders for the PR and spec links until their URLs are available. For an existing PR, identify exactly what will change and preview the thread reply, including the one-hour broadcast rule below. Ask:
+Check the [Slack delivery method](../_shared/slack.md#preview-the-delivery-method) and, for an existing PR, check whether it has already been announced. Show the GitHub repository, base, head, proposed PR title and body, Slack destination and message. Show the intended assignee mention in both initial and update previews. Use placeholders for the PR and spec links until their URLs are available. For an existing PR, identify exactly what will change. Preview a thread reply and the one-hour rule only if a prior announcement exists. Otherwise preview the initial announcement. Ask:
 
 > Is the spec ready to raise as a PR and share in `<approval channel>`?
 
@@ -20,7 +20,7 @@ Use the same branch-based spec link in the PR description and Slack announcement
 
 Include the full list of review talking points across **Key decisions** and **Review focus**. Don’t cap the PR description or omit points to fit the Slack announcement.
 
-- **Title:** `(spec)<Epic_ID> : <short description>` — for example, `(spec)HOM-123 : Provision accounts on first sign-in`. This is the PR title, not a Jira rename.
+- **Title:** `(spec)<Epic_ID> : <short description>` — for example, `(spec)HOM-123 : Introduce centralized sign-in for internal applications`. This is the PR title, not a Jira rename.
 - **Summary:** Link the Epic and spec. Explain the proposed behavior, why it matters and the scope boundary. Make clear the PR adds a spec, not the implementation.
 - **Key decisions:** Explain consequential choices and rationale, including trade-offs, dependencies and risks. For revisions, call out what changed in response to review.
 - **Review focus:** Give engineers specific questions or scenarios to check, including how success and regressions will be verified. Don't claim implementation tests ran.
@@ -31,7 +31,9 @@ If a step fails or its outcome is uncertain, report confirmed progress and the b
 
 ## Announce and hand off
 
-Follow [shared Slack delivery](../_shared/slack.md). For the initial announcement, use this Slack `mrkdwn` layout. Replace all braced fields, preserving the line breaks, emphasis and closing request:
+Follow [shared Slack delivery](../_shared/slack.md). Use the Slack `mrkdwn` templates below. Replace the braced fields and preserve the field order, spacing, emphasis, links and closing request.
+
+### Initial announcement
 
 ```text
 :eyeglasses: *Spec PR Raised : {EPIC_ID} - {short description}*
@@ -46,17 +48,34 @@ _Assignee_: {assignee}
 
 *Important Notes*
 • {Decision, outcome or risk the team should pay attention to during review.}
+:pray: Please review and merge or discuss/comment any findings so the spec can be updated.
+```
+
+### Update in the original thread
+
+Reply once per approved revision. Skip unchanged revisions. Describe only what changed since the last review.
+
+```text
+:exclamation: *Spec PR Update : {EPIC_ID} - {short description}*
+
+_PR :_ <{pr_url}|{pr_label}>
+_Spec_: <{spec_url}|{spec_label}>
+_Epic_: <{epic_url}|{epic_label}>
+_Assignee_: {assignee}
+
+*Summary of Change*
+{Short description of the change.}
 
 :pray: Please review and merge or discuss/comment any findings so the spec can be updated.
 ```
 
-- Use the canonical Jira key and the PR's short description. Link directly to the PR, the branch-based spec URL above and the Epic. Use readable URL labels without the scheme; shorten the spec path with an ellipsis while keeping the filename.
+### Message details
+
+- Use the canonical key and issue URL from Jira and the PR's short description. Link directly to the PR, the branch-based spec URL above and the Epic. Use readable URL labels without the scheme; shorten the spec path with an ellipsis while keeping the filename.
 - For **Important Notes**, rank the PR’s talking points by their impact on the review. Include only the top five, most important first, one bullet per point. If fewer than five apply, include them all without padding.
 - Mention the Jira Epic assignee as `<@SLACK_USER_ID>` only when their identity in the configured workspace is confirmed. Otherwise use their plain display name, or `Unassigned` for an unassigned Epic. Never guess a Slack ID or mention someone based on a name match alone.
 
-For an existing announcement, reply once per approved revision: `Spec updated: <PR URL> — <what changed and what to recheck>.` Skip unchanged revisions.
-
-At send time, compare the current time with the **original announcement's creation timestamp**, not its edit time or latest reply. Set `reply_broadcast=true` only when the elapsed time is **greater than 3,600 seconds**. At exactly one hour or less, use `reply_broadcast=false` (thread only). If the parent timestamp can't be confirmed, pause and ask for the original message link. Crossing the threshold alone never triggers another send.
+For updates, compare the send time with the **original announcement's creation timestamp**, not its edit time or latest reply. Set `reply_broadcast=true` only when the elapsed time is **greater than 3,600 seconds**. At exactly one hour or less, use `reply_broadcast=false` (thread only). If the parent timestamp can't be confirmed, pause and ask for the original message link. Crossing the threshold alone never triggers another send.
 
 Return the PR link and Slack outcome separately. Ask the user to review with the team and merge the PR when approved. They can bring feedback here or rerun `create-epic-spec` with the same key in a new session. **After merge**, direct them to start a new session with `implement-epic` and the key. Use the [harness syntax](../_shared/publication.md#hand-off-and-stop) only if installed. Never merge, start implementation or modify Jira.
 

@@ -17,7 +17,7 @@ Read the [configuration rules](../_shared/configuration.md) relative to this ski
    - What branch name should spec proposals use? (default `<EPIC_ID>/epic-spec-proposal`)
    - Which Slack channel should receive review requests for all PRs created by drjr skills?
 
-   Record the answers in `docs/agents/drjr.md`. Don't create a directory or branch, register the channel for research or send a test message.
+   Confirm the authorized Slack sender if the workspace directions only cover reading. Include the answers in the proposed `docs/agents/drjr.md`. Don't create a directory or branch, register the channel for research or send a test message.
 6. **Prepare the base configuration:** Preserve existing sources or start with an empty `## Research Sources` section. Keep any new resource details from the conversation for the registration loop, not the base edit.
 7. **Set the repository instructions:** Create the root `AGENTS.md` if missing. Add only missing directions alongside related instructions. Extend partial rules rather than duplicating them. Resolve conflicting directions with the user.
 

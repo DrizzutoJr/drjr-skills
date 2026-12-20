@@ -14,7 +14,7 @@ A Jira issue URL containing the key also works. Without one identifiable Epic ID
 
 ## Design and review
 
-[View the workflow diagram](../../docs/flow_diagrams/create-epic-spec.md) · [See the spec template](template.md)
+[View the workflow diagram](../../docs/flow_diagrams/create-epic-spec.md) · [See the spec template](template.md) · [Read a completed sign-in spec](examples.md)
 
 The agent reads the Epic and any existing proposal. It checks relevant [decisions](../lookup-decision-records/README.md), tells you when it's researching and asks focused questions about unresolved choices. You can share evidence during the discussion. [add-external-resource](../add-external-resource/README.md) can offer to register a source **after** the task; using it now doesn't register it.
 
@@ -24,9 +24,11 @@ With the setup defaults, review `docs/specs/HOM-123.md` on `HOM-123/epic-spec-pr
 
 ## What the team sees
 
-Example PR title: `(spec)HOM-123 : Provision accounts on first sign-in`. The PR description includes every review talking point. For Slack’s **Important Notes**, the agent selects up to five of those points, most important first. The initial Slack announcement links directly to the PR, proposed spec and Epic. Both Slack and the PR description link to the spec on the proposal branch, so reviewers see the latest revision. It mentions the Jira assignee when their Slack identity is confirmed. For example:
+Example PR title: `(spec)HOM-123 : Introduce centralized sign-in for internal applications`. The PR description includes every review talking point. For Slack’s **Important Notes**, the agent selects up to five of those points, most important first. Both Slack messages link to the PR, proposed spec and Epic, then mention the Jira assignee when their Slack identity is confirmed. The spec link follows the proposal branch in Slack and the PR description.
 
-> 👓 **Spec PR Raised : HOM-123 - Provision accounts on first sign-in**
+### Initial announcement
+
+> 👓 **Spec PR Raised : HOM-123 - Introduce centralized sign-in for internal applications**
 >
 > *PR :* [github.com/example/app/pull/42](https://github.com/example/app/pull/42)<br>
 > *Spec*: [github.com/example/app/blob/…/HOM-123.md](https://github.com/example/app/blob/HOM-123/epic-spec-proposal/docs/specs/HOM-123.md)<br>
@@ -34,11 +36,24 @@ Example PR title: `(spec)HOM-123 : Provision accounts on first sign-in`. The PR 
 > *Assignee*: @Alex
 >
 > **Summary**<br>
-> Employees can sign in without waiting for an admin to create an account.
+> Employees will use their company identity for Inventory and Orders so administrators can revoke access to both applications in one place.
 >
 > **Important Notes**<br>
 > • Existing accounts retain their current permissions.<br>
-> • Two simultaneous first sign-ins must create only one account.
+> • Disabling an identity must block new sign-ins and invalidate open sessions.<br>
+> 🙏 Please review and merge or discuss/comment any findings so the spec can be updated.
+
+### Update in the original thread
+
+> ❗ **Spec PR Update : HOM-123 - Introduce centralized sign-in for internal applications**
+>
+> *PR :* [github.com/example/app/pull/42](https://github.com/example/app/pull/42)<br>
+> *Spec*: [github.com/example/app/blob/…/HOM-123.md](https://github.com/example/app/blob/HOM-123/epic-spec-proposal/docs/specs/HOM-123.md)<br>
+> *Epic*: [example.atlassian.net/browse/HOM-123](https://example.atlassian.net/browse/HOM-123)<br>
+> *Assignee*: @Alex
+>
+> **Summary of Change**<br>
+> The spec now covers employees who are disabled and re-enabled between requests. Both apps must reject the old session and require a fresh sign-in.
 >
 > 🙏 Please review and merge or discuss/comment any findings so the spec can be updated.
 
@@ -48,8 +63,9 @@ Continue in the same session or start a new one with the same key. For example:
 
 ```text
 /drjr:create-epic-spec HOM-123 The team wants the spec to clarify what
-happens when two first sign-ins arrive together. Resolve the conflict
-in the acceptance criteria against main and update the existing PR.
+happens to an open session if an employee is disabled and re-enabled
+between requests. Resolve the conflict in the acceptance criteria
+against main and update the existing PR.
 ```
 
 The skill reuses the open proposal, checks the revised design and asks before publishing updates. Each approved update gets one reply in the original Slack thread. If the original announcement is **more than one hour old**, the skill also shows that reply in the approval channel using Slack’s “Also send to channel.” At exactly one hour or less, the reply stays in the thread. Later replies don’t restart the clock. A failed Slack post can be retried without opening another PR.

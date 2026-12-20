@@ -31,7 +31,7 @@ Follow the [research coordinator's specification path](../_shared/research/orche
 
 Use the [grilling method](../_shared/grilling.md). Walk through the intended behavior with the user, starting with decisions that constrain later ones. Talk through a concrete success case and the most consequential failure or boundary case. For revisions, focus the conversation on the disputed behavior and knock-on effects. Pause for answers. Resolve material gaps; leave routine implementation details to `implement-epic`.
 
-[Plan verification](../_shared/verification.md) and draft the [spec](template.md) in chat. Could a fresh agent implement and prove each Epic outcome using the spec and repository without making a product, security or compatibility decision? If not, return to the relevant question. Show the complete draft and ask whether it captures the agreed design. Wait for explicit agreement before dispatching reviewers. This isn't permission to publish.
+[Plan verification](../_shared/verification.md) and draft the [spec](template.md) in chat. Consult the [completed example](examples.md) only if the level of detail is unclear. Could a fresh agent implement and prove each Epic outcome using the spec and repository without making a product, security or compatibility decision? If not, return to the relevant question. Show the complete draft and ask whether it captures the agreed design. Wait for explicit agreement before dispatching reviewers. This isn't permission to publish.
 
 ## 4. Resolve review findings
 
