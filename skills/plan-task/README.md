@@ -36,6 +36,10 @@ If you provide only the key or URL, the skill reads the Task and its comments, t
 
 You can also describe the change alongside the key or URL.
 
+## Implementation PR reviews
+
+All [registered reviews](../create-review-skill/README.md) apply by default. To skip one for this Task, give its name and a short reason, e.g. “Skip review-local because the local reviewer is offline.” Check the **Review Exclusions** section in the draft. Other Tasks and project settings are unaffected.
+
 ## What happens next
 
 [View the plan-task workflow diagram](../../docs/flow_diagrams/plan-task.md)

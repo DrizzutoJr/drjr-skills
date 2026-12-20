@@ -4,7 +4,9 @@ Run [setup-drjr-skills](../../skills/setup-drjr-skills/SKILL.md) explicitly to c
 
 ```mermaid
 flowchart TD
-    Start(["Run setup-drjr-skills"]) --> Inspect["Read the repository instructions<br/>Check isolated subagent support"]
+    Start(["Run setup-drjr-skills"]) --> Pstack{"Native pstack installed, verification generator available and setup rule valid?"}
+    Pstack -->|No or unknown| Block(["Stop: install pstack if needed, run setup-pstack and retry in a new session"])
+    Pstack -->|Yes| Inspect["Read the repository instructions<br/>Check isolated subagent support"]
     Inspect --> Config{"Does drjr.md exist?"}
     Config -->|No| New["Start a new configuration"]
     Config -->|Yes| Existing["Preserve settings and sources<br/>Identify gaps and conflicts"]
@@ -12,7 +14,8 @@ flowchart TD
     Existing --> Project
     Project --> Systems["Collect access instructions for<br/>Slack, GitHub, Jira and the web"]
     Systems --> Store["Confirm decision store: docs/decisions by default,<br/>another local directory or external source"]
-    Store --> Specs["Confirm spec directory and proposal branch pattern"]
+    Store --> Verify["Look for project verification skills<br/>Warn if missing and continue"]
+    Verify --> Specs["Confirm spec directory and proposal branch pattern"]
     Specs --> Slack["Choose the Slack approval channel for all drjr PRs"]
     Slack --> Sources["Keep existing research sources<br/>or start with an empty list"]
 
@@ -20,7 +23,9 @@ flowchart TD
     Rule --> Ready{"Both files ready?"}
     Ready -->|No| Ask["Ask only for missing details<br/>or unresolved decisions"]
     Ask -->|User answers| Ready
-    Ready -->|No changes needed| More
+    Ready -->|No changes needed| Unchanged{Preview only?}
+    Unchanged -->|Yes| Stop
+    Unchanged -->|No| More
     Ready -->|Ready to create or update| Preview["Show both paths and<br/>proposed changes together"]
     Preview -->|Preview only or declined| Stop(["Stop without writing"])
     Preview -->|User requests changes| Revise["Revise and validate the proposal"]

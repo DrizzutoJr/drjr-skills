@@ -17,6 +17,10 @@ Run [`create-epic-spec`](skills/create-epic-spec/README.md) with a Jira Epic key
 
 [Setup](skills/setup-drjr-skills/README.md#where-do-specs-and-pr-announcements-go) records the spec directory, proposal branch pattern and Slack approval channel. If you installed an earlier version, rerun setup to add these settings.
 
+## Implementation PR reviews
+
+[Create a review skill](skills/create-review-skill/README.md) for a hosted or local reviewer. Register it in `docs/agents/drjr.md` in the order the planned implementation workflows should run it. All registered reviews apply by default. Name exceptions in the Task or Epic spec.
+
 ## Decision records
 
 Keep the reasons behind important project choices close to the code. [Setup](skills/setup-drjr-skills/README.md#where-should-decisions-live) defaults to `docs/decisions` in the consuming repository, or you can choose another directory or an external store.
@@ -27,7 +31,9 @@ For teams working on parallel branches, the optional [GitHub workflow](github/de
 
 ## Installation
 
-Install the whole package using **one** of the methods below. All three harnesses share the same `skills/` directory and its `_shared/` references.
+Only `setup-drjr-skills` and the planned `implement-epic` and `implement-task` skills require pstack. Before using them, [install pstack](https://github.com/cursor/plugins/tree/main/pstack#install), run native [setup-pstack](https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md) in the same harness and start a new session. Codex and Pi need a [compatible integration](skills/_shared/pstack.md).
+
+Install the whole drjr package using **one** of the methods below. All three harnesses share the same `skills/` directory and its `_shared/` references.
 
 Then open the repository where you'll plan work and run [`setup-drjr-skills`](skills/setup-drjr-skills/README.md). Setup offers to run [`add-external-resource`](skills/add-external-resource/README.md) for each source you want to register. You can also run it directly or mention a resource during a task. The agent finishes the task before offering to register it for future research.
 
