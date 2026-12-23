@@ -74,7 +74,7 @@ flowchart TD
     RetrySlack -->|Retry| History
     Slack -->|Confirmed| Team[Team reviews the PR]
     Team -->|Changes requested| Feedback
-    Team -->|User merges| Next([New session with implement-epic and the key])
+    Team -->|User merges| Next([New Pi session with implement-epic and the key])
     Team -->|User requests early implementation| Takeover[Explain consolidated spec and implementation review]
     Takeover --> Next
 ```

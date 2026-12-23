@@ -19,7 +19,7 @@ Run [`create-epic-spec`](skills/create-epic-spec/README.md) with a Jira Epic key
 
 ## From Epic to implementation PR
 
-Run [`implement-epic`](skills/implement-epic/README.md) with one Jira Epic key or URL. It works in an isolated worktree, opens a draft after validation and marks it ready for human review after automated reviews and verification. Follow progress in a private Slack thread. The final PR goes to your existing approval channel. It won't merge or deploy.
+Run [`implement-epic`](skills/implement-epic/README.md) in [Pi with Epic supervision](#set-up-the-epic-owner-in-pi) using one Jira Epic key or URL. It works in an isolated worktree, opens a draft after validation and marks it ready for human review after automated reviews and verification. Follow progress in a private Slack thread. The final PR goes to your existing approval channel. It won't merge or deploy.
 
 ## Implementation PR reviews
 
@@ -79,7 +79,7 @@ pi install git:github.com/DrizzutoJr/drjr-skills
 
 Only `setup-drjr-skills`, `implement-epic` and the planned `implement-task` require pstack.
 
-- **Claude Code:** [Install the official pstack plugin](https://github.com/cursor/plugins/tree/main/pstack#install) and run `/pstack:setup-pstack`. Claude Code alone can't provide a different model vendor for cross-vendor review.
+- **Claude Code:** [Install the official pstack plugin](https://github.com/cursor/plugins/tree/main/pstack#install) and run `/pstack:setup-pstack`. Use Claude Code for setup and the other skills, not `implement-epic`. Epic implementation requires an independent Pi owner with native mode activation and cross-vendor review.
 - **Pi:** Follow the [tested Pi setup](#set-up-pstack-in-pi) below. A [compatible integration](skills/_shared/pstack.md) preserves upstream pstack's setup workflow, playbooks and engineering instructions, changing only how they run in Pi.
 
 Start a new session after running [setup-pstack](https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md).
@@ -101,33 +101,47 @@ Keep these versions together. `pi-subagents` 0.91.0 [changed the tools](https://
 
 In Pi, authenticate your providers with `/login` or API keys. For Epic implementation, verify that you can run models from at least two vendors, not just list them. Run `/skill:setup-pstack` and confirm the budget, role assignments and review panels. The adapter saves them under `pstack` in `~/.pi/agent/settings.json`. Use explicit `provider/model:level` values where effort matters: inheriting the model didn't always inherit its reasoning level.
 
-### Enable nested delegation for Epic implementation
+### Set up the Epic owner in Pi
 
-`implement-epic` requires **at least two levels of delegation**: the orchestrator starts a `poteto-mode` implementation owner, which must be able to start its own workers. If the owner can't delegate, implementation stops rather than switching to a single agent.
+For `implement-epic` only, use a persistent top-level Pi session. It launches a fresh Pi RPC session in the implementation worktree, verifies that `/skill:poteto-mode` actually activated and then authorizes that owner to start pstack workers. An ordinary subagent [can't activate the mode](docs/research/poteto-mode-dispatch.md). Keep both delegation levels available; if set, keep `PI_SUBAGENT_MAX_DEPTH` and `maxSubagentDepth` at least 2.
 
-- **[Claude Code](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents):** Version 2.1.219 and later allow three levels by default. If you've set `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`, use `2` or higher. The implementation owner must have access to the `Agent` tool.
-- **Pi:** Keep `PI_SUBAGENT_MAX_DEPTH` and `maxSubagentDepth` at `2` or higher if set. Use a fresh [owner agent](https://github.com/nicobailon/pi-subagents/blob/f8248a7d0851df3dec8313764bd0be89d261003d/docs/agents.md), not the packaged `pstack.poteto-agent` worker. For example, save the following as `~/.pi/agent/agents/owner.md`. Replace the example extension path with the absolute path under the package location shown by `pi list`. A foreground owner must load the extension explicitly.
+Install the two orchestrator extensions outside Pi's auto-loaded directories. Don't register them globally with `pi install`: children need the pstack packages above, not the supervisor.
+
+```sh
+npm install --prefix "$HOME/.local/share/drjr-epic-pi" --legacy-peer-deps --save-exact \
+  @deathbeam/pi-delegate@0.0.97 pi-schedule-prompt@0.5.1
+```
+
+Save this [delegate profile](https://github.com/deathbeam/pi-packages/tree/9a95ac7fd85e6fd10beb85d289302a00e5af309d/packages/pi-delegate) as `~/.pi/agent/agents/epic-owner.md`. Replace the model with your configured pstack owner model and reasoning level. If upgrading, this replaces the previous foreground `owner.md` example. Don't use `pstack.poteto-agent` as the owner; it's the packaged worker.
 
 ```markdown
 ---
-name: owner
-description: Own the delegated Epic implementation using native poteto-mode.
-allowNestedSubagents: true
-inheritSkills: true
-extensions: /absolute/path/to/@holybaechu/pi-pstack/src/index.ts
-timeoutMs: 18000000
+name: epic-owner
+description: Own one Epic implementation in an independent Pi session.
+model: openai/gpt-6.2-sol:medium
+tools: read, bash, edit, write, subagent, bg_wait
 ---
 
-Follow the orchestrator's scope and authority limits. Pass them to every worker.
+Follow the assigned scope and pass its limits to every worker. Startup is read-only until the orchestrator authorizes engineering.
 ```
 
-**Check your setup:** In a fresh session, ask the owner to launch a worker that returns a short message without editing files. Confirm the worker replied to the owner and the owner relayed the result to the orchestrator. Check the actual model and effort in the session transcripts.
+Configure [worker waits](#supervise-long-running-epic-work) below. From the consuming repository, launch the orchestrator like this each time:
+
+```sh
+ext="$HOME/.local/share/drjr-epic-pi/node_modules"
+pi -e "$ext/@deathbeam/pi-delegate/index.ts" \
+   -e "$ext/pi-schedule-prompt/src/index.ts"
+```
+
+Keep session saving and skill commands enabled. The startup check and worker scope are instructions, not a filesystem sandbox. Leave [scheduled prompts](https://github.com/tintinweb/pi-schedule-prompt/tree/27524c6852a1a7e0dc29a985f055becb6ce18509) bound to the current session. Use interactive Pi or a persistent RPC client, not print mode. Keep the session open: timers don't run while Pi is closed, and closing Pi doesn't guarantee all workers stop.
+
+**Check your setup:** Ask Pi for a no-edit test using `delegate` with `epic-owner`, a task starting with `/skill:poteto-mode ` and no extra clone. Verify skill expansion and active mode in that delegate's saved session. Have Pi authorize one message-only `pstack.poteto-agent` worker, confirm the actual model and effort, and check that the reply reaches the owner and then the orchestrator. Start a fresh session for `/skill:implement-epic HOM-123`.
 
 ### Supervise long-running Epic work
 
 Subagents report back as soon as they finish. The orchestrator checks progress on outstanding work every **30 minutes**, including nested workers through their implementation owner. The check-in is not a deadline or a reason to restart a healthy agent.
 
-For standalone Pi, merge these example values into `~/.pi/agent/extensions/subagent/config.json`:
+For Pi, merge these example values into `~/.pi/agent/extensions/subagent/config.json`:
 
 ```json
 {
@@ -136,7 +150,7 @@ For standalone Pi, merge these example values into `~/.pi/agent/extensions/subag
 }
 ```
 
-The [wait window](https://github.com/nicobailon/pi-subagents/blob/f8248a7d0851df3dec8313764bd0be89d261003d/docs/configuration.md#waittool) lets `bg_wait` return early on completion or after 30 minutes without stopping the worker. The separate [run deadline](https://github.com/nicobailon/pi-subagents/blob/f8248a7d0851df3dec8313764bd0be89d261003d/docs/configuration.md#timeoutms) defaults to six hours in this example and also controls how long `pi -p` waits for background work at turn end. Agent or call settings can override the run default. The packaged `pstack.poteto-agent` sets four hours. Allow the owner enough time for all worker rounds and verification.
+The [wait window](https://github.com/nicobailon/pi-subagents/blob/f8248a7d0851df3dec8313764bd0be89d261003d/docs/configuration.md#waittool) lets `bg_wait` return early on completion or after 30 minutes without stopping the worker. The separate [run deadline](https://github.com/nicobailon/pi-subagents/blob/f8248a7d0851df3dec8313764bd0be89d261003d/docs/configuration.md#timeoutms) defaults to six hours in this example and also controls how long `pi -p` waits for background work at turn end. Agent or call settings can override the run default. The packaged `pstack.poteto-agent` sets four hours. Don't shorten run deadlines to match status checks. A timeout isn't a completed review.
 
 ## License
 

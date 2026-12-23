@@ -1,6 +1,6 @@
 # implement-epic workflow
 
-Run [implement-epic](../../skills/implement-epic/SKILL.md) explicitly with one Jira Epic key or URL. See the [usage guide](../../skills/implement-epic/README.md). The orchestrator owns delivery in one repository; a separate `poteto-mode` owner delegates engineering work.
+Run [implement-epic](../../skills/implement-epic/SKILL.md) explicitly with one Jira Epic key or URL. See the [usage guide](../../skills/implement-epic/README.md). The orchestrator owns delivery in one repository; only the implementation owner runs in a separate Pi RPC session. It invokes `poteto-mode` and delegates engineering work to native pstack workers.
 
 ## Check and start
 
@@ -20,7 +20,7 @@ flowchart TD
     Spec -->|No| Proposal{Matching open proposal authorized?}
     Proposal -->|Missing spec or declined| Stop
     Proposal -->|Ask if needed, then authorized| Pin[Pin proposal head]
-    Main & Pin --> Check{Tools, access, nested delegation and vendors available?}
+    Main & Pin --> Check{Pi owner launch, supervision, workers, vendors and access available?}
     Check -->|No| Stop
     Check -->|Yes| Recheck{Still safe to start?}
     Recheck -->|State changed| State
@@ -33,7 +33,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Implement[Fresh poteto-mode owner implements spec and prepares verification] --> Validate{Fresh read-only validation finds gaps?}
+    Implement["Delegate to a fresh Pi session in the implementation worktree: /skill:poteto-mode + assignment"] --> Active{Skill expanded, mode active and assignment verified?}
+    Active -->|No or unknown| Stop([Withhold authorization and resolve blocker])
+    Active -->|Yes| Go[Automatically authorize the same owner to implement and prepare verification]
+    Go --> Result{Workers accounted for and stopped, cross-vendor review complete and candidate committed?}
+    Result -->|No or unknown| Hold([Preserve work and reconcile before advancing])
+    Result -->|Yes| Validate{Fresh read-only validation finds gaps?}
     Validate -->|Yes| Fix[Supply findings and evidence to next owner]
     Fix --> Implement
     Validate -->|No| Draft[Push validated revision and create or reuse one draft PR to main]
@@ -55,7 +60,7 @@ flowchart TD
     Publish -->|Confirmed| Done([Clean up safe owned worktrees and return links])
 ```
 
-Check outstanding work and update the private thread every 30 minutes. Deliver results immediately. A blocked check is not a pass. At any stage, investigate blockers or repeated lack of progress rather than retrying blindly.
+Use one session-bound 30-minute prompt for progress checks and private updates. Inspect owner status without steering; steering can restart a completed job. Deliver results immediately. A blocked check is not a pass. At any stage, investigate blockers or repeated lack of progress rather than retrying blindly.
 
 ## Blockers and amendments
 
@@ -67,8 +72,11 @@ flowchart TD
     Investigate -->|Resolved| Continue
     Investigate -->|Need human direction| Ask[Notify user and wait]
     Ask -->|Direction received| Answer
-    Investigate -->|Spec must change| Pause[Pause all work, checkpoint and push, release workers]
-    Pause --> Feasible{Focused amendment preserves Epic intent?}
+    Investigate -->|Spec must change| Pause[Pause all work cooperatively]
+    Pause --> Safe{Every writer confirmed stopped?}
+    Safe -->|No or unknown| Hold([Preserve work and reconcile detached workers])
+    Safe -->|Yes| Save[Checkpoint, push and confirm before releasing workers]
+    Save --> Feasible{Focused amendment preserves Epic intent?}
     Feasible -->|No| Redesign([Notify Jira and user, preserve work and stop for redesign])
     Feasible -->|Yes| Author[Fresh amendment agent edits spec only]
     Author --> PR[Orchestrator opens amendment PR into implementation branch]
@@ -76,7 +84,7 @@ flowchart TD
     Notice --> Wait{Amendment PR state?}
     Wait -->|Open, including edits| Wait
     Wait -->|Merged| Pickup[Read actual merged spec and reassess affected work]
-    Pickup --> Restart([Resume implementation with new context])
+    Pickup --> Restart([Enter implementation loop with authoritative context])
     Wait -->|Closed unmerged| Rejected{Explanation resolves original blocker?}
     Rejected -->|Yes| Restart
     Rejected -->|No| Ask

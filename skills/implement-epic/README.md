@@ -4,16 +4,19 @@ Turn one Jira Epic into a verified PR ready for human review in the current repo
 
 ## Run
 
-Complete [setup](../../README.md#setup), including the implementation branch pattern and write access. Use a harness with nested delegation and multiple model vendors. The [Pi setup](../../README.md#set-up-pstack-in-pi) supports this combination; Claude Code alone can't perform a required cross-vendor review.
+Complete [setup](../../README.md#setup), including the implementation branch pattern, write access and two model vendors. Start [Pi with the Epic extensions](../../README.md#set-up-the-epic-owner-in-pi) and keep the session open. This skill requires Pi; Claude Code remains supported for the other skills.
 
-- Pi: `/skill:implement-epic HOM-123`
-- Claude Code command: `/drjr:implement-epic HOM-123` (requires the same capabilities)
+```text
+/skill:implement-epic HOM-123
+```
 
 A Jira issue URL on the configured site also works. Use a fresh session. The issue must be an Epic in the configured project with the `drjr-skills:epic` label. Invocation authorizes scoped Git pushes and PRs, Jira labels and comments, private Slack updates and the final channel announcement. The agent won't merge, deploy, monitor CI or change Jira workflow status.
 
 ## What instructions do subagents receive?
 
 The [dispatch template](SKILL.md#dispatch-phase-agents) pairs [shared rules](agents/shared.md) with one role prompt: [implementation](agents/implementation.md), [validation](agents/validation.md), [review](agents/review.md), [verification](agents/verification.md), [investigation](agents/investigation.md) or [amendment](agents/amendment.md). Pstack workers, registered reviews and decision-record skills keep their own instructions.
+
+The orchestrator launches only the implementation owner in an independent Pi session. It verifies native `/skill:poteto-mode` activation and the assigned worktree before automatically authorizing engineering. Reading the skill isn't a fallback. [Dispatch experiments](../../docs/research/poteto-mode-dispatch.md) explain why.
 
 ## Which spec will it use?
 
@@ -31,4 +34,4 @@ The agent creates a separate worktree and branch (default `HOM-123/implementatio
 
 If requirements need changing, work pauses. Review the linked amendment PR targeting the implementation branch. **Merge it to resume automatically** using the actual merged spec. No periodic reminders while waiting. If a redesign is needed, the agent preserves progress and stops.
 
-After an interruption, invoke the same command and confirm it's safe to resume. The `drjr-skills:epic-started` label warns of a possible existing run; it isn't a lock. Check that no other agent is still working. On success, `drjr-skills:epic-review-ready` replaces it, the team receives the PR in the existing Slack approval channel and safe local worktrees are removed. Human review starts there.
+After an interruption, invoke the same command and confirm it's safe to resume. The `drjr-skills:epic-started` label warns of a possible existing run; it isn't a lock. A stopped owner can leave workers running. The orchestrator checks for detached work before continuing; don't start a competing session. On success, `drjr-skills:epic-review-ready` replaces it, the team receives the PR in the existing Slack approval channel and safe local worktrees are removed. Human review starts there.

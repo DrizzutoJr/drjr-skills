@@ -55,7 +55,7 @@ Setup asks for four settings and saves them in `docs/agents/drjr.md`:
 - **Pull Requests → Epic implementation branch:** `<EPIC_ID>/implementation` by default. For example, `HOM-123/implementation`. Amendment branches append `-amend-1`, `-amend-2` and so on.
 - **Pull Requests → Approval channel:** the Slack channel where all drjr skills announce PRs for engineering review. Choose a channel in the configured workspace. There is no default.
 
-Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, record the limitation; other skills don't need these implementation permissions.
+Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) requires the [Pi owner setup](../../README.md#set-up-the-epic-owner-in-pi) and also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, record the limitation; other skills don't need these implementation permissions.
 
 Specify how to send Slack messages as well as how to read them. For example, “Read threads with the workspace connector. For approved PR announcements, use Slack’s native Web API through our authorized bot integration.” This is useful if a connector reformats links or mentions. Never include a token in setup instructions.
 
