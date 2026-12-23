@@ -4,11 +4,10 @@ Turn one Jira Epic into a verified PR ready for human review in the current repo
 
 ## Run
 
-Complete [setup](../../README.md#setup), including the implementation branch pattern, write access and two model vendors. Start [Pi with the Epic extensions](../../README.md#set-up-the-epic-owner-in-pi) and keep the session open. This skill requires Pi; Claude Code remains supported for the other skills.
+Complete [setup](../../README.md#setup), including the implementation branch pattern, write access and [harness requirements](../../README.md#epic-implementation-requirements). Keep the session open.
 
-```text
-/skill:implement-epic HOM-123
-```
+- Claude Code: `/drjr:implement-epic HOM-123`
+- Pi: `/skill:implement-epic HOM-123`
 
 A Jira issue URL on the configured site also works. Use a fresh session. The issue must be an Epic in the configured project with the `drjr-skills:epic` label. Invocation authorizes scoped Git pushes and PRs, Jira labels and comments, private Slack updates and the final channel announcement. The agent won't merge, deploy, monitor CI or change Jira workflow status.
 
@@ -16,7 +15,10 @@ A Jira issue URL on the configured site also works. Use a fresh session. The iss
 
 The [dispatch template](SKILL.md#dispatch-phase-agents) pairs [shared rules](agents/shared.md) with one role prompt: [implementation](agents/implementation.md), [validation](agents/validation.md), [review](agents/review.md), [verification](agents/verification.md), [investigation](agents/investigation.md) or [amendment](agents/amendment.md). Pstack workers, registered reviews and decision-record skills keep their own instructions.
 
-The orchestrator launches only the implementation owner in an independent Pi session. It verifies native `/skill:poteto-mode` activation and the assigned worktree before automatically authorizing engineering. Reading the skill isn't a fallback. [Dispatch experiments](../../docs/research/poteto-mode-dispatch.md) explain why.
+The orchestrator checks the owner's worktree and native pstack loading before automatically authorizing engineering. Both harnesses require a separate trail reviewer.
+
+- [Claude Code](harnesses/claude-code.md) uses the official plugin's read-and-follow instructions and native nested agents. If the plugin maps a non-Claude reviewer to the session model, the workflow discloses that same-vendor fallback.
+- [Pi](harnesses/pi.md) requires an independent RPC owner, verified `/skill:poteto-mode` activation and actual cross-vendor review. Reading the skill alone isn't sufficient. See the [dispatch experiments](../../docs/research/poteto-mode-dispatch.md).
 
 ## Which spec will it use?
 

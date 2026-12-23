@@ -57,7 +57,7 @@ Setup asks for four settings and saves them in `docs/agents/drjr.md`:
 
 Epic implementation always targets `main`. If your team uses a different spec base, you can still create and review specs there. Before implementation, the spec must reach `main` or be in an explicitly authorized open proposal targeting `main`.
 
-Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) requires the [Pi owner setup](../../README.md#set-up-the-epic-owner-in-pi) and also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, record the limitation; other skills don't need these implementation permissions.
+Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) requires the [owner setup for Claude Code or Pi](../../README.md#epic-implementation-requirements) and also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, record the limitation; other skills don't need these implementation permissions.
 
 Specify how to send Slack messages as well as how to read them. For example, “Read threads with the workspace connector. For approved PR announcements, use Slack’s native Web API through our authorized bot integration.” This is useful if a connector reformats links or mentions. Never include a token in setup instructions.
 

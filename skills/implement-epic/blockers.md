@@ -4,7 +4,7 @@ Ask the blocked agent for the requirement, observed obstacle, attempted approach
 
 ## Pause before changing requirements
 
-If a spec change is necessary, pause **all** implementation, validation, review and verification. Check `delegate_list` before sending **Pause** via `delegate_steer` to an active owner only. Request native Pause Safely and a worker-by-worker stop report. Don't cancel the owner as a shortcut. Confirm every writer has stopped, including detached workers and their write-capable processes. If uncertain, [recover supervision](start.md#resume) before proceeding.
+If a spec change is necessary, pause **all** implementation, validation, review and verification. Follow the selected execution reference's **Pause** procedure. Request native Pause Safely and a worker-by-worker stop report. Don't cancel the owner as a shortcut. Confirm every writer has stopped, including detached workers and their write-capable processes. If uncertain, [recover supervision](start.md#resume) before proceeding.
 
 Use the last integrated state if the owner has finished. Integrate recoverable work, retain the blocking evidence and remaining work, and commit and push scoped progress to the implementation branch. You own the push. Verify the remote checkpoint before releasing agents or temporary checkouts. Preserve work on failure; don't open an amendment against a stale checkpoint.
 

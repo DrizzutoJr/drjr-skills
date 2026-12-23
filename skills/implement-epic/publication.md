@@ -60,7 +60,7 @@ Push the clean validated commit without overwriting remote changes. Match existi
 {Consequential choices, reasons and stable references}
 
 ## Testing
-{Tests added or changed and confirmed outcomes; distinguish anything not yet run}
+{Tests added or changed and confirmed outcomes; distinguish anything not yet run. Disclose any model fallback, requested vs actual, without claiming cross-vendor review.}
 
 ## Review focus
 {Specific risks, trade-offs and areas needing human attention}
@@ -79,7 +79,7 @@ For the confirmed verified SHA, complete these actions in order. Recheck the ope
 3. Append the **completion** comment to Jira.
 4. Publish one **announcement** in the configured Slack approval channel using [shared Slack delivery](../_shared/slack.md). Only the implementation PR goes there, never progress or amendment requests. Invocation authorizes this template and destination; no additional preview or approval.
 5. Send **completion** in the private thread with DM visibility.
-6. Remove only workflow-owned worktrees confirmed clean, fully preserved remotely and no longer used by any agent. Keep the remote implementation branch and PR. Leave unsafe or ambiguous worktrees intact and report them. Return the Epic and PR links, confirmed delivery and any outstanding cleanup. End before human review.
+6. Remove only workflow-owned worktrees confirmed clean, fully preserved remotely and no longer used by any agent. Keep the remote implementation branch and PR. Leave unsafe or ambiguous worktrees intact and report them. Return the Epic and PR links, confirmed delivery, any model fallback and outstanding cleanup. End before human review.
 
 **Completion**
 

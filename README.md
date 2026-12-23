@@ -19,7 +19,7 @@ Run [`create-epic-spec`](skills/create-epic-spec/README.md) with a Jira Epic key
 
 ## From Epic to implementation PR
 
-Run [`implement-epic`](skills/implement-epic/README.md) in [Pi with Epic supervision](#set-up-the-epic-owner-in-pi) using one Jira Epic key or URL. It works in an isolated worktree, opens a draft after validation and marks it ready for human review after automated reviews and verification. Follow progress in a private Slack thread. The final PR goes to your existing approval channel. It won't merge or deploy.
+Run [`implement-epic`](skills/implement-epic/README.md) in [Claude Code or Pi with Epic supervision](#epic-implementation-requirements) using one Jira Epic key or URL. It works in an isolated worktree, opens a draft after validation and marks it ready for human review after automated reviews and verification. Follow progress in a private Slack thread. The final PR goes to your existing approval channel. It won't merge or deploy.
 
 ## Implementation PR reviews
 
@@ -79,12 +79,32 @@ pi install git:github.com/DrizzutoJr/drjr-skills
 
 Only `setup-drjr-skills`, `implement-epic` and the planned `implement-task` require pstack.
 
-- **Claude Code:** [Install the official pstack plugin](https://github.com/cursor/plugins/tree/main/pstack#install) and run `/pstack:setup-pstack`. Use Claude Code for setup and the other skills, not `implement-epic`. Epic implementation requires an independent Pi owner with native mode activation and cross-vendor review.
+- **Claude Code:** [Install the official pstack plugin](https://github.com/cursor/plugins/tree/main/pstack#install) and run `/pstack:setup-pstack`. For Epic implementation, check the [Claude Code requirements](#set-up-the-epic-owner-in-claude-code) below.
 - **Pi:** Follow the [tested Pi setup](#set-up-pstack-in-pi) below. A [compatible integration](skills/_shared/pstack.md) preserves upstream pstack's setup workflow, playbooks and engineering instructions, changing only how they run in Pi.
 
 Start a new session after running [setup-pstack](https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md).
 
 Open the repository where you'll plan or implement work and run [`setup-drjr-skills`](skills/setup-drjr-skills/README.md). Setup offers to run [`add-external-resource`](skills/add-external-resource/README.md) for each source you want to register. You can also run it directly or mention a resource during a task. The agent finishes the task before offering to register it for future research.
+
+### Epic implementation requirements
+
+Use **one** persistent top-level session: [Claude Code](#set-up-the-epic-owner-in-claude-code) or [Pi](#set-up-pstack-in-pi). Keep it open for supervision. Both require nested delegation, independent review and permission to work in the dedicated implementation worktree. The orchestrator checks progress every 30 minutes while work is active, not as an execution deadline. A finished owner doesn't prove its workers stopped.
+
+### Set up the Epic owner in Claude Code
+
+Use the official `pstack@cursor-plugins` plugin in a normal Claude Code session, not `--bare`. No Pi installation is needed. Tested with Claude Code 2.1.308 and pstack 0.15.51.
+
+```sh
+claude plugin marketplace add cursor/plugins
+claude plugin install pstack@cursor-plugins
+claude plugin list
+```
+
+Run `/pstack:setup-pstack` and start a fresh session. Confirm the budget and role mappings in `~/.claude/rules/pstack-models.md`. Allow [nested subagents](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents) at least two levels deep (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` ≥ 2 if set). The top-level session needs `Agent`, `ListAgents`, `SendMessage`, `TaskStop` and [scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks) (`CronCreate`, `CronList`, `CronDelete`). Allow access to the assigned worktree, necessary project commands and this run's transcript evidence. Don't disable permission checks to get past a denied command.
+
+**Check your setup:** Ask a fresh general-purpose agent to launch a message-only `pstack:poteto-agent`. Confirm the child is listed under that parent, returns its message and leaves the checkout unchanged. The root may need to stop a nested writer that its parent cannot stop.
+
+The [official mapping](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/harness/claude-code.md) directs the owner to read and follow installed pstack skills. It maps non-Claude selections to the session model. A separate reviewer is mandatory and any fallback must be disclosed. Same-vendor review doesn't satisfy a spec explicitly requiring a different vendor. See [live test findings](docs/research/poteto-mode-dispatch.md#claude-code-live-pilot).
 
 ### Set up pstack in Pi
 
@@ -138,8 +158,6 @@ Keep session saving and skill commands enabled. The startup check and worker sco
 **Check your setup:** Ask Pi for a no-edit test using `delegate` with `epic-owner`, a task starting with `/skill:poteto-mode ` and no extra clone. Verify skill expansion and active mode in that delegate's saved session. Have Pi authorize one message-only `pstack.poteto-agent` worker, confirm the actual model and effort, and check that the reply reaches the owner and then the orchestrator. Start a fresh session for `/skill:implement-epic HOM-123`.
 
 ### Supervise long-running Epic work
-
-Subagents report back as soon as they finish. The orchestrator checks progress on outstanding work every **30 minutes**, including nested workers through their implementation owner. The check-in is not a deadline or a reason to restart a healthy agent.
 
 For Pi, merge these example values into `~/.pi/agent/extensions/subagent/config.json`:
 

@@ -1,6 +1,6 @@
 # Can a delegated owner invoke poteto-mode?
 
-**Not through the normal fresh-subagent launch tested here.** Reading the installed skill delivers its instructions, not a slash-command event. In Pi it also leaves persistent mode off. Keep that distinction explicit in [Epic implementation](../../skills/implement-epic/agents/implementation.md).
+**The supported mechanism depends on the harness.** [Pi](../../skills/implement-epic/harnesses/pi.md) requires an independent session to expand the command and activate persistent mode. [Claude Code](../../skills/implement-epic/harnesses/claude-code.md) prescribes reading and following the installed instructions. A read isn't a slash-command event.
 
 ## Pi: observed behavior
 
@@ -13,7 +13,22 @@ Tested standalone Pi 1.10.0 with `pi-subagents` 0.90.0, `@holybaechu/pi-pstack` 
 
 ## Claude Code: documented behavior
 
-Claude Code [excludes model-disabled skills from subagent preloading](https://code.claude.com/docs/en/sub-agents#preload-skills-into-subagents). [Pstack's own adapter](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/harness/claude-code.md#L12) directs agents to read and follow installed skills. [Dispatching a command as the initial prompt of a separate SDK session](https://code.claude.com/docs/en/agent-sdk/skills#dispatch-commands-by-name) isn't dispatching it in a fresh `Agent` child. No live Claude Code run was performed.
+Claude Code [excludes model-disabled skills from subagent preloading](https://code.claude.com/docs/en/sub-agents#preload-skills-into-subagents). [Pstack's own adapter](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/harness/claude-code.md#L12) directs agents to read and follow installed skills. [Dispatching a command as the initial prompt of a separate SDK session](https://code.claude.com/docs/en/agent-sdk/skills#dispatch-commands-by-name) isn't dispatching it in a fresh `Agent` child.
+
+### Claude Code live pilot
+
+Tested Claude Code 2.1.308 with the official `pstack@cursor-plugins` 0.15.51 files loaded for one session, real Claude Sonnet 5.5 inference and the same disposable appointment fixture as the Pi pilot. This used a temporary assignment, not the merged Epic workflow or a production model sheet.
+
+- The general-purpose owner read the installed adapter, `poteto-mode` and Feature playbook. Session metadata confirmed a nested `pstack:poteto-agent` at depth two. The owner returned while the writer was still running. A one-minute session timer fired, the root inspected agents and removed the timer. This wasn't a full 30-minute cycle.
+- The root contacted the owner via `SendMessage`. Claude Code rejected the owner's `TaskStop` twice on ownership grounds. After operator authorization, root `TaskStop` stopped the writer and its shell task. The shell and Python processes exited. The 40 added test lines were unchanged; the implementation was still a stub.
+- A fresh owner received the checkpoint. A compound baseline command hit the test permission policy. With operator guidance a new worker ran the permitted standalone command before implementing. Five tests passed. Independent checks passed on 176,961 valid inputs, eight invalid inputs and input immutability.
+- Both independent `Explore` calls omitted `model` for a non-Claude role and actually ran on Sonnet. The adapter's [model fallback](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/harness/claude-code.md#L36) worked, but **did not provide cross-vendor review**. The first reviewer checked code only. A directed follow-up reconstructed and audited the trail. It identified gaps and incorrectly inferred the initial baseline never ran: the fixture marker and process observations proved it was interrupted.
+
+This demonstrated execution primitives, not unattended recovery, complete playbook adherence or real service publication. The workflow requires explicit trail review, evidence checks and root supervision rather than assuming them from an owner's return.
+
+### Claude Code dispatch check
+
+A separate local scripted provider exercised the updated `/drjr:implement-epic` command in Claude Code 2.1.308. The test checked the fresh owner's successful instruction reads and clean fixture at **Ready**, then used `SendMessage` for **Go**. The same owner launched a depth-two `pstack:poteto-agent` and collected its reply. This checked the transport, not autonomous judgment. In `--bare` mode the command loaded but the required agent tools were unavailable.
 
 ## Option B: a separate Pi owner session
 
@@ -47,4 +62,4 @@ The live run took about 15 minutes. It demonstrated real provider execution, not
 
 Use this route for the implementation owner only. Verify activation and the actual worktree before authorizing engineering. Require the owner to retain worker IDs, collect results within its RPC run and confirm every writer has stopped before returning. On lost supervision, preserve the worktree and reconcile live workers before validation, publication, cleanup or another writer. Use fresh sessions for remediation; revival is for deliberate continuation only.
 
-Keep supervision intervals separate from execution deadlines. Avoid imposing short review timeouts; a timeout is not a verdict. Reconcile missing result paths with status and native artifacts before retrying work. Autonomous recovery, a real 30-minute supervision cycle, decision-store isolation, crash recovery with active writers, multi-hour operation and real service delivery remain unverified. [Epic implementation](../../skills/implement-epic/SKILL.md#2-implement) now requires this route.
+Keep supervision intervals separate from execution deadlines. Avoid imposing short review timeouts; a timeout is not a verdict. Reconcile missing result paths with status and native artifacts before retrying work. Autonomous recovery, a real 30-minute supervision cycle, decision-store isolation, crash recovery with active writers, multi-hour operation and real service delivery remain unverified. [Epic implementation](../../skills/implement-epic/SKILL.md#2-implement) requires this route on Pi.
