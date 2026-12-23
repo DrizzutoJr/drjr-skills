@@ -1,12 +1,12 @@
 # setup-drjr-skills
 
-After [installation](../../README.md#installation), open the repository where you'll plan work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file whenever any drjr skill runs, explicitly or automatically.
+After [installation](../../README.md#installation), open the repository where you'll plan or implement work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file whenever any drjr skill runs, explicitly or automatically.
 
 Planning requires local repository access, isolated subagents, one Jira project and access instructions for Slack, GitHub, Jira and the web. All four systems are required even if you register no extra sources.
 
 ## Run pstack setup first
 
-Install [pstack](https://github.com/cursor/plugins/tree/main/pstack#install) in the same harness and run its native `setup-pstack` (Claude Code: `/pstack:setup-pstack`). Start a new session before running drjr setup. This is per user and harness, not per repository.
+Install [pstack for your harness](../../README.md#configure-pstack-and-the-project) and run its native `setup-pstack` (Claude Code: `/pstack:setup-pstack`). Start a new session before running drjr setup. This is per user and harness, not per repository.
 
 Setup checks [pstack installation and configuration](../_shared/pstack.md) before any project work, including previews and updates. It stops if the native verification skill generator is unavailable or it can't confirm `setup-pstack` completed.
 
@@ -15,7 +15,6 @@ Pstack's offer to generate verification skills is optional. If the project has n
 ## Run the skill
 
 - Claude Code: `/drjr:setup-drjr-skills`
-- Codex: `$drjr:setup-drjr-skills`
 - Pi: `/skill:setup-drjr-skills`
 
 Run the command alone for guided setup, or include what you already know:
@@ -24,7 +23,7 @@ Run the command alone for guided setup, or include what you already know:
 /drjr:setup-drjr-skills Use Jira project HOM on example.atlassian.net
 through the company Jira connector. Use the Acme Engineering Slack
 connector, the GitHub CLI for example-org and the approved web reader
-for specified URLs. Use the default spec directory and branch pattern.
+for specified URLs. Use the default spec directory and both default branch patterns.
 Announce PRs in #engineering-reviews. Start without any extra research sources.
 ```
 
@@ -49,13 +48,14 @@ Setup saves the location and access directions in `## Decision Records`, not as 
 
 ## Where do specs and PR announcements go?
 
-Setup asks for three settings and saves them in `docs/agents/drjr.md`:
+Setup asks for four settings and saves them in `docs/agents/drjr.md`:
 
 - **Epic Specs → Directory:** `docs/specs` by default. For example, [`create-epic-spec`](../create-epic-spec/README.md) writes `docs/specs/HOM-123.md`.
 - **Epic Specs → Branch:** `<EPIC_ID>/epic-spec-proposal` by default. You can choose another pattern, such as `proposals/<EPIC_ID>` for `proposals/HOM-123`.
+- **Pull Requests → Epic implementation branch:** `<EPIC_ID>/implementation` by default. For example, `HOM-123/implementation`. Amendment branches append `-amend-1`, `-amend-2` and so on.
 - **Pull Requests → Approval channel:** the Slack channel where all drjr skills announce PRs for engineering review. Choose a channel in the configured workspace. There is no default.
 
-Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment.
+Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, record the limitation; other skills don't need these implementation permissions.
 
 Specify how to send Slack messages as well as how to read them. For example, “Read threads with the workspace connector. For approved PR announcements, use Slack’s native Web API through our authorized bot integration.” This is useful if a connector reformats links or mentions. Never include a token in setup instructions.
 

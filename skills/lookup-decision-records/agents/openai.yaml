@@ -1,5 +1,0 @@
-interface:
-  display_name: "Look Up Decision Records"
-  short_description: "Delegate a focused question about prior project decisions"
-policy:
-  allow_implicit_invocation: true

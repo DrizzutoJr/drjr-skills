@@ -1,6 +1,6 @@
 ---
 name: setup-drjr-skills
-description: Configure Jira, decision storage, Epic specs, Slack PR announcements and research sources, then offer the optional GitHub numbering workflow. Explicit invocation only.
+description: Configure Jira, decision storage, Epic specs and implementation branches, Slack delivery and research sources, then offer the optional GitHub numbering workflow. Explicit invocation only.
 disable-model-invocation: true
 ---
 
@@ -10,9 +10,9 @@ First verify [pstack installation and completed setup](../_shared/pstack.md), in
 
 Read the [configuration rules](../_shared/configuration.md) relative to this skill. Stop if unavailable. Configure the consuming repository, not the plugin installation.
 
-1. **Inspect:** Check the repository root's `AGENTS.md` and `docs/agents/drjr.md` using the shared rules. Start from their current contents if present. Identify missing or contradictory settings and preserve working ones. Check whether the harness supports isolated subagents without dispatching one. Flag missing or unknown support as a planning prerequisite, not a file setting.
+1. **Inspect:** Check the repository root's `AGENTS.md` and `docs/agents/drjr.md` using the shared rules. Start from their current contents if present. Identify missing or contradictory settings and preserve working ones. Check whether the harness supports isolated subagents without dispatching one. Flag missing or unknown support as a planning prerequisite, not a file setting. Separately flag missing nested delegation or multi-vendor access for Epic implementation only.
 2. **Choose the project:** Establish the single Jira project key. If the user supplies an issue as a hint, confirm the project rather than registering the issue. Before switching projects, make the change explicit and ask which existing project-specific directions or sources still apply.
-3. **Collect access directions:** Resolve the required systems using the shared format. Ask about outstanding methods or destinations together. If a requirement remains unresolved, explain what's missing and pause rather than writing a partial configuration.
+3. **Collect access directions:** Resolve the required systems using the shared format. Ask about outstanding methods or destinations together, including implementation access to Git pushes, GitHub PRs, Jira comments and labels, and private Slack threads. Accept explicit read-only directions and flag the affected workflows. If a requirement remains unresolved, explain what's missing and pause rather than writing a partial configuration.
 4. **Choose decision storage:** Unless already specified, ask “Where do you keep decision records? Use `docs/decisions` in this repo (default), another local directory, or an external source such as another Git repo?” Reuse a confirmed setting on reruns. Resolve the [store details](../_shared/configuration.md#decision-store) before review. Propose the local default if no preference; never assume it on an ambiguous external answer. Record directions only; don't read, create or move records.
 
    **Check verification skills:** Inspect project skills and feature maps in `.cursor/skills/`, `.claude/skills/`, `.agents/skills/` and other configured skill directories, excluding decision storage. Look for real user paths and captured evidence, not just a `verify-*` name. If none exist, warn once and recommend native `create-verification-skill`, noting any reusable harness. Report incomplete access separately. Continue without running or generating skills.
@@ -20,6 +20,7 @@ Read the [configuration rules](../_shared/configuration.md) relative to this ski
 5. **Set up specs and PR announcements:** Ask for missing [spec and PR settings](../_shared/configuration.md#specs-and-pr-announcements) together. Show the defaults and an example branch with the project key. Wait for confirmation or alternatives:
    - Where should Epic specs live in this repo? (default `docs/specs`)
    - What branch name should spec proposals use? (default `<EPIC_ID>/epic-spec-proposal`)
+   - What branch name should Epic implementations use? (default `<EPIC_ID>/implementation`, e.g. `HOM-123/implementation`)
    - Which Slack channel should receive review requests for all PRs created by drjr skills?
 
    Confirm the authorized Slack sender if the workspace directions only cover reading. Include the answers in the proposed `docs/agents/drjr.md`. Don't create a directory or branch, register the channel for research or send a test message.

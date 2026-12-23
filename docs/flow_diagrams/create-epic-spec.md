@@ -75,6 +75,10 @@ flowchart TD
     Slack -->|Confirmed| Team[Team reviews the PR]
     Team -->|Changes requested| Feedback
     Team -->|User merges| Next([New session with implement-epic and the key])
+    Team -->|User requests early implementation| Takeover[Explain consolidated spec and implementation review]
+    Takeover --> Next
 ```
+
+**Implementation:** [implement-epic](implement-epic.md) uses the merged spec or an authorized proposal. Once implementation starts, the implementation branch owns further spec changes.
 
 **Resuming:** Check existing state before taking action. Preserve unrelated work. For a confirmed ready PR, check Jira and Slack independently. Retry only the missing delivery with permission. If the spec is merged, base any new proposal on the current merged spec.

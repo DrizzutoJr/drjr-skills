@@ -25,4 +25,4 @@ After confirming the Jira write and before handoff, apply the [decision threshol
 
 ## Hand off and stop
 
-Return the confirmed linked key and title. Tell the user to start a **new session** with the next skill and key. Use the current harness syntax: Claude Code `/drjr:<skill> KEY`, Codex `$drjr:<skill> KEY`, Pi `/skill:<skill> KEY`. If the skill isn't installed, identify it as the intended next step, not an available command. Never run it yourself.
+Return the confirmed linked key and title. Tell the user to start a **new session** with the next skill and key. Use the current harness syntax: Claude Code `/drjr:<skill> KEY` or Pi `/skill:<skill> KEY`. If the skill isn't installed, identify it as the intended next step, not an available command. Never run it yourself.
