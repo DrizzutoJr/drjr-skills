@@ -49,7 +49,7 @@ flowchart TD
 
 **Project changes:** If the Jira project changes, ask which existing project-specific directions and sources still apply. Don't silently carry them over or discard them.
 
-**Readiness:** Require one Jira project, instructions for all four systems, one decision store, a spec directory, proposal and implementation branch patterns, and a Slack approval channel. Setup doesn't open or migrate records. A source list is optional. Pause on unanswered questions rather than saving a partial configuration. Missing or unknown isolated subagent support blocks planning, not saving the file. Flag missing Pi owner, supervision or vendor access for Epic implementation only.
+**Readiness:** Require one Jira project, instructions for all four systems, one decision store, a spec directory, proposal and implementation branch patterns, and a Slack approval channel. Setup doesn't open or migrate records. A source list is optional. Pause on unanswered questions rather than saving a partial configuration. Missing or unknown isolated subagent support blocks planning, not saving the file. Flag missing Pi owner, supervision, vendor access or incompatibility with the fixed `main` base for Epic implementation only.
 
 **Resource loop:** Once the base configuration is verified or already complete, ask whether the user has any external resources to add. For each yes, run [add-external-resource](add-external-resource.md) for one resource, then ask again. Reuse any details the user already provided. A duplicate or skipped resource returns to the same prompt. Wait for an answer; proceed to the workflow offer only when the user says there are no more resources. Preview-only requests skip both steps.
 

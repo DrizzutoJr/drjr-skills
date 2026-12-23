@@ -69,4 +69,4 @@ Dispatch the [independent verification owner](agents/verification.md) on the exa
 
 Require a result for every obligation. **Failed** verification, including missing or inadequate required coverage, returns to **step 2** with specifics. For **Blocked**, resolve access or infrastructure issues and repeat verification. Only **Passed** permits handoff.
 
-Before [final publication and cleanup](publication.md#hand-off), confirm the same clean local, remote and PR head, authoritative spec and applicable results. Any intervening change, including decision numbering, invalidates stale results: reconcile it, validate, review under the exact-revision rules and verify again. Never announce an unverified revision.
+Before [final publication and cleanup](publication.md#hand-off), confirm the same clean local, remote and PR head, authoritative spec and applicable results. Any intervening change, including decision numbering, invalidates stale results. While still in draft, reconcile the change and repeat steps 3–5. If handoff has started, [recover the same PR](publication.md#recover-an-interrupted-handoff) first. Never announce an unverified revision.

@@ -9,8 +9,9 @@ flowchart TD
     Start([Run implement-epic]) --> Eligible{Configured site, project, Epic label and repo scope valid?}
     Eligible -->|No or unknown| Stop([Explain and stop without starting work])
     Eligible -->|Yes| State{Jira and implementation state?}
-    State -->|Review-ready or merged| Report([Report existing PR or finish missing delivery only])
-    State -->|Started| Ask{User confirms safe resume?}
+    State -->|Completed or merged| Report([Report existing PR])
+    State -->|Review-ready label, partial handoff at verified head| Deliver([Verify receipts and finish missing actions only])
+    State -->|Started or interrupted handoff needs renewed work| Ask{User confirms safe resume?}
     Ask -->|No| Stop
     Ask -->|Yes| Recover[Check access and reconcile branch, worktree, PRs and agents]
     Recover -->|Competing writer or ambiguous state| Stop
@@ -54,9 +55,13 @@ flowchart TD
     Verify -->|Yes| Current{Same verified head and spec?}
     Current -->|No| Validate
     Current -->|Yes| Ready[Refresh description and mark ready for review]
-    Ready --> Publish[Swap Jira labels, comment, announce in Slack and complete private thread]
-    Publish -->|Partial| Retry[Check receipts and retry only missing deliveries]
-    Retry --> Publish
+    Ready --> Publish[Recheck head before each action: Jira labels, completion comment, Slack announcement and private reply]
+    Publish -->|Partial| Retry[Check receipts and retry only missing deliveries for the verified head]
+    Retry -->|Same head| Publish
+    Ready & Publish & Retry -->|Head changed| Recover{Can we restore and confirm the same PR in draft?}
+    Recover -->|Unauthorized or unsafe| Pause([Stop delivery and ask for help])
+    Recover -->|Yes| Reconcile[Restore started label if needed and reconcile new head]
+    Reconcile --> Validate
     Publish -->|Confirmed| Done([Clean up safe owned worktrees and return links])
 ```
 
@@ -83,7 +88,9 @@ flowchart TD
     PR --> Notice[Notify Jira and user, suspend routine updates]
     Notice --> Wait{Amendment PR state?}
     Wait -->|Open, including edits| Wait
-    Wait -->|Merged| Pickup[Read actual merged spec and reassess affected work]
+    Wait -->|Merged| Sync{Clean owned worktree at merged remote tip after fast-forward if needed?}
+    Sync -->|No or unknown| Preserve([Preserve edits and reconcile before retrying])
+    Sync -->|Yes| Pickup[Read actual merged spec and reassess affected work]
     Pickup --> Restart([Enter implementation loop with authoritative context])
     Wait -->|Closed unmerged| Rejected{Explanation resolves original blocker?}
     Rejected -->|Yes| Restart

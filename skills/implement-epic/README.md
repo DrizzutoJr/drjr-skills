@@ -20,7 +20,7 @@ The orchestrator launches only the implementation owner in an independent Pi ses
 
 ## Which spec will it use?
 
-Normally the agent branches from remote `main` using the spec at `docs/specs/HOM-123.md` by default. If only an open proposal exists, it asks before starting from that PR. To authorize it up front:
+Implementation PRs always target `main`, even if the repository has a different default branch. Normally the agent starts from remote `main` using the spec at `docs/specs/HOM-123.md` by default. If only an open proposal into `main` exists, it asks before starting from that PR. To authorize it up front:
 
 ```text
 /skill:implement-epic HOM-123 The spec is currently in a PR and not approved by the team.
@@ -34,4 +34,4 @@ The agent creates a separate worktree and branch (default `HOM-123/implementatio
 
 If requirements need changing, work pauses. Review the linked amendment PR targeting the implementation branch. **Merge it to resume automatically** using the actual merged spec. No periodic reminders while waiting. If a redesign is needed, the agent preserves progress and stops.
 
-After an interruption, invoke the same command and confirm it's safe to resume. The `drjr-skills:epic-started` label warns of a possible existing run; it isn't a lock. A stopped owner can leave workers running. The orchestrator checks for detached work before continuing; don't start a competing session. On success, `drjr-skills:epic-review-ready` replaces it, the team receives the PR in the existing Slack approval channel and safe local worktrees are removed. Human review starts there.
+After an interruption, invoke the same command and confirm it's safe to resume. The `drjr-skills:epic-started` label warns of a possible existing run; it isn't a lock. A stopped owner can leave workers running. The orchestrator checks for detached work before continuing; don't start a competing session. If the head changes after the PR becomes ready but before handoff finishes, the orchestrator restores the same PR to draft when authorized or asks for help. The new head must pass validation, reviews and verification again. On success, `drjr-skills:epic-review-ready` replaces it, the team receives the PR in the existing Slack approval channel and safe local worktrees are removed. Human review starts there.

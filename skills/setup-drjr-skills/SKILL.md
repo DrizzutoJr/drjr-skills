@@ -23,6 +23,8 @@ Read the [configuration rules](../_shared/configuration.md) relative to this ski
    - What branch name should Epic implementations use? (default `<EPIC_ID>/implementation`, e.g. `HOM-123/implementation`)
    - Which Slack channel should receive review requests for all PRs created by drjr skills?
 
+   Explain the `main` requirement for Epic implementation. Flag any known conflict with the project's spec base or branch policy using local instructions and user input only. Don't contact GitHub, change the spec base or block setup over this.
+
    Confirm the authorized Slack sender if the workspace directions only cover reading. Include the answers in the proposed `docs/agents/drjr.md`. Don't create a directory or branch, register the channel for research or send a test message.
 6. **Prepare the base configuration:** Preserve existing sources or start with an empty `## Research Sources` section. Keep any new resource details from the conversation for the registration loop, not the base edit.
 7. **Set the repository instructions:** Create the root `AGENTS.md` if missing. Replace any blanket drjr pstack prerequisite with the scoped rule below. Add only missing directions alongside related instructions. Extend partial rules rather than duplicating them. Resolve conflicting directions with the user.

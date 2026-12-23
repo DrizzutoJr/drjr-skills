@@ -22,5 +22,12 @@ Favor a focused amendment even across several sections. Only if the original Epi
 On pickup, confirm both notices were delivered and repair only missing ones. Use native PR notifications or bounded status waits; recheck the exact PR, repository and base. A failed read isn't closure. Suspend periodic progress messages, not monitoring. No reminders, deadline, inferred approval or automatic response to intermediate edits or review comments.
 
 - **Open:** keep waiting, even if approved. Never merge it yourself.
-- **Merged:** fetch the implementation branch, confirm the merge is incorporated and read the **actual merged spec**, not the agent's proposal. Reconcile unexpected unrelated changes before continuing. Reassess ordering, completed work, reviewer exclusions and verification selection. Discard results invalidated by the amendment. Remove the amendment worktree only if owned, clean, safely incorporated and pushed. Notify the user and use native Session Pickup with a [fresh owner](SKILL.md#2-implement) and the new revision and relevant context. Don't resume stale workers against changed requirements. No new resume prompt.
+- **Merged:** [synchronize the implementation worktree](#resume-after-an-amendment-merge) before restarting.
 - **Closed unmerged:** inspect the explanation. If it resolves the obstacle under the unchanged spec, resume with that answer. Otherwise notify Jira and the user and wait for direction. Don't reopen or resubmit the rejected change automatically.
+
+## Resume after an amendment merge
+
+1. Fetch and pin the remote implementation tip. Confirm it includes the amendment PR's actual merge result, including for squash or rebase. Reconcile any unrelated changes before proceeding.
+2. Require the owned implementation worktree, expected checked-out branch, no active writers and a clean tree. If behind, fast-forward **only** to the pinned SHA (`git merge --ff-only --no-overwrite-ignore <sha>` in that worktree). If dirty, ahead, divergent or uncertain, preserve the work and reconcile before retrying. Never reset, overwrite edits or create a merge commit.
+3. Confirm local HEAD and the current remote tip both equal the pinned SHA. Recheck path safety and read the **actual merged spec** at that revision. Verify the working copy matches it. If the tip moved, repeat reconciliation. Reassess ordering, completed work, review exclusions and verification selection. Discard stale results.
+4. Remove the amendment worktree only if owned, clean, safely incorporated and pushed. Notify the user and use native Session Pickup with a [fresh owner](SKILL.md#2-implement) and the confirmed revision. Don't resume stale workers. No new resume prompt within the active run.

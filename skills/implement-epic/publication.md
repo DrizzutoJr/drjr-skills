@@ -72,7 +72,7 @@ For an unmerged source, verify that the draft contains the authorized spec inclu
 
 ## Hand off
 
-For the confirmed verified SHA, complete these actions in order. Recheck the PR head before making it ready and before announcing it. Stop on drift; never certify another revision. If drift occurs during publication, report the partial handoff and reconcile before continuing. If recovering after the ready transition, verify existing receipts and complete only missing actions.
+For the confirmed verified SHA, complete these actions in order. Recheck the open PR's identity, base, head and expected draft or ready state before the ready transition and each delivery. On an unexpected change, stop delivery and [recover the interrupted handoff](#recover-an-interrupted-handoff). Never certify another revision.
 
 1. Refresh the description. Mark the same draft ready for human review and confirm its state and verified SHA. Don't wait for CI.
 2. In one Jira label update where possible, remove `drjr-skills:epic-started` and add `drjr-skills:epic-review-ready`. Preserve `drjr-skills:epic` and all other labels. Confirm the result.
@@ -92,3 +92,11 @@ For the confirmed verified SHA, complete these actions in order. Recheck the PR 
 > 👀 **Epic PR ready for review — {key and title}**\
 > {short outcome and review focus; flag an included unapproved specification}\
 > **PR:** {PR link} · **Spec:** {spec link} · **Epic:** {issue link}
+
+## Recover an interrupted handoff
+
+Apply only until the final completion notice is confirmed, including on pickup. If only cleanup remains, check cleanup safety without reopening work. Confirm the same open PR, repository, branches and last verified SHA. If ownership, prior delivery or current state is uncertain, or someone else changed PR state, preserve work and ask for direction.
+
+- **Same verified head:** resume at the first unconfirmed action. If already ready, check receipts and finish only missing deliveries and safe cleanup. Don't repeat engineering for a delivery failure.
+- **Head changed before handoff finished:** report the partial delivery and both SHAs. Stop announcements and cleanup. If this run marked the PR ready and it is still ready, convert that same PR back to draft when authorized. Confirm draft state and current head before proceeding. If conversion is unavailable, unauthorized or unsafe, request human intervention and wait. Never open a replacement PR.
+- **Changed head confirmed in draft:** restore `drjr-skills:epic-started` in place of `drjr-skills:epic-review-ready` if this run advanced the labels. Preserve other labels and confirm the result. Reconcile the owned checkout with the new head without discarding work. Require a clean matching HEAD and unchanged authoritative spec; stop on unexpected spec edits. Resume at [validation](SKILL.md#3-validate-and-open-one-draft), then repeat exact-head reviews and verification before marking ready again. Reconcile prior deliveries; don't duplicate the channel announcement or treat an old SHA's completion as proof for the new one.

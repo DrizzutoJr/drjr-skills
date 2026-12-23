@@ -74,9 +74,11 @@ flowchart TD
     RetrySlack -->|Retry| History
     Slack -->|Confirmed| Team[Team reviews the PR]
     Team -->|Changes requested| Feedback
-    Team -->|User merges| Next([New Pi session with implement-epic and the key])
+    Team -->|User merges| Eligible{Epic label confirmed and spec on main or authorized proposal into main?}
     Team -->|User requests early implementation| Takeover[Explain consolidated spec and implementation review]
-    Takeover --> Next
+    Takeover --> Eligible
+    Eligible -->|No or unknown| Explain([Explain unmet prerequisites without changing labels or base])
+    Eligible -->|Yes| Next([New Pi session with implement-epic and the key])
 ```
 
 **Implementation:** [implement-epic](implement-epic.md) uses the merged spec or an authorized proposal. Once implementation starts, the implementation branch owns further spec changes.
