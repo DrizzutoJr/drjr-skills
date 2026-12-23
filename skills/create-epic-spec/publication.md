@@ -103,6 +103,12 @@ _Assignee_: {assignee}
 
 For updates, compare the send time with the **original announcement's creation timestamp**, not its edit time or latest reply. Set `reply_broadcast=true` only when the elapsed time is **greater than 3,600 seconds**. At exactly one hour or less, use `reply_broadcast=false` (thread only). If the parent timestamp can't be confirmed, pause and ask for the original message link. Crossing the threshold alone never triggers another send.
 
-Report the PR link, Jira comment link or ID and Slack outcome separately, identifying any pending delivery. Ask the user to review with the team and merge the PR when approved. They can bring feedback here or rerun `create-epic-spec` with the same key in a new session. **After merge**, direct them to start a new session with `implement-epic` and the key. Use the [harness syntax](../_shared/publication.md#hand-off-and-stop) only if installed. Never merge or start implementation.
+Report the PR link, Jira comment link or ID and Slack outcome separately, identifying any pending delivery. Ask the user to review with the team and merge the PR when approved. They can bring feedback here or rerun `create-epic-spec` with the same key in a new session.
+
+### Implementation handoff
+
+Before recommending [implementation](../implement-epic/README.md), check the Epic's `drjr-skills:epic` label and the actual PR base against [base compatibility](../_shared/configuration.md#specs-and-pr-announcements). If the label is missing or unconfirmed, tell the user to confirm eligibility with the team and arrange labeling if appropriate. For a different base, explain that this spec must reach `main` first. Report unmet prerequisites instead of presenting the Epic as ready. Don't change labels, retarget the PR or block spec publication.
+
+For an eligible Epic, recommend a new [supervised Pi session](../../README.md#set-up-the-epic-owner-in-pi) **after merge into `main`**. If the user explicitly wants early implementation from an open proposal into `main`, explain that implementation takes over spec review and later proposal edits won't carry over. Show `/skill:implement-epic KEY` with the actual key only if installed in Pi. Never merge or start implementation.
 
 For settled choices only, apply the [decision threshold](../_shared/decision-records.md#what-earns-a-record). Use `create-decision-record` with separate permission for qualifying choices, outside the spec PR. A proposal awaiting team agreement isn't a settled decision.

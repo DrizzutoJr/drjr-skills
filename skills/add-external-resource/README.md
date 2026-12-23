@@ -11,7 +11,6 @@ The agent gives you the summary first, then asks whether to add the thread to th
 ## Register a resource directly
 
 - Claude Code: `/drjr:add-external-resource`
-- Codex: `$drjr:add-external-resource`
 - Pi: `/skill:add-external-resource`
 
 For example, register a Slack channel with different rules for Epics and Tasks:

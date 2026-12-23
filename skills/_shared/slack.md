@@ -1,6 +1,6 @@
 # Announce a PR for review
 
-The calling skill supplies the message and obtains explicit sharing approval covering the PR, destination and message. Use the consuming repository's `docs/agents/drjr.md`: `External Systems` → `Slack` for access and `Pull Requests` → `Approval channel` for delivery. Setup alone doesn't authorize a post.
+The calling skill supplies the message and obtains explicit sharing approval covering the PR, destination and message. For `implement-epic` only, explicit invocation authorizes its standard ready-for-review announcement to the configured approval channel; check the sender without a second approval prompt. Private implementation updates follow that skill's own thread rules. Use the consuming repository's `docs/agents/drjr.md`: `External Systems` → `Slack` for access and `Pull Requests` → `Approval channel` for delivery. Setup alone doesn't authorize a post.
 
 ## Preview the delivery method
 

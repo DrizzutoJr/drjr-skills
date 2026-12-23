@@ -1,5 +1,0 @@
-interface:
-  display_name: "Create Epic Spec"
-  short_description: "Design, review and share a spec for a Jira Epic"
-policy:
-  allow_implicit_invocation: false

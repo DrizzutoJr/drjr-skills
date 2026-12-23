@@ -2,7 +2,7 @@
 
 ## Locate the file
 
-Identify the root of the repository where the user will **plan work**. If ambiguous, ask. Read its agent instructions and any existing `docs/agents/drjr.md`. Resolve paths from that root, not from the installed skill. Keep configuration edits and local storage inside the repository. An external decision store is a reference, not a setup write target.
+Identify the root of the repository where the user will plan or implement work. If ambiguous, ask. Read its agent instructions and any existing `docs/agents/drjr.md`. Resolve paths from that root, not from the installed skill. Keep configuration edits and local storage inside the repository. An external decision store is a reference, not a setup write target.
 
 Use the user's request and existing project instructions to fill in known facts. Ask only for missing details and decisions. Record approved access methods, not credentials, signed URLs or private source contents. Setup records directions without contacting services. `add-external-resource` may verify read access to the specific resource the user agreed to register. Neither workflow installs connectors, changes repository settings or runs broader research. Setup's optional GitHub workflow is a separate local file edit after resource registration.
 
@@ -17,9 +17,9 @@ Jira project: <key>
 
 ## External Systems
 
-- **Slack:** <workspace, read method and approved sender for PR announcements>
-- **GitHub:** <how to access the intended organization or repositories>
-- **Jira:** <site, access method and how to post approved spec PR comments, or read-only>
+- **Slack:** <workspace, read method, PR sender and private implementation thread access>
+- **GitHub:** <organization, repository, Git and PR access methods>
+- **Jira:** <site, read method, authorized comments and implementation label updates, or read-only>
 - **Web:** <how to read authorized URLs>
 
 ## Decision Records
@@ -34,6 +34,7 @@ Jira project: <key>
 
 ## Pull Requests
 
+- **Epic implementation branch:** `<EPIC_ID>/implementation`
 - **Approval channel:** <Slack channel name or ID>
 
 ## Research Sources
@@ -41,7 +42,7 @@ Jira project: <key>
 
 Require exactly one Jira project key and usable directions for **all four systems**, even if no sources use them yet. A project can span repositories. Name the approved tool or method and enough context to select the right account or instance. A tool's availability alone doesn't establish authorization.
 
-Collect Slack sending and Jira spec-comment directions during setup and check them before the corresponding publication step. Neither is a prerequisite for ordinary issue planning or research source registration. Existing read access remains sufficient for reading; it never authorizes a write.
+Record authorized Slack announcement and Jira spec-comment methods. For implementation, establish who can push branches, manage drafts and PRs, update Jira labels and comments, and reach the invoking user via private Slack threads with DM visibility. Record unavailable writes as such. Check access at use time; missing implementation permissions don't block planning or registration. Read access never authorizes a write.
 
 ## Decision store
 
@@ -54,10 +55,12 @@ Don't register a decision store as a research source. If a broader source includ
 
 ## Specs and PR announcements
 
-During setup, confirm all three settings. Reuse confirmed values on reruns. The examples for `Directory` and `Branch` above are setup defaults; `<EPIC_ID>` stays literal in the saved template. Older installations need these settings before creating specs, not for ordinary planning or registering sources.
+Confirm the directory, both branch patterns and approval channel. Reuse confirmed values on reruns. The examples above are setup defaults except for the channel. Older configurations need the implementation pattern only for `implement-epic`, not for spec creation, planning or registration.
 
+- **Base compatibility:** Spec proposals use the repository default branch unless project instructions specify another base. Epic implementation always targets `main`. It needs the spec on remote `main` or an explicitly authorized open proposal into `main`. A different proposal base doesn't block specification work, but merging there alone won't satisfy implementation. Don't silently retarget a PR or change project policy.
 - **Directory:** Use a repository-relative directory for `<EPIC_ID>.md`. Reject paths outside the repository (including via symlinks), Git metadata and overlap with the local decision store. Changing it doesn't move existing specs.
-- **Branch:** Store the chosen branch pattern as text, not a command. Substitute the canonical Jira key for `<EPIC_ID>` (e.g. `HOM-123/epic-spec-proposal`). Check the result with `git check-ref-format --branch` as a literal argument; reject shorthand, the base branch and ambiguous substitutions. Recommend including the key to keep proposals separate. Never reuse a branch belonging to another change.
+- **Branch:** Store the proposal pattern as text, not a command. Substitute the canonical Jira key for `<EPIC_ID>` (e.g. `HOM-123/epic-spec-proposal`). Check the result with `git check-ref-format --branch` as a literal argument; reject shorthand, the base branch and ambiguous substitutions. Recommend including the key to keep proposals separate. Never reuse a branch belonging to another change.
+- **Epic implementation branch:** Apply the same literal branch checks. Require one `<EPIC_ID>` token, e.g. `HOM-123/implementation` after substitution. Reject collisions or Git ref prefix conflicts with `main`, the proposal or other work. Derive amendments by appending `-amend-N` to the resolved implementation branch; don't ask for a separate pattern.
 - **Approval channel:** Require one unambiguous channel in the configured Slack workspace for **all** drjr PR announcements. Prefer a stable ID or channel link if available. There's no default. This is a delivery destination, not a research source or permission to post. Changing workspace requires reconfirming the destination. Record which Slack method may send formatted messages and broadcast thread replies. Ask if the existing directions cover only reading. Setup doesn't contact Slack.
 
 ## Implementation PR reviews

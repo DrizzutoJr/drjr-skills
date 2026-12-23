@@ -5,7 +5,6 @@ Teach the project how to obtain a PR review, resolve the findings and check the 
 Run [setup](../setup-drjr-skills/README.md) first. Then name a reviewer and explain anything the repository can't establish:
 
 - Claude Code: `/drjr:create-review-skill`
-- Codex: `$drjr:create-review-skill`
 - Pi: `/skill:create-review-skill`
 
 For example:
@@ -34,4 +33,4 @@ The generator checks an existing PR when possible without fixing it or posting t
 
 ## When reviews run
 
-The planned implementation orchestrators will use registered reviews after opening an Epic or Task implementation PR. Each review skill handles its own findings and returns status, revision, evidence and next actions. To exclude a review, give its name and a short reason in [plan-task](../plan-task/README.md) or [create-epic-spec](../create-epic-spec/README.md). This doesn't turn off verification, required checks or spec review. No registration is needed during setup.
+[implement-epic](../implement-epic/README.md) runs each registered review in its own subagent against a draft PR. Confirm that hosted services can review drafts before relying on them. Each review skill handles its own findings and returns status, revision, evidence and next actions. To exclude a review, give its name and a short reason in [plan-task](../plan-task/README.md) or [create-epic-spec](../create-epic-spec/README.md). This doesn't turn off verification, required checks or spec review. No registration is needed during setup.

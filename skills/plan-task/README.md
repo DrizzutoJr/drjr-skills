@@ -7,10 +7,9 @@ If your team needs to agree on the approach first, use [`plan-epic`](../plan-epi
 ## Run the skill
 
 - Claude Code: `/drjr:plan-task`
-- Codex: `$drjr:plan-task`
 - Pi: `/skill:plan-task`
 
-The examples below use Claude Code syntax. In Codex or Pi, replace the command and keep the rest of the prompt.
+The examples below use Claude Code syntax. In Pi, replace the command and keep the rest of the prompt.
 
 ### Start a new Task
 

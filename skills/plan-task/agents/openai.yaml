@@ -1,5 +1,0 @@
-interface:
-  display_name: "Plan Task"
-  short_description: "Prepare a Jira Task for independent implementation"
-policy:
-  allow_implicit_invocation: false
