@@ -11,6 +11,10 @@ Complete [setup](../../README.md#setup), including the implementation branch pat
 
 A Jira issue URL on the configured site also works. Use a fresh session. The issue must be an Epic in the configured project with the `drjr-skills:epic` label. Invocation authorizes scoped Git pushes and PRs, Jira labels and comments, private Slack updates and the final channel announcement. The agent won't merge, deploy, monitor CI or change Jira workflow status.
 
+## What instructions do subagents receive?
+
+The [dispatch template](SKILL.md#dispatch-phase-agents) pairs [shared rules](agents/shared.md) with one role prompt: [implementation](agents/implementation.md), [validation](agents/validation.md), [review](agents/review.md), [verification](agents/verification.md), [investigation](agents/investigation.md) or [amendment](agents/amendment.md). Pstack workers, registered reviews and decision-record skills keep their own instructions.
+
 ## Which spec will it use?
 
 Normally the agent branches from remote `main` using the spec at `docs/specs/HOM-123.md` by default. If only an open proposal exists, it asks before starting from that PR. To authorize it up front:

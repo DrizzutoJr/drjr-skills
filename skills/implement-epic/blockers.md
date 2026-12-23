@@ -1,6 +1,6 @@
 # Resolve blockers and amend the spec
 
-Ask the blocked agent for the requirement, observed obstacle, attempted approaches and what would unblock it. Answer from confirmed context first. If needed, delegate a fresh, focused investigation using authorized project resources and [dedicated decision lookup](../_shared/decision-records.md). Return a supported answer directly to the blocked agent. Don't turn difficulty, a preferred design or missing access into a requirement change. For unresolved access or authority, explain the required action and wait.
+Ask the blocked agent for the requirement, observed obstacle, attempted approaches and what would unblock it. Answer from confirmed context first. If needed, use the [standard dispatch](SKILL.md#dispatch-phase-agents) for a [read-only investigator](agents/investigation.md). Supply the focused question, affected requirement, observations, prior attempts and authorized project resources. Handle decision questions separately through [dedicated lookup](../_shared/decision-records.md). Return a supported answer directly to the blocked agent. Don't turn difficulty, a preferred design or missing access into a requirement change. For unresolved access or authority, explain the required action and wait.
 
 ## Pause before changing requirements
 
@@ -11,7 +11,7 @@ Favor a focused amendment even across several sections. Only if the original Epi
 ## Propose one amendment
 
 1. Check existing amendment PRs and refs first. Resume the matching outstanding amendment rather than opening a duplicate. Otherwise append `-amend-N` to the implementation branch, starting at 1 and advancing past all previous numbers, including deleted branches found in PR history. Validate the full branch name, reject collisions and create a separate worktree from the verified checkpoint.
-2. Give a fresh amendment agent the authoritative spec, [spec conventions](../create-epic-spec/template.md), blocker, investigation findings and proposed resolution. Authorize edits only to that spec. Preserve identifiers and unaffected scope; reconcile dependent stories, decisions, tests and proof. Require a short rationale and implications. No commits, publication or full spec workflow.
+2. Use the [standard dispatch](SKILL.md#dispatch-phase-agents) for the [amendment author](agents/amendment.md). Provide the amendment worktree and spec path at the checkpoint, absolute path to [spec conventions](../create-epic-spec/template.md), blocker, investigation findings and proposed resolution. Authorize only uncommitted edits to that spec.
 3. Inspect the scoped change for consistency, not three formal spec reviews. Confirm the implementation head hasn't moved. Commit and push only the spec, then open and verify one PR **into the implementation branch**, titled `(amend)HOM-123 : Revise session invalidation requirements` using the actual key and change. Describe the obstacle, why a change is necessary, the proposed resolution and consequences. Link the Epic.
 4. [Notify Jira and the private thread](publication.md#blockers). Keep the implementation PR in draft if one exists. Don't post amendment requests on it or the superseded proposal.
 
