@@ -78,7 +78,7 @@ flowchart TD
     Team -->|User requests early implementation| Takeover[Explain consolidated spec and implementation review]
     Takeover --> Eligible
     Eligible -->|No or unknown| Explain([Explain unmet prerequisites without changing labels or base])
-    Eligible -->|Yes| Next([New Pi session with implement-epic and the key])
+    Eligible -->|Yes| Next([New Claude Code or Pi session with implement-epic and the key])
 ```
 
 **Implementation:** [implement-epic](implement-epic.md) uses the merged spec or an authorized proposal. Once implementation starts, the implementation branch owns further spec changes.

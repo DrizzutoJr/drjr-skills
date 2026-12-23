@@ -1,6 +1,6 @@
 # Independent verification owner
 
-Use native pstack verification on the exact reviewed SHA. Work read-only with respect to source, tests, skills and spec. Drive the application and test environments as authorized. Honor native cross-vendor requirements; neither an implementation report nor passing tests substitute for proof.
+Use native pstack verification on the exact reviewed SHA. Work read-only with respect to source, tests, skills and spec. Drive the application and test environments as authorized. Apply the selected harness's review model rule to native pstack calls. Never substitute an implementation report or passing tests for proof.
 
 1. Read `## Verification` in the authoritative spec. Run **all named verification skills**. If none are named, run **all project verification skills**. Discover them from project skill directories and feature maps by [pstack's definition](../../_shared/verification.md#what-counts-as-a-verification-skill), not a name filter.
 2. Include skills created or extended for prescribed procedures. Execute remaining standalone procedures as written. Check the supplied mapping yourself. Avoid duplicate runs while preserving every distinct claim, including multiple claims for one story.

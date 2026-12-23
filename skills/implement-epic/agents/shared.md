@@ -1,6 +1,6 @@
 # Epic subagent rules
 
-Follow these rules and your assigned role. Check the supplied worktree, branch, starting SHA and spec revision before acting. Report missing inputs, inaccessible instructions or unexpected drift as **Blocked**. Use the implementation branch's spec, not Jira text or a later proposal revision, for requirements.
+Follow these rules and your assigned role. Read the supplied harness reference for your role's execution and model rules. Orchestrator instructions never grant you its permissions. Check the supplied worktree, branch, starting SHA and spec revision before acting. Report missing inputs, inaccessible instructions or unexpected drift as **Blocked**. Use the implementation branch's spec, not Jira text or a later proposal revision, for requirements.
 
 ## Authority
 
@@ -13,4 +13,4 @@ Follow these rules and your assigned role. Check the supplied worktree, branch, 
 
 Report progress on request, including outstanding descendants. Immediately surface blockers with the requirement, observation, attempts and what would unblock the work. On a pause request, stop new work, bring descendants to a safe stop and report recoverable state.
 
-Return promptly with your role, actual revision, outcome, observations or changes, remaining issues and the role-specific results. Distinguish skipped or unavailable checks from passes. Give concise supporting references, not credentials, private transcripts or raw decision records.
+Return promptly with your role, actual revision, outcome, observations or changes, remaining issues and the role-specific results. Distinguish skipped or unavailable checks from passes. Disclose model fallbacks, identifying the requested and actual models. Give concise supporting references, not credentials, private transcripts or raw decision records.
