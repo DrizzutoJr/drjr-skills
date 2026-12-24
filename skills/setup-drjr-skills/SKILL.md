@@ -16,7 +16,7 @@ Run discovery even on previews and unchanged reruns. **Defer only dependent step
 2. **Identify scope.** Establish one Jira project key (an issue is only a hint). Before switching projects, ask which project-specific directions and sources still apply. Collect missing Slack, GitHub, Jira and web methods and destinations together, distinguishing authorized reads from writes. Include Git pushes, PR management, Jira publication, comments and labels, Slack announcements and private threads.
 3. **Choose decision storage.** Unless already specified, ask “Where do you keep decision records? Use `docs/decisions` in this repo (default), another local directory, or an external source such as another Git repo?” Resolve the [store details](../_shared/configuration.md#decision-store). Record directions only; don't read, create or move records.
 4. **Discover local capabilities.** Follow the [execution and skill checks](checks.md#local-execution-and-skills). Report available reviews, verification coverage and missing dependencies without running or registering skills.
-5. **Confirm [spec and PR settings](../_shared/configuration.md#specs-and-pr-announcements).** Ask for missing choices together. Show the patterns resolved for an example Epic in the project when known:
+5. **Confirm [spec and PR settings](../_shared/configuration.md#specs-and-pr-announcements).** Ask for missing choices together. Skip sender questions for explicitly read-only Slack. Show the patterns resolved for an example Epic in the project when known:
    - Where should Epic specs live? (default `docs/specs`)
    - Which branch patterns should proposals and implementations use? (defaults `<EPIC_ID>/epic-spec-proposal` and `<EPIC_ID>/implementation`)
    - Which existing branch should receive spec and implementation PRs? **No default.**
@@ -32,7 +32,7 @@ Run discovery even on previews and unchanged reruns. **Defer only dependent step
 
    > In drjr planning, specification and implementation, automatically use `lookup-decision-records` after required discovery to ask which prior choices constrain the change. Only dedicated subagents may access decision records; exclude them from ordinary searches and diffs. Use `create-decision-record` for lasting, consequential trade-offs: ask during planning and specification, record automatically during unattended implementation.
 
-3. Show the readiness findings alongside both paths in the [shared review](../_shared/configuration.md#review-and-save). Stop on preview-only requests, declined changes or an unverified write. After verifying both files, including an unchanged or partial configuration, continue below.
+3. Show [workflow readiness](checks.md#workflow-readiness) alongside both paths in the [shared review](../_shared/configuration.md#review-and-save). Stop on preview-only requests, declined changes or an unverified write. After verifying both files, including an unchanged or partial configuration, continue below.
 
 ## Register resources one at a time
 
@@ -54,4 +54,4 @@ On acceptance, follow those installation steps. Skipping or a failed installatio
 
 ## Finish
 
-Summarize confirmed changes by path, unchanged settings, sources added, workflow outcome and remaining gaps by affected workflow with the next action for each. Distinguish saved configuration from verified access, and local workflow files from an active GitHub check. Invite a rerun to pick up deferred settings or newly available capabilities.
+Summarize confirmed changes by path, unchanged settings, sources added and the numbering workflow outcome. Update the readiness report if the saved state differs from the preview. Distinguish saved configuration from verified access, and local workflow files from an active GitHub check. Invite a rerun to pick up deferred settings or newly available capabilities.

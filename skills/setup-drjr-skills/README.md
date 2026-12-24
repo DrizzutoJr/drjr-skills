@@ -33,7 +33,7 @@ Setup makes [read-only checks](checks.md) through the methods you authorize. It 
 
 It also looks for registered and unregistered reviews, app-driving verification skills, test tooling and missing execution dependencies, including pstack and supervision tools. It doesn't run or register skills. Use [create-review-skill](../create-review-skill/README.md) to register a reviewer or native `create-verification-skill` to add coverage.
 
-The report distinguishes confirmed access from unavailable or unverified capabilities and tells you which workflows need attention. For example, a connector might read a channel but lack support for broadcasting a thread reply. Setup records your approved directions, not temporary failures or credentials. Actual writes still require authorization at use time.
+The [readiness report](checks.md#workflow-readiness) covers planning, Epic specification, Epic implementation, PR announcements, automated reviews and verification separately. Each line shows what works, what needs attention and what to do next. For example, a connector might read a channel but lack support for broadcasting a thread reply. Setup records your approved directions, not temporary failures or credentials. Actual writes still require authorization at use time.
 
 ## Where should decisions live?
 
@@ -61,7 +61,7 @@ If your configuration predates **Approval branch**, rerun setup before creating 
 
 Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) requires the [owner setup for Claude Code or Pi](../../README.md#epic-implementation-requirements) and also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, setup reports the limitation; other skills don't need these implementation permissions.
 
-Specify how to send Slack messages as well as how to read them. For example, “Read threads with the workspace connector. For approved PR announcements, use Slack’s native Web API through our authorized bot integration.” This is useful if a connector reformats links or mentions. Never include a token in setup instructions.
+Specify how to send Slack messages as well as how to read them, or choose read-only access. Setup won't ask again about a sender if you've chosen read-only. If posting is allowed, you might say, “Read threads with the workspace connector. For approved PR announcements, use Slack’s native Web API through our authorized bot integration.” This is useful if a connector reformats links or mentions. Never include a token in setup instructions.
 
 Setup doesn't move files, create branches or register the approval channel as a research source.
 
