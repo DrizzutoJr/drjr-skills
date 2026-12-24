@@ -20,6 +20,17 @@ Describe what people will be able to do and what they will observe, including im
 
 If a diagram helps a reviewer follow the proposed design, end this section with a GitHub-compatible Mermaid diagram. Otherwise omit it.
 
+## Feasibility and Constraints
+
+State **Implementation readiness** and why. **Ready** means evidence supports the design and verification plan with no outstanding material assumptions or external prerequisites. **Conditionally ready** means the design is settled and specific prerequisites must be confirmed before named steps. **Blocked** means the design or proof depends on an unresolved obstacle with no agreed way forward. State what can proceed and what must wait. Review approval doesn't clear a blocker.
+
+- **Confirmed capabilities and constraints:** Cite what each source or isolated experiment establishes, in which environment, and its limits. Include material architectural and operational restrictions.
+- **Assumptions:** What remains unconfirmed, the consequence if false, and how and when to check it before relying on it.
+- **External dependencies:** Name the service, team, repository or project, required outcome, owner if known and evidence needed before the affected story, verification or rollout. Cite relevant in-flight Jira work and its impact.
+- **Unresolved blockers:** What's stopped, why, and what decision or evidence would unblock it. Distinguish incomplete investigation from no known blockers.
+
+Keep this short. Say when a category has no material findings. Summarize the scope and limits of the related-work search rather than listing unrelated tickets.
+
 ## User Stories
 
 Cover every distinct in-scope outcome across actors, including alternate paths, denials, recovery, migration and behavior that must be preserved where relevant. Give each story an actor, capability and benefit. Don't inflate the list with duplicate scenarios or coding tasks.
@@ -34,7 +45,7 @@ List stories in suggested delivery order, not ID order. These aren't Jira issues
 
 Record the agreed responsibilities of new or changed modules, their interfaces and interactions, schema or API contracts and architectural constraints where consequential. Explain **why** for every decision, citing applicable prior decisions. Leave routine implementation choices open.
 
-Describe durable behavior and contracts, not source paths or code. If a prototype clarified a contract, capture the precise rule (for example, a required field or state transition) in words or the Solution diagram. Leave experimental code out of the spec.
+Prescribe a mechanism only when alternatives would violate an agreed requirement, decision or constraint. Leave edit locations, private names and file or migration numbering to implementation unless themselves contractual. If a prototype clarified a contract, capture the precise rule (for example, a required field or state transition) in words or the Solution diagram. Leave experimental code out of the spec.
 
 1. **ID-1:** <Decision and rationale.>
    - **Required outcome:** <enforceable constraint or observable effect>
@@ -70,4 +81,4 @@ Optional. Follow the [review exclusion rules](../_shared/review-skills.md#review
 
 ## Further Notes
 
-Include useful context not covered above: feasibility findings and limitations, stable references and choices left to implementation. Keep source locations here as supporting evidence, not instructions about where to edit. Cite sources alongside the facts they establish. Don't defer unresolved requirements here.
+Include useful context not covered above: stable references and choices left to implementation. Keep source locations here as supporting evidence, not instructions about where to edit. Cite sources alongside the facts they establish. Don't defer unresolved requirements here.

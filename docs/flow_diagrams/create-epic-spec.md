@@ -17,20 +17,23 @@ flowchart TD
     Pause -->|Resolved or retry| Check
     Check -->|Clear| State[Identify the current spec and proposal on the configured base]
     State -->|Existing| Feedback[Reconcile team feedback and conflicts]
-    State -->|New| Design
-    Feedback --> Design[Check prior decisions and discuss design gaps]
-    Design -->|Evidence needed| Research[Delegate announced research and capture repository revisions]
-    Research --> Design
-    Design -->|Feasibility unclear| Experiment[Announce and run an isolated experiment]
-    Experiment --> Design
+    State -->|New| Research
+    Feedback --> Research[Check decisions, announce and delegate feasibility and related Jira research]
+    Research --> Baseline[Record repository revisions inspected]
+    Baseline -->|Inspection leaves a design question| Experiment[Announce and run a bounded isolated experiment if safe]
+    Experiment --> Findings
+    Baseline --> Findings[Separate evidence, assumptions, dependencies and blockers]
+    Findings --> Design[Discuss viable options and resolve design gaps]
+    Design -->|New evidence needed| Research
     Design --> Seams[Agree which interfaces and outcomes to test]
     Seams --> Coverage{Missing verification coverage?}
     Coverage -->|Yes| Choice{Ask how to verify the gap}
     Choice -->|Create or extend| Prereq[Plan verification prerequisites and live proof]
     Choice -->|No reusable tooling| Process[Agree on a repeatable check]
     Coverage -->|No| Order
-    Prereq & Process --> Order[Check stable IDs and dependencies, then map each required outcome to proof]
-    Order --> Draft{User agrees on draft?}
+    Prereq & Process --> Order[Check stable IDs, order stories by dependencies and map every required outcome to proof]
+    Order --> AssessReadiness[State implementation readiness and prerequisites]
+    AssessReadiness --> Draft{User agrees on draft?}
     Draft -->|No| Resolve
     Draft -->|Yes| Review[Same draft and evidence, fixed prompts, read-only repository access]
     Review --> Security[Security review]
@@ -42,10 +45,10 @@ flowchart TD
     Reports -->|Yes| Assess[Main agent resolves and verifies clear fixes]
     Assess --> Open{Anything unresolved?}
     Open -->|No| Material{Material changes still needing approval?}
-    Open -->|Unclear or conflicting findings| Check[Propose a fix and ask affected reviewers for one focused check]
+    Open -->|Unclear or conflicting findings| FollowUp[Propose a fix and ask affected reviewers for one focused check]
     Open -->|User decision needed| Ask[Explain trade-offs and wait for the user to decide]
-    Check -->|Resolved| Apply[Apply resolution and verify affected scenarios]
-    Check -->|Still unresolved| Ask
+    FollowUp -->|Resolved| Apply[Apply resolution and verify affected scenarios]
+    FollowUp -->|Still unresolved| Ask
     Ask --> Apply
     Apply --> Material
     Material -->|Yes| Discuss{User agrees to changes?}
@@ -82,7 +85,9 @@ flowchart TD
     Team -->|User requests early implementation| Takeover[Explain consolidated spec and implementation review]
     Takeover --> Eligible
     Eligible -->|No or unknown| Explain([Explain unmet prerequisites without changing labels or base])
-    Eligible -->|Yes| Next([New Claude Code or Pi session with implement-epic and the key])
+    Eligible -->|Yes| CanStart{Can implementation start?}
+    CanStart -->|Blocked or start prerequisites unmet| Explain
+    CanStart -->|Yes, preserving any later prerequisites| Next([New Claude Code or Pi session with implement-epic and the key])
 ```
 
 **Implementation:** [implement-epic](implement-epic.md) uses the merged spec or an authorized proposal. Once implementation starts, the implementation branch owns further spec changes.

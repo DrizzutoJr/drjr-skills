@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Spec design and template adapted from Matt Pocock’s [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) ([MIT license](../_shared/pocock-license.md)).
 
-Write for a fresh `implement-epic` session, not for someone who remembers this conversation. The deliverable is a proposal, not an implementation. The only Jira writes allowed are new, approved comments on the validated Epic: one when the spec PR is raised and one for each published spec revision. Never edit prior comments, change fields or transition the Epic. Resolve references relative to this file; stop if a required reference is missing.
+Write for a fresh `implement-epic` session, not for someone who remembers this conversation. Specify the outcome, establish feasibility and explain the decisions an implementer must preserve. Let `implement-epic` make routine engineering choices against the repository as it exists then. The deliverable is a proposal, not an implementation. The only Jira writes allowed are new, approved comments on the validated Epic: one when the spec PR is raised and one for each published spec revision. Never edit prior comments, change fields or transition the Epic. Resolve references relative to this file; stop if a required reference is missing.
 
 ## 1. Validate one Epic
 
@@ -33,15 +33,19 @@ If an open proposal targets another base, pause for resolution rather than retar
 
 ## 3. Design together
 
-Start with the Epic, comments, existing proposal and decisions already made together. Distinguish requirements, current behavior and proposed changes. Follow the [research coordinator's specification path](../_shared/research/orchestration.md#choose-the-starting-point), including `lookup-decision-records`. Tell the user the question and sources before each investigation. Capture each repository's identity and full commit SHA actually inspected, not the eventual spec commit. Verify the snapshot with the investigator; recheck findings based on uncommitted changes against a reproducible revision before relying on them. On revisions, retain earlier baselines for evidence still in use. Reuse confirmed findings; delegate gaps in current behavior, project terminology, affected interfaces and comparable tests. Use the project's glossary if available and define unfamiliar terms on first use. Honor prior decisions and resolve material conflicts with the user.
+Start with the Epic, comments, existing proposal and decisions already made together. Distinguish requirements, current behavior and proposed changes. Before settling a design, [establish feasibility](feasibility.md) through the [research coordinator's specification path](../_shared/research/orchestration.md#choose-the-starting-point), including `lookup-decision-records` and a search for other in-flight Jira work.
 
-Walk through a concrete success case and the most consequential failure or boundary case with the user. Use the [grilling method](../_shared/grilling.md) only for unresolved choices, starting with decisions that constrain later ones. On revisions, focus on the disputed behavior and its consequences. If the evidence already settles a question, don't interview the user again. Leave routine implementation details to `implement-epic`.
+Tell the user the question and sources before each investigation. Capture each repository's identity and full commit SHA actually inspected, not the eventual spec commit. Verify the snapshot with the investigator; recheck findings based on uncommitted changes against a reproducible revision before relying on them. On revisions, retain earlier baselines for evidence still in use. Reuse confirmed findings; delegate gaps in current behavior, project terminology, affected interfaces and comparable tests. Use the project's glossary if available and define unfamiliar terms on first use. Honor prior decisions and resolve material conflicts with the user.
 
-If feasibility could change the design, use a [bounded experiment](../_shared/research/orchestration.md#spec-only-feasibility-checks). With the user, [agree where to test, resolve verification gaps and order the stories](verification.md).
+Walk through a concrete success case and the most consequential failure or boundary case with the user. Use the [grilling method](../_shared/grilling.md) only for unresolved choices, starting with decisions that constrain later ones. On revisions, focus on the disputed behavior and its consequences. If the evidence already settles a question, don't interview the user again.
+
+With the user, [agree where to test, resolve verification gaps and order the stories](verification.md).
 
 Draft the [spec](template.md) in chat. For requested or existing exceptions apply [implementation PR review exclusions](../_shared/review-skills.md#review-exclusions). They never waive the three independent spec reviews. Consult the [completed example](examples.md) if the level of detail is unclear. Consider whether a diagram would make an interaction, boundary or state change clearer. If so, end Solution with Mermaid, check its syntax and keep it consistent with the text through revisions. Don't add one just to repeat the prose.
 
-Before presenting the draft and after changes, check that the stories cover every agreed actor and outcome. Repeat the [coverage and dependency checks](verification.md#order-and-check-the-draft) for all requirement IDs. Check the research baseline and rationale for each implementation decision. Could a fresh agent implement and prove each Epic outcome without making a product, security or compatibility decision? If not, return to the relevant question. Show the complete draft and wait for explicit agreement before dispatching reviewers. This isn't permission to publish. At any approval gate, if the user declines without giving a reason, ask what needs resolving and pause. Respect a request to stop.
+Before presenting the draft and after changes, check that the stories cover every agreed actor and outcome. Repeat the [coverage and dependency checks](verification.md#order-and-check-the-draft) for all requirement IDs. Check the research baseline and rationale for each implementation decision. Assess implementation readiness against the evidence. Show what can proceed, what must wait and what would unblock it. Could a fresh agent implement and prove each outcome once the named prerequisites are met, without making a product, security or compatibility decision? If not, show the blocker and return to the question rather than deferring it to implementation.
+
+Show the complete draft and wait for explicit agreement before dispatching reviewers. This isn't permission to publish. At any approval gate, if the user declines without giving a reason, ask what needs resolving and pause. Respect a request to stop.
 
 ## 4. Review independently and resolve findings
 
@@ -62,7 +66,7 @@ Excluded decision store: {configured location, default docs/decisions}
 Epic: {canonical key and requirements}
 Relevant Epic comments: {facts}
 Confirmed constraints and prior decisions: {constraints and stable references}
-Research and feasibility evidence: {findings, sources and limits}
+Research and feasibility evidence: {findings, sources, environments, limits and related work}
 Team feedback: {relevant feedback}
 Focus: {none for full review; otherwise finding IDs, scenarios, objections and proposed resolution}
 Draft revision: {revision identifier}
@@ -78,7 +82,7 @@ You own resolution. Combine related findings, retaining their IDs, and handle ea
 - **Uncertain or conflicting findings:** Propose a resolution. Use the same dispatch in **Focused follow-up** mode once for each affected role only. Include the relevant objections without attributing them or requesting consensus. Apply and verify a clear resolution. Escalate remaining disagreement or missing evidence to the user rather than repeating the exchange.
 - **Still unresolved or requires a user decision:** Stop the exchange. Explain the concrete disagreement, options and trade-offs, ask the user the specific question that will settle it and wait. Go directly to the user for a policy choice the agents can't make. Apply their answer and check the affected scenarios without reopening settled findings.
 
-Proceed once all three reviews are complete and every finding is accounted for. Before saving, get user agreement on any material change to scope, behavior, contracts, security, rollout or acceptance criteria, even if the fix was quick. Don't ask twice about a change the user already approved.
+Proceed once all three reviews are complete and every finding is accounted for. Recheck readiness after resolving findings. Before saving, get user agreement on any material change to readiness, scope, behavior, contracts, security, rollout or acceptance criteria, even if the fix was quick. Don't ask twice about a change the user already approved.
 
 ## 5. Save, share and hand off
 
