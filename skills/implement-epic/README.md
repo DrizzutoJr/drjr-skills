@@ -4,7 +4,7 @@ Turn one Jira Epic into a verified PR ready for human review in the current repo
 
 ## Run
 
-Complete [setup](../../README.md#setup), including the implementation branch pattern, write access and [harness requirements](../../README.md#epic-implementation-requirements). Keep the session open.
+Complete [setup](../../README.md#setup), including the approval branch, implementation branch pattern, write access and [harness requirements](../../README.md#epic-implementation-requirements). Keep the session open.
 
 - Claude Code: `/drjr:implement-epic HOM-123`
 - Pi: `/skill:implement-epic HOM-123`
@@ -22,7 +22,7 @@ The orchestrator checks the owner's worktree and native pstack loading before au
 
 ## Which spec will it use?
 
-Implementation PRs always target `main`, even if the repository has a different default branch. Normally the agent starts from remote `main` using the spec at `docs/specs/HOM-123.md` by default. If only an open proposal into `main` exists, it asks before starting from that PR. To authorize it up front:
+Implementation PRs target **Pull Requests → Approval branch** in `docs/agents/drjr.md`. There is no fallback. Normally the agent starts from that remote branch using the spec at `docs/specs/HOM-123.md` by default. If only an open proposal into that branch exists, it asks before starting from that PR. To authorize it up front:
 
 ```text
 /skill:implement-epic HOM-123 The spec is currently in a PR and not approved by the team.

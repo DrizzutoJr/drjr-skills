@@ -4,25 +4,21 @@ Run [setup-drjr-skills](../../skills/setup-drjr-skills/SKILL.md) explicitly to c
 
 ```mermaid
 flowchart TD
-    Start(["Run setup-drjr-skills"]) --> Pstack{"Native pstack installed, verification generator available and setup rule valid?"}
-    Pstack -->|No or unknown| Block(["Stop: install pstack if needed, run setup-pstack and retry in a new session"])
-    Pstack -->|Yes| Inspect["Read the repository instructions<br/>Check isolated subagent support"]
+    Start(["Run or rerun setup-drjr-skills"]) --> Inspect["Read the repository instructions and configuration"]
     Inspect --> Config{"Does drjr.md exist?"}
     Config -->|No| New["Start a new configuration"]
     Config -->|Yes| Existing["Preserve settings and sources<br/>Identify gaps and conflicts"]
-    New --> Project["Establish one Jira project key"]
+    New --> Project["Confirm Jira project if known"]
     Existing --> Project
     Project --> Systems["Collect Slack, GitHub, Jira and web directions<br/>including available implementation writes"]
     Systems --> Store["Confirm decision store: docs/decisions by default,<br/>another local directory or external source"]
-    Store --> Verify["Look for project verification skills<br/>Warn if missing and continue"]
-    Verify --> Specs["Confirm spec directory, proposal branch<br/>and Epic implementation branch patterns"]
-    Specs --> Slack["Choose the Slack approval channel for all drjr PRs"]
-    Slack --> Sources["Keep existing research sources<br/>or start with an empty list"]
+    Store --> Verify["Discover review and verification skills<br/>Check pstack, harness and dependencies"]
+    Verify --> Specs["Confirm spec directory, branch patterns,<br/>approval branch and Slack channel"]
+    Specs --> Probe["Read-only Jira, Slack, GitHub and web checks<br/>for authorized targets"]
+    Probe --> Sources["Report gaps and defer only dependent edits<br/>Preserve existing choices and sources"]
 
     Sources --> Rule["Set AGENTS.md rules for reading drjr.md<br/>and delegating decision record access"]
-    Rule --> Ready{"Both files ready?"}
-    Ready -->|No| Ask["Ask only for missing details<br/>or unresolved decisions"]
-    Ask -->|User answers| Ready
+    Rule --> Ready{"Any confirmed changes?"}
     Ready -->|No changes needed| Unchanged{Preview only?}
     Unchanged -->|Yes| Stop
     Unchanged -->|No| More
@@ -37,7 +33,7 @@ flowchart TD
     Save -->|Verified| More{"Ask: Any external<br/>resources to add?"}
     More -->|Yes| Add["Run add-external-resource<br/>for one resource"]
     Add -->|Return to setup| More
-    More -->|No more resources| Local{"Local GitHub decision store<br/>without a matching installation?"}
+    More -->|No more resources or offline| Local{"Local GitHub decision store<br/>without a matching installation?"}
     Local -->|Yes| Offer{"Install decision numbering?"}
     Local -->|No| Done
     Offer -->|Skip| Done
@@ -49,10 +45,10 @@ flowchart TD
 
 **Project changes:** If the Jira project changes, ask which existing project-specific directions and sources still apply. Don't silently carry them over or discard them.
 
-**Readiness:** Require one Jira project, instructions for all four systems, one decision store, a spec directory, proposal and implementation branch patterns, and a Slack approval channel. Setup doesn't open or migrate records. A source list is optional. Pause on unanswered questions rather than saving a partial configuration. Missing or unknown isolated subagent support blocks planning, not saving the file. Flag missing owner, supervision or review capabilities in the active harness, or incompatibility with the fixed `main` base, for Epic implementation only.
+**Readiness:** Run [discovery](../../skills/setup-drjr-skills/checks.md) even on previews and unchanged reruns. Report missing capabilities and affected workflows. Offer to save the confirmed subset; leave unresolved choices for a later run. Spec and implementation PRs need an explicit approval branch. Setup doesn't open or migrate records.
 
-**Resource loop:** Once the base configuration is verified or already complete, ask whether the user has any external resources to add. For each yes, run [add-external-resource](add-external-resource.md) for one resource, then ask again. Reuse any details the user already provided. A duplicate or skipped resource returns to the same prompt. Wait for an answer; proceed to the workflow offer only when the user says there are no more resources. Preview-only requests skip both steps.
+**Resource loop:** Once the files are verified, including partial or unchanged configurations, ask whether the user has any external resources to add. For each yes, run [add-external-resource](add-external-resource.md) for one resource, then ask again. Reuse any details the user already provided. A duplicate or skipped resource returns to the same prompt. Wait for an answer; proceed to the workflow offer only when the user says there are no more resources. Preview-only requests skip both steps.
 
 **Optional workflow:** [Install the numbering workflow](../../skills/setup-drjr-skills/install-numbering.md) only in the repository holding the decisions. For external GitHub stores, provide the installation guide instead. Leave commits and repository settings to the user.
 
-**Access:** Setup records instructions, not credentials. Only `add-external-resource` checks access to the selected resource.
+**Access:** Setup records instructions, not credentials. System checks never grant write permission or replace the separate read check for each research source.

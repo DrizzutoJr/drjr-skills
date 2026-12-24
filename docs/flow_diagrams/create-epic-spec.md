@@ -11,7 +11,7 @@ flowchart TD
     Site -->|Yes| Jira[Read the Epic through configured Jira access]
     Jira --> Valid{Readable Epic in the project?}
     Valid -->|No| Stop([Explain failure and stop])
-    Valid -->|Yes| State[Check setup, spec, proposal branch and PR]
+    Valid -->|Yes| State[Check setup, approval branch, spec, proposal branch and PR]
     State -->|Existing| Feedback[Reconcile team feedback and conflicts]
     State -->|New| Design
     Feedback --> Design[Check prior decisions and discuss design gaps]
@@ -74,7 +74,7 @@ flowchart TD
     RetrySlack -->|Retry| History
     Slack -->|Confirmed| Team[Team reviews the PR]
     Team -->|Changes requested| Feedback
-    Team -->|User merges| Eligible{Epic label confirmed and spec on main or authorized proposal into main?}
+    Team -->|User merges| Eligible{Epic label confirmed and spec merged or authorized for the approval branch?}
     Team -->|User requests early implementation| Takeover[Explain consolidated spec and implementation review]
     Takeover --> Eligible
     Eligible -->|No or unknown| Explain([Explain unmet prerequisites without changing labels or base])
