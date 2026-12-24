@@ -15,7 +15,7 @@ For example, deciding how all services should handle sign-in might need an Epic.
 
 Run [`create-epic-spec`](skills/create-epic-spec/README.md) with a Jira Epic key to design the change, get independent security, logic and implementation-readiness reviews, and review the spec locally. With your approval, the skill opens a PR, links it in a comment on the Jira Epic and posts it to your team's Slack approval channel. Run it again with the same key to address feedback on that PR. Each published spec revision adds a new Epic comment summarizing what changed.
 
-[Setup](skills/setup-drjr-skills/README.md#where-do-specs-and-pr-announcements-go) records the spec directory, proposal and implementation branch patterns, and Slack approval channel. If you installed an earlier version, rerun setup to add these settings.
+[Setup](skills/setup-drjr-skills/README.md#where-do-specs-and-pr-announcements-go) records the spec directory, proposal and implementation branch patterns, the approval branch for both PRs and the Slack approval channel. There is no default approval branch. If you installed an earlier version, rerun setup to add these settings.
 
 ## From Epic to implementation PR
 
@@ -77,14 +77,16 @@ pi install git:github.com/DrizzutoJr/drjr-skills
 
 ### Configure pstack and the project
 
-Only `setup-drjr-skills`, `implement-epic` and the planned `implement-task` require pstack.
+Open the consuming repository and run [`setup-drjr-skills`](skills/setup-drjr-skills/README.md). Setup checks approved systems read-only, discovers review and verification skills and reports missing dependencies. You can save independent settings now and rerun setup later to fill gaps without replacing existing choices.
+
+Only `implement-epic` and the planned `implement-task` require pstack. Setup checks for it but can proceed without it.
 
 - **Claude Code:** [Install the official pstack plugin](https://github.com/cursor/plugins/tree/main/pstack#install) and run `/pstack:setup-pstack`. For Epic implementation, check the [Claude Code requirements](#set-up-the-epic-owner-in-claude-code) below.
 - **Pi:** Follow the [tested Pi setup](#set-up-pstack-in-pi) below. A [compatible integration](skills/_shared/pstack.md) preserves upstream pstack's setup workflow, playbooks and engineering instructions, changing only how they run in Pi.
 
 Start a new session after running [setup-pstack](https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md).
 
-Open the repository where you'll plan or implement work and run [`setup-drjr-skills`](skills/setup-drjr-skills/README.md). Setup offers to run [`add-external-resource`](skills/add-external-resource/README.md) for each source you want to register. You can also run it directly or mention a resource during a task. The agent finishes the task before offering to register it for future research.
+Setup offers to run [`add-external-resource`](skills/add-external-resource/README.md) for each source you want to register. You can also run it directly or mention a resource during a task. The agent finishes the task before offering to register it for future research.
 
 ### Epic implementation requirements
 

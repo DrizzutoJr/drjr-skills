@@ -6,7 +6,7 @@ Run [implement-epic](../../skills/implement-epic/SKILL.md) explicitly with one J
 
 ```mermaid
 flowchart TD
-    Start([Run implement-epic]) --> Eligible{Configured site, project, Epic label and repo scope valid?}
+    Start([Run implement-epic]) --> Eligible{Configured site, project, Epic label, repo scope and approval branch valid?}
     Eligible -->|No or unknown| Stop([Explain and stop without starting work])
     Eligible -->|Yes| State{Jira and implementation state?}
     State -->|Completed or merged| Report([Report existing PR])
@@ -16,12 +16,12 @@ flowchart TD
     Ask -->|Yes| Recover[Check access and reconcile branch, worktree, PRs and agents]
     Recover -->|Competing writer or ambiguous state| Stop
     Recover -->|Safe| Resume([Resume at outstanding amendment, first unproven step or missing publication])
-    State -->|New| Spec{Spec on remote main?}
-    Spec -->|Yes| Main[Pin main revision]
-    Spec -->|No| Proposal{Matching open proposal authorized?}
+    State -->|New| Spec{Spec on remote approval branch?}
+    Spec -->|Yes| Base[Pin approval branch revision]
+    Spec -->|No| Proposal{Open proposal into same branch authorized?}
     Proposal -->|Missing spec or declined| Stop
     Proposal -->|Ask if needed, then authorized| Pin[Pin proposal head]
-    Main & Pin --> Check{Owner, supervision, workers, review models and access available?}
+    Base & Pin --> Check{Owner, supervision, workers, review models and access available?}
     Check -->|No| Stop
     Check -->|Yes| Recheck{Still safe to start?}
     Recheck -->|State changed| State
@@ -46,7 +46,7 @@ flowchart TD
     Result -->|Yes| Validate{Fresh read-only validation finds gaps?}
     Validate -->|Yes| Fix[Supply findings and evidence to next owner]
     Fix --> Implement
-    Validate -->|No| Draft[Push validated revision and create or reuse one draft PR to main]
+    Validate -->|No| Draft[Push validated revision and create or reuse one draft PR to approval branch]
     Draft --> Consolidate[If proposal included, confirm spec and close superseded proposal]
     Consolidate --> Reviews[Run registered reviews in order, each in its own agent]
     Reviews -->|Head changed| Reviews

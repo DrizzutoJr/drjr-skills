@@ -38,7 +38,7 @@ Post to the Epic and private thread for amendments, rejected changes needing dir
 
 ## Implementation PR
 
-Push the clean validated commit without overwriting remote changes. Match existing PRs by repository, exact head branch, base `main` and Epic. Create only if absent. Require an open **draft** at that SHA; resolve any conflict, unexpected closure or ambiguous creation before proceeding. Announce the draft privately once. Keep it a draft through all remediation. Always use this drjr template rather than repository templates; update it in place for handoff.
+Push the clean validated commit without overwriting remote changes. Target the configured approval branch. Match existing PRs by repository, exact head branch, base and Epic. Stop if the base has changed or conflicts with an existing PR. Create only if absent. Require an open **draft** at that SHA; resolve any conflict, unexpected closure or ambiguous creation before proceeding. Announce the draft privately once. Keep it a draft through all remediation. Always use this drjr template rather than repository templates; update it in place for handoff.
 
 **Title:** `(epic)<EPIC_ID> : <short outcome>`
 

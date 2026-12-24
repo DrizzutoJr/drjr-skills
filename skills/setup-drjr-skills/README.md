@@ -2,15 +2,7 @@
 
 After [installation](../../README.md#installation), open the repository where you'll plan or implement work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file whenever any drjr skill runs, explicitly or automatically.
 
-Planning requires local repository access, isolated subagents, one Jira project and access instructions for Slack, GitHub, Jira and the web. All four systems are required even if you register no extra sources.
-
-## Run pstack setup first
-
-Install [pstack for your harness](../../README.md#configure-pstack-and-the-project) and run its native `setup-pstack` (Claude Code: `/pstack:setup-pstack`). Start a new session before running drjr setup. This is per user and harness, not per repository.
-
-Setup checks [pstack installation and configuration](../_shared/pstack.md) before any project work, including previews and updates. It stops if the native verification skill generator is unavailable or it can't confirm `setup-pstack` completed.
-
-Pstack's offer to generate verification skills is optional. If the project has none, drjr warns and recommends native `create-verification-skill`. An existing app harness can be reused. No review or Prove It skills are required.
+You can save part of the configuration and finish later. For example, if Slack is offline, you can still configure Jira, decision storage and GitHub. Planning still needs local repository access, isolated subagents, one Jira project and directions for Slack, GitHub, Jira and the web. [Pstack](../../README.md#configure-pstack-and-the-project) is required for implementation, not setup.
 
 ## Run the skill
 
@@ -24,56 +16,66 @@ Run the command alone for guided setup, or include what you already know:
 through the company Jira connector. Use the Acme Engineering Slack
 connector, the GitHub CLI for example-org and the approved web reader
 for specified URLs. Use the default spec directory and both default branch patterns.
-Announce PRs in #engineering-reviews. Start without any extra research sources.
+Target release/next for approval. Announce PRs in #engineering-reviews.
+Start without any extra research sources.
 ```
 
-To change an existing setup, describe just the change:
+Rerun the same command to discover new settings, tools and skills. Setup checks existing choices again without replacing them or resetting custom values. To preview without writing, add “preview only.” To change an existing setup, describe just the change:
 
 ```text
 /drjr:setup-drjr-skills We now use the company GitHub connector for
 example-org instead of the CLI. Keep the same project and sources.
 ```
 
+## What does setup check?
+
+Setup makes [read-only checks](checks.md) through the methods you authorize. It checks Jira project identity, Epic and Task fields and operations; Slack workspace, channel access and messaging features; GitHub repository, approval branch and PR capabilities; and the web reader if you supply a safe test URL. It never creates test issues, posts messages, joins channels or pushes branches.
+
+It also looks for registered and unregistered reviews, app-driving verification skills, test tooling and missing execution dependencies, including pstack and supervision tools. It doesn't run or register skills. Use [create-review-skill](../create-review-skill/README.md) to register a reviewer or native `create-verification-skill` to add coverage.
+
+The [readiness report](checks.md#workflow-readiness) covers planning, Epic specification, Epic implementation, PR announcements, automated reviews and verification separately. Each line shows what works, what needs attention and what to do next. For example, a connector might read a channel but lack support for broadcasting a thread reply. Setup records your approved directions, not temporary failures or credentials. Actual writes still require authorization at use time.
+
 ## Where should decisions live?
 
 Setup asks where you keep decision records. Accept `docs/decisions` in this repository, choose another local directory, or identify an external store. For example:
 
 ```text
-Use example-org/engineering on GitHub, directory decisions/identity on main.
+Use example-org/engineering on GitHub, directory decisions/identity on docs-stable.
 Read through the configured GitHub connector. New records must go through
-pull requests against main, never direct updates.
+pull requests against docs-stable, never direct updates.
 ```
 
-Setup saves the location and access directions in `## Decision Records`, not as a general research source. It adds instructions to `AGENTS.md` to delegate record access. It doesn't open, create or move records. If you haven't configured a store, existing installations use `docs/decisions`. An inaccessible external store never causes a local copy to be created.
+Setup saves the location and access directions in `## Decision Records`, not as a general research source. It adds instructions to `AGENTS.md` to delegate record access. It doesn't open, create or move records. Older files without the section use `docs/decisions`; an empty section means the choice is deferred. An inaccessible external store never causes a local copy to be created.
 
 ## Where do specs and PR announcements go?
 
-Setup asks for four settings and saves them in `docs/agents/drjr.md`:
+Setup asks for five settings and saves them in `docs/agents/drjr.md`:
 
 - **Epic Specs → Directory:** `docs/specs` by default. For example, [`create-epic-spec`](../create-epic-spec/README.md) writes `docs/specs/HOM-123.md`.
 - **Epic Specs → Branch:** `<EPIC_ID>/epic-spec-proposal` by default. You can choose another pattern, such as `proposals/<EPIC_ID>` for `proposals/HOM-123`.
+- **Pull Requests → Approval branch:** the existing remote branch that receives spec and implementation PRs, for example `release/next`. Choose it explicitly, even if it is the repository default.
 - **Pull Requests → Epic implementation branch:** `<EPIC_ID>/implementation` by default. For example, `HOM-123/implementation`. Amendment branches append `-amend-1`, `-amend-2` and so on.
 - **Pull Requests → Approval channel:** the Slack channel where all drjr skills announce PRs for engineering review. Choose a channel in the configured workspace. There is no default.
 
-Epic implementation always targets `main`. If your team uses a different spec base, you can still create and review specs there. Before implementation, the spec must reach `main` or be in an explicitly authorized open proposal targeting `main`.
+If your configuration predates **Approval branch**, rerun setup before creating a spec or implementing an Epic. No branch is assumed and existing PRs aren't retargeted. Implementation requires a spec on the approval branch or an explicitly authorized open proposal targeting it. Amendments still target the implementation branch.
 
-Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) requires the [owner setup for Claude Code or Pi](../../README.md#epic-implementation-requirements) and also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, record the limitation; other skills don't need these implementation permissions.
+Include the method for posting approved spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) requires the [owner setup for Claude Code or Pi](../../README.md#epic-implementation-requirements) and also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, setup reports the limitation; other skills don't need these implementation permissions.
 
-Specify how to send Slack messages as well as how to read them. For example, “Read threads with the workspace connector. For approved PR announcements, use Slack’s native Web API through our authorized bot integration.” This is useful if a connector reformats links or mentions. Never include a token in setup instructions.
+Specify how to send Slack messages as well as how to read them, or choose read-only access. Setup won't ask again about a sender if you've chosen read-only. If posting is allowed, you might say, “Read threads with the workspace connector. For approved PR announcements, use Slack’s native Web API through our authorized bot integration.” This is useful if a connector reformats links or mentions. Never include a token in setup instructions.
 
-Rerun setup to fill missing settings or change them. Setup preserves confirmed values, doesn't move files or create branches, and doesn't send a message or add the approval channel as a research source.
+Setup doesn't move files, create branches or register the approval channel as a research source.
 
 ## What happens next
 
 [View the setup-drjr-skills workflow diagram](../../docs/flow_diagrams/setup-drjr-skills.md)
 
-The skill asks about missing settings, then shows both paths and any proposed changes together for approval. It creates `AGENTS.md` if missing and reuses an equivalent instruction on later runs. It records access instructions, not credentials. It doesn't install connectors, sign you in or test every service.
+The skill asks about missing settings, then shows both paths and any proposed changes together for approval. It creates `AGENTS.md` if missing and reuses an equivalent instruction on later runs. An unchanged rerun reports findings without rewriting either file. It doesn't install connectors or sign you in.
 
-Once the configuration is saved or already complete, setup asks:
+Once the configuration is saved or unchanged, even if some settings are deferred, setup asks:
 
 > Do you have any external resources to add?
 
-Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource and checks access to it. Setup asks again after each registration, duplicate or skip. Say “No more resources” to continue. Preview-only requests skip registration and installation.
+Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource and checks access to it. Skip a blocked resource to continue with others. Setup asks again after each registration, duplicate or skip. Say “No more resources” to continue. Preview-only requests skip registration and installation. For local-only setup, registration is deferred.
 
 ## Optional GitHub workflow
 
