@@ -16,6 +16,8 @@
 
 Read the selected spec from the pinned source or existing implementation ref. Confirm it belongs to this Epic, defines the intended outcome and fits this repository. Don't substitute Jira text, another path or a working copy. Resolve ambiguous scope before starting.
 
+Before starting or resuming engineering, compare the spec's **Research Baseline** with the pinned implementation source, not a moving branch tip. Verify commit identities in the named repositories; inspect relevant differences in contracts, security assumptions, dependencies and test interfaces, excluding the decision store. Don't fetch from arbitrary spec links. For legacy specs or unavailable snapshots, disclose the gap and recheck affected assumptions directly. A different SHA or unrelated edits don't require another spec review. If a material assumption no longer holds or can't be checked, identify the affected requirement IDs and resolve before starting (for active work, use [blocker resolution](blockers.md)). Never silently revise the spec.
+
 ## Check capabilities before dispatch
 
 Use non-mutating checks. Check the authoritative spec's prerequisites for the work ahead, including on resume. If it marks implementation **Blocked**, pause before starting and report what must be resolved. For **Conditionally ready**, pause if start prerequisites are unconfirmed. Require evidence before each later dependent step, including verification. Revalidate material assumptions and changing dependencies before relying on them, regardless of the recorded assessment. Don't require a new section in older specs or treat external dependencies as authorization to change other repositories.

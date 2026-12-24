@@ -18,10 +18,11 @@ flowchart TD
     Check -->|Clear| State[Identify the current spec and proposal on the configured base]
     State -->|Existing| Feedback[Reconcile team feedback and conflicts]
     State -->|New| Research
-    Feedback --> Research[Check decisions and delegate feasibility and related Jira research]
-    Research -->|Inspection leaves a design question| Experiment[Announce and run a bounded isolated experiment if safe]
+    Feedback --> Research[Check decisions, announce and delegate feasibility and related Jira research]
+    Research --> Baseline[Record repository revisions inspected]
+    Baseline -->|Inspection leaves a design question| Experiment[Announce and run a bounded isolated experiment if safe]
     Experiment --> Findings
-    Research --> Findings[Separate evidence, assumptions, dependencies and blockers]
+    Baseline --> Findings[Separate evidence, assumptions, dependencies and blockers]
     Findings --> Design[Discuss viable options and resolve design gaps]
     Design -->|New evidence needed| Research
     Design --> Seams[Agree which interfaces and outcomes to test]
@@ -30,7 +31,7 @@ flowchart TD
     Choice -->|Create or extend| Prereq[Plan verification prerequisites and live proof]
     Choice -->|No reusable tooling| Process[Agree on a repeatable check]
     Coverage -->|No| Order
-    Prereq & Process --> Order[Order stories and map every story and decision to proof]
+    Prereq & Process --> Order[Check stable IDs, order stories by dependencies and map every required outcome to proof]
     Order --> AssessReadiness[State implementation readiness and prerequisites]
     AssessReadiness --> Draft{User agrees on draft?}
     Draft -->|No| Resolve

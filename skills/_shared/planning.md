@@ -1,6 +1,6 @@
 # Plan one Jira issue
 
-Work read-only until the user approves the complete issue under the publication procedure. Don't implement work, write a spec, create verification skills or run verification. The only project file write allowed is a separately approved decision record after confirmed Jira publication.
+Work read-only until the user approves the complete issue under the publication procedure. Don't implement work, write a spec, create verification skills or run verification. Only after confirmed Jira publication may you write a separately approved decision record or [planning guideline](#remember-reusable-feedback).
 
 If the user mentioned an additional external resource, defer any `add-external-resource` offer until after delivering the planning result. Registration is a separate task, not part of planning.
 
@@ -30,7 +30,32 @@ If Jira is temporarily unavailable or discovery incomplete, notify the user and 
 
 An Epic and a Task are independent. Never decompose an Epic into Tasks, suggest a parent or change relationships. Flag unrelated outcomes, but don't split cohesive work: one decision repeated across 100 services can be a Task, while a small design change can warrant an Epic.
 
-If the other workflow better fits the review needed, explain why and let the user decide. If they switch, stop without writing. Give the other planning skill's explicit command and a paste-ready prompt with the goal, facts, decisions, boundaries, sources, open questions and Jira references. Mark wrong-type issues as background only. Never invoke another planning or downstream workflow automatically. The decision record helpers run automatically within this workflow.
+## Decide when the team should review
+
+Once intent is clear, read the consuming repository's optional `## Planning Guidelines` in `docs/agents/drjr.md`. Prefer applicable local guidance over the defaults below; never apply one repository's preferences to another. Check whether prior decisions settle the issue. Reassess after research if new evidence matters. Don't delay Jira discovery for speculative questions.
+
+**Task:** Can the engineer settle the requirements now and let the team review the implementation PR? Applying an agreed pattern, correcting a deviation or extending behavior within existing contracts normally fits, even at scale.
+
+**Epic:** Which decision would be costly or risky to reverse if the team first saw it in the implementation PR? Name that decision and its impact. Look for:
+
+- **Architecture:** moving ownership between services, replacing the persistence model or setting a new integration pattern, not adding another instance of an existing one.
+- **Security:** expanding who can see or modify data, changing trust boundaries, dropping a control or setting a new retention policy, not enforcing existing policy on another route.
+- **Repository rules:** creating, reversing or making an exception to a required convention, test or review policy, not bringing code into compliance.
+- **Contracts or recovery:** breaking existing commitments to consumers, requiring coordinated rollout or choosing an irreversible migration.
+
+Classify the decision, not the type of edit. Distinguish applying an established rule from setting a new precedent or changing a guarantee others rely on. An already approved decision can make even a major rollout a Task. Clarify missing facts; uncertainty alone isn't an Epic.
+
+If the requested path fits, continue without a classification interview. Otherwise explain the specific trade-off once. **The engineer always chooses the workflow.** An override moves team alignment to implementation PR review; it doesn't waive PR approval, other controls or the need to settle requirements. If the engineer chooses a Task despite an Epic recommendation (including a handoff), use their explanation or ask why and wait. Never invent it. In `plan-task`, include the reason in a proposed Jira Task comment for [publication](publication.md), even in draft-only previews. Reuse an existing matching comment for unchanged scope.
+
+If they switch, stop without writing. Give the other planning skill's explicit command and a paste-ready prompt with the goal, facts, decisions, boundaries, sources, open questions, Jira references and any classification feedback or override reason. Mark wrong-type issues as background only. Never invoke another planning or downstream workflow automatically. The decision record helpers run automatically within this workflow.
+
+## Remember reusable feedback
+
+After publication, if the engineer's feedback would change how this repository classifies future work, offer a concise update to `## Planning Guidelines` in its `docs/agents/drjr.md`. Record only meaningful differences from the shared defaults. Explain what needs team review and why. Don't turn a one-off override or an illustrative example into a rule. Never save issue history, names or transcripts.
+
+Prefer refining an existing guideline over adding one. Consolidate overlapping guidance and flag outdated or contradictory entries for correction with the engineer. If the existing guidance already captures the distinction, skip the update.
+
+For any addition, revision or removal, show the exact diff and require separate explicit approval under [review and save](configuration.md#review-and-save). Edit only this section, creating it if needed. Don't commit or push. Declining or a failed save doesn't affect the issue or handoff.
 
 ## What to carry into the draft
 

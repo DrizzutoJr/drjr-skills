@@ -2,7 +2,7 @@
 
 Use `plan-task` when the work can begin without a team discussion about the approach. It creates a self-contained Jira Task that `implement-task` can use to make and verify the change without a separate specification or access to your planning conversation.
 
-If your team needs to agree on the approach first, use [`plan-epic`](../plan-epic/README.md) instead.
+If the planner recommends [an Epic](../plan-epic/README.md), you can still choose a Task. Explain why review can wait for the implementation PR. You'll see your reason as a proposed Jira comment before publication. This isn't a review exclusion.
 
 ## Run the skill
 
@@ -47,7 +47,7 @@ The skill checks Jira for overlap first, then looks for [existing work](../_shar
 
 Once any overlap is resolved, the skill investigates the affected code, existing patterns and verification options. If the requirements are already clear, it can go straight to a draft.
 
-Review the complete [Task draft](examples.md) and proposed Jira fields. Check that the acceptance criteria describe the result you want and that verification would demonstrate it. You can request changes before approving publication. The [Task template](template.md) shows what each section covers.
+Review the complete [Task draft](examples.md) and proposed Jira fields. Check each acceptance criterion's ID, pass and fail conditions and evidence. **Open Details** lists only implementation choices you delegate. Settle product, security and user-visible behavior now. You can request changes before approving publication. The [Task template](template.md) shows what each section covers.
 
 A [decision lookup](../lookup-decision-records/README.md) runs automatically during research. After publication, the planner asks separately before [recording a lasting choice](../create-decision-record/README.md). Declining leaves the published Task intact.
 
