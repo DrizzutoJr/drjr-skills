@@ -15,7 +15,9 @@ A Jira issue URL from the configured site also works. The skill stops if it cann
 
 [View the workflow diagram](../../docs/flow_diagrams/create-epic-spec.md) · [See the spec template](template.md) · [Read a completed sign-in spec](examples.md)
 
-The agent reads the Epic and any existing proposal, checks relevant [decisions](../lookup-decision-records/README.md) and tells you when it's researching. You can share evidence during the discussion. [add-external-resource](../add-external-resource/README.md) can offer to register a source **after** the task; using it now doesn't register it.
+Before drafting or revising, the agent checks [existing work](../_shared/existing-work.md), including Jira labels, branches, worktrees, specs and PRs. It resumes an open proposal or starts from the merged spec. If implementation has taken over, even a still-open proposal is no longer the place to edit the spec. Use the [implementation amendment process](../implement-epic/README.md) for active blockers.
+
+The agent checks relevant [decisions](../lookup-decision-records/README.md) and tells you when it's researching. You can share evidence during the discussion. [add-external-resource](../add-external-resource/README.md) can offer to register a source **after** the task; using it now doesn't register it.
 
 The design process and [template](template.md) are adapted from Matt Pocock’s [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) ([MIT license](../_shared/pocock-license.md)). The agent builds on what you've already settled and asks only about remaining design choices.
 

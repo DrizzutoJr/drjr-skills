@@ -11,7 +11,11 @@ flowchart TD
     Site -->|Yes| Jira[Read the Epic through configured Jira access]
     Jira --> Valid{Readable Epic in the project?}
     Valid -->|No| Stop([Explain failure and stop])
-    Valid -->|Yes| State[Check setup, approval branch, spec, proposal branch and PR]
+    Valid -->|Yes| Check[Check setup, labels, branches, worktrees, specs and PRs]
+    Check -->|Implementation owns the spec| Stop
+    Check -->|Conflict or uncertain| Pause[Resolve with the user or retry missing checks]
+    Pause -->|Resolved or retry| Check
+    Check -->|Clear| State[Identify the current spec and proposal on the configured base]
     State -->|Existing| Feedback[Reconcile team feedback and conflicts]
     State -->|New| Design
     Feedback --> Design[Check prior decisions and discuss design gaps]
@@ -73,7 +77,7 @@ flowchart TD
     Slack -->|Failed| RetrySlack[Report PR and offer Slack-only retry]
     RetrySlack -->|Retry| History
     Slack -->|Confirmed| Team[Team reviews the PR]
-    Team -->|Changes requested| Feedback
+    Team -->|Changes requested| Check
     Team -->|User merges| Eligible{Epic label confirmed and spec merged or authorized for the approval branch?}
     Team -->|User requests early implementation| Takeover[Explain consolidated spec and implementation review]
     Takeover --> Eligible
@@ -83,4 +87,4 @@ flowchart TD
 
 **Implementation:** [implement-epic](implement-epic.md) uses the merged spec or an authorized proposal. Once implementation starts, the implementation branch owns further spec changes.
 
-**Resuming:** Check existing state before taking action. Preserve unrelated work. For a confirmed ready PR, check Jira and Slack independently. Retry only the missing delivery with permission. If the spec is merged, base any new proposal on the current merged spec.
+**Resuming:** Recheck [existing work](../../skills/_shared/existing-work.md) before saving, publishing or sending notifications. Preserve unrelated work. For a confirmed ready PR, check Jira and Slack independently. Retry only the missing delivery with permission. If the spec is merged, base any new proposal on the current merged spec.

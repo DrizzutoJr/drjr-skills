@@ -21,9 +21,13 @@ Keep the parent skill, planning stage, requested issue type, full conversation a
 
 ## First: Jira discovery alone
 
-Dispatch one investigator to search the configured Jira project for duplicates, similar or completed work and dependencies. Restrict this assignment to that project only, even when tickets link elsewhere. Give it the intent, project, any target key to exclude, and Jira access instructions. Ask it to search capability, component and alternate terms across issue types, statuses and repositories, not just exact titles or labels. Have it inspect plausible matches and return keys, links, types, status categories and concrete overlap or relevance. Require an explicit search result: matches, no matches, or incomplete Jira access. Links outside the project are leads for later, not failed Jira checks.
+Dispatch one investigator to search the configured Jira project for duplicates, similar or completed work and dependencies. Restrict this assignment to that project only, even when tickets link elsewhere. Give it the intent, project, any target key to exclude, and Jira access instructions. Ask it to search capability, component and alternate terms across issue types, statuses and repositories, not just exact titles or labels. Have it inspect plausible matches and return keys, links, types, status categories, labels, signs of implementation or spec activity and concrete overlap or relevance. Require an explicit search result: matches, no matches, or incomplete Jira access. Links outside the project are leads for later, not failed Jira checks.
 
 **Wait.** Resolve overlap and access problems under the shared planning rules before commissioning anything else. Repeat this gate if scope changes materially. A selected replacement target must pass the same eligibility checks.
+
+## Planning only: check existing work
+
+After Jira discovery, delegate the [repository and GitHub checks](../existing-work.md#repository-and-github) before directed investigation. Include the target, relevant leads and scope, even for a new issue. Pass concrete search terms, resolved paths, ref names and path safety rules, not the workflow. Require matches, no matches or gaps for each source. Apply the [existing work decision](../existing-work.md#decide-before-proceeding) yourself. For incomplete access, offer a retry or a provisional chat draft only, as for incomplete Jira discovery.
 
 ## Then: directed investigation
 
@@ -45,6 +49,6 @@ Use a disposable sandbox with test fixtures for local code, tests or a minimal p
 
 - Separate observations, confirmed decisions, proposals and unknowns. For conflicting evidence, show the competing claims and references, then ask the user which applies. Never silently pick a winner.
 - **Incomplete decision lookup:** Briefly tell the user what couldn't be checked. Continue planning without asking them to restore access or approve proceeding. Ask only about a specific unresolved choice that could materially change the issue and that other evidence can't settle. Never treat incomplete access as no match. Skip recording if duplicates can't be ruled out.
-- For **other inaccessible sources**, report together what failed, what remains unverified and the impact. Ask how to proceed: reauthenticate and retry, supply information, use an authorized alternative or continue without the source. Retain successful findings. Skipping a source never waives mandatory Jira checks. Don't cite inaccessible material as evidence.
+- For **other inaccessible sources**, report together what failed, what remains unverified and the impact. Ask how to proceed: reauthenticate and retry, supply information, use an authorized alternative or continue without the source. Retain successful findings. Skipping a source never waives mandatory Jira or existing work checks. Don't cite inaccessible material as evidence.
 - Carry forward only findings that matter. Pair each contributing reference with what it established in the issue’s `Sources` or alongside the relevant fact in a spec. Prefer a message over an entire channel. Respect the intended audience; don't expose private content. If none contributed, say so.
 - During the interview and drafting, reuse established facts. Delegate targeted follow-ups for new leads or gaps that could materially affect the issue. Stop when more research is unlikely to change it. If no work is needed, explain why and offer to stop.

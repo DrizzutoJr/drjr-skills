@@ -12,7 +12,7 @@ Check configuration, not live connectivity to every service. If a prerequisite i
 
 - **Create:** Without a target, plan a new issue. If there's no idea yet, ask what the user wants to accomplish.
 - **Update:** Accept a Jira key or URL alone. Fetch the summary, description, relevant comments and metadata before requesting context. Treat these as a starting point. Distinguish background references from the target; ask if ambiguous. A failed lookup never authorizes creating a replacement.
-- **Eligibility:** Validate every target, including one selected from search. Require the configured project, exact requested type and Jira status **category** `To Do` (`new`), not a matching display name. Never modify `In Progress`, `Done` or unknown categories. Never convert, move, reopen or transition issues. Explain mismatches and stop; for the other supported type, offer a planning handoff.
+- **Eligibility:** Validate every target, including one selected from search. Require the configured project, exact requested type and Jira status **category** `To Do` (`new`), not a matching display name. Never modify `In Progress`, `Done` or unknown categories. Never convert, move, reopen or transition issues. Explain mismatches and stop; for the other supported type, offer a planning handoff. Check [Jira signals](existing-work.md#jira-signals), including conflicting labels, before asking about changes.
 
 ## Let the user define the change
 
@@ -22,7 +22,7 @@ For an eligible issue supplied by key or URL alone, ask only **“What would you
 
 Once intent is clear, begin the invoking skill's research step with dedicated Jira discovery for **both create and update**. Wait for a successful search and resolve overlaps before repository or external investigation.
 
-For meaningful overlap, show keys, links, status and the overlap. Ask how the user wants to proceed: update an eligible match, continue with distinct scope on the intended target, or stop. Never silently retarget or create extra issues.
+For meaningful overlap, show keys, links, status and the overlap. Ask how the user wants to proceed: update an eligible match, continue with distinct scope on the intended target, or stop. If they select a match, fetch and validate it as an update target. Never silently retarget or create extra issues.
 
 If Jira is temporarily unavailable or discovery incomplete, notify the user and ask whether to retry after restoring access or prepare a **draft only** in chat from available information. Mark unchecked facts; never treat a failed lookup as no matches. Resume at the missing checks before broader research or publication. A provisional draft is not a publication preview.
 

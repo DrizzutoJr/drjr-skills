@@ -1,6 +1,6 @@
 # Publish one approved Jira issue
 
-Enter only after the target and duplicate checks have succeeded. Use the invoking skill's type, label and next skill. No Jira writes before approval.
+Enter only after the target, duplicate and existing work checks have succeeded. Use the invoking skill's type, label and next skill. No Jira writes before approval.
 
 ## Prepare metadata
 
@@ -15,7 +15,7 @@ Show the proposed action, project, type, target key if updating, title, full ren
 
 ## Write and confirm
 
-Immediately before updating, re-fetch the target and recheck eligibility: same configured project, expected type and `To Do` status category (`new`). Stop if ineligible or uncertain. Reconcile concurrent changes that affect the proposal and get fresh approval. Use conditional writes when supported. Apply only approved changes; preserve unrelated edits and never replace all metadata.
+Immediately before creating or updating, refresh the [existing work checks](existing-work.md) using fresh read-only investigators for discovery. For updates, re-fetch the target directly and recheck eligibility, including project, type, labels and `To Do` status category (`new`). Stop if ineligible or uncertain. Reconcile concurrent changes that affect the proposal and get fresh approval. Use conditional writes when supported. Apply only approved changes; preserve unrelated edits and never replace all metadata.
 
 Confirm the saved fields with Jira. On failure, keep the draft in chat, distinguish confirmed changes from remaining work and offer a retry. If the result is uncertain, look up the target or search for a possible creation before retrying. If still uncertain, stop rather than risk a duplicate. Don't report success or hand off without confirmation.
 
