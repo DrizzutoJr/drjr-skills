@@ -51,7 +51,8 @@ flowchart TD
     Recheck -->|No or uncertain| Pause
     Recheck -->|Yes| Save["Publish: Create or update the Epic in Jira"]
     Save -->|Saved fields confirmed| Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
-    Record --> Key["Return the linked Epic key and title"]
+    Record --> Learn["For reusable feedback, offer a compact guideline update with separate approval"]
+    Learn --> Key["Return the linked Epic key and title"]
     Key -.->|Handoff only| Next(["Direct user to create-epic-spec in a new session, then stop"])
 ```
 

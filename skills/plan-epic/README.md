@@ -2,7 +2,7 @@
 
 Use `plan-epic` when your team needs to agree on an approach before work begins. The Jira Epic captures what you want to accomplish and why, so you and an agent can write a specification for the team to review.
 
-If the work can begin without that team discussion, use [`plan-task`](../plan-task/README.md) instead.
+If review can wait for the implementation PR, consider [a Task](../plan-task/README.md). The planner uses [repository guidance and the decision at stake](../_shared/planning.md#decide-when-the-team-should-review) to recommend a path. You choose.
 
 ## Run the skill
 

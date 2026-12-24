@@ -4,12 +4,16 @@ A shared collection of skills for Claude Code and Pi that helps teams turn ideas
 
 ## Which planning skill should I use?
 
-**Does the team need to agree on the approach before work begins?**
+**Should the team review a decision before implementation?**
 
 - **Yes — use [`plan-epic`](skills/plan-epic/README.md).** An Epic captures the goal and scope so you and an agent can write a specification for the team to review.
 - **No — use [`plan-task`](skills/plan-task/README.md).** A Task gives an agent everything it needs to implement and verify the change without a separate specification.
 
-For example, deciding how all services should handle sign-in might need an Epic. Applying an agreed sign-in method to 100 services can still be one Task.
+Applying an established decision can be a Task even at scale. A small change may warrant an Epic if it sets a precedent or changes a guarantee others rely on and would be costly to reverse.
+
+The [planner](skills/_shared/planning.md#decide-when-the-team-should-review) recommends; the engineer decides. Choose a Task against an Epic recommendation and the planner records your reason in a Jira comment. The team still approves the implementation PR.
+
+With separate permission after publication, either planner can save reusable feedback under `## Planning Guidelines` in that project's `docs/agents/drjr.md`. Keep this optional section concise: record only where the team’s preferences differ from the shared defaults, not an issue history.
 
 ## From Epic to reviewed spec
 

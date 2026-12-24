@@ -16,11 +16,21 @@ Provide the background a fresh implementer needs: current behavior, relevant con
 
 ## Acceptance Criteria
 
-Write one or more checkboxes (`- [ ]`) stating observable conditions for completion. Include behavior that must remain unchanged when relevant.
+Give each observable condition a stable ID. Keep IDs on updates and maintain the [last issued number](../_shared/verification.md#stable-ids-across-revisions). Include at least one, covering preserved behavior where relevant.
+
+**Last issued:** AC=<highest number>
+
+- [ ] **AC-1:** <Required outcome>
 
 ## Verification
 
-Name the project verification skills to use and what they must demonstrate. For any uncovered criteria, describe the action, expected observation and evidence to collect.
+Name the verification skill or repeatable procedure, action and evidence to retain. Group shared steps but spell out both outcomes for every AC. Missing evidence is not a pass.
+
+- **AC-1** — **Pass:** <observable result>. **Fail:** <observable violation>.
+
+## Open Details
+
+List implementation choices the engineer explicitly delegates and their limits. Never defer product, security, compatibility or externally visible behavior. If none, write “None beyond routine implementation choices.”
 
 ## Review Exclusions
 

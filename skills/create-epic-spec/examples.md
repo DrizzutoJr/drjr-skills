@@ -4,6 +4,12 @@ This fictional spec continues the [centralized sign-in Epic](../plan-epic/exampl
 
 [Epic HOM-123](https://example.atlassian.net/browse/HOM-123)
 
+**Last issued:** US=7, ID=6, TD=3, V=4
+
+## Research Baseline
+
+- `example/internal-apps` — `734ab819eda4b641de84f7464a13bd0c1184fa34` (main)
+
 ## Problem Statement
 
 Employees manage separate passwords for Inventory and Orders. When an employee leaves, administrators must disable access twice. The [offboarding review](https://issues.example.com/browse/OPS-17) found accounts that stayed active, leaving former employees able to use company applications.
@@ -34,58 +40,96 @@ flowchart TD
 ## User Stories
 
 1. **US-1:** As an engineer, I want `verify-employee-access` to detect stale sessions so I can catch an offboarding failure before rollout.
+   - **Required outcome:** The verifier distinguishes an accepted stale session from one correctly denied.
+   - **Depends on:** None
 2. **US-2:** As an employee, I want to sign in with my company identity so I can keep doing my usual work without managing a separate password for each app.
+   - **Required outcome:** Company sign-in returns employees to the requested page with existing permissions.
+   - **Depends on:** ID-2
 3. **US-3:** As an administrator, I want disabling one identity to stop both new and existing access so offboarding works even if a session is idle.
+   - **Required outcome:** Disabling an identity blocks new sign-ins and further use of open sessions in both apps.
+   - **Depends on:** US-1, ID-3
 4. **US-4:** As a customer, I want sign-in, password recovery and open sessions to keep working so I can use my account throughout employee migration.
+   - **Required outcome:** Customer sign-in, recovery and open sessions survive cutover and employee maintenance.
+   - **Depends on:** ID-6
 5. **US-5:** As an operator, I want to migrate and pause each application independently so a configuration error in one does not interrupt the other.
+   - **Required outcome:** Only the app with invalid mappings pauses rollout. The other can proceed.
+   - **Depends on:** ID-5
 6. **US-6:** As a re-enabled employee, I want to sign in again so I can resume work without reopening any old sessions.
+   - **Required outcome:** After reactivation, old sessions remain invalid; fresh sign-in restores permitted access.
+   - **Depends on:** US-1, ID-3
 7. **US-7:** As an employee, I want to know when access checks are temporarily unavailable so I can retry without duplicating a write.
+   - **Required outcome:** A status outage returns a temporary error without writing. A successful retry writes once.
+   - **Depends on:** ID-4
 
-Complete US-1 before implementing the session rules in US-3 and US-6. Account linking in US-2 can proceed in parallel with US-1. US-5 can be rehearsed independently; verify all employee and customer outcomes in staging before each actual cutover.
+Account linking in US-2 can proceed in parallel with US-1. Rehearse US-5 once ID-5 is in place.
 
 ## Implementation Decisions
 
 1. **ID-1:** Extend the existing verifier before changing session enforcement. It already covers new sign-ins, but they can fail correctly while an old session still works.
+   - **Required outcome:** A failing and passing baseline precedes session enforcement.
+   - **Depends on:** US-1
 2. **ID-2:** Use the shared identity adapter to validate responses for the requesting app. Match issuer and subject to exactly one active local account. Deny unmatched identities without provisioning or matching by email; addresses can be reassigned. Keep role checks local.
+   - **Required outcome:** Only a valid app-specific identity linked to one active account can use its local permissions. No automatic provisioning.
+   - **Depends on:** None
 3. **ID-3:** Bind a session to the generation at authentication. At session creation and on every protected request, require an active identity, a matching current generation and an eligible local account. Never refresh a stale generation in place. The extra lookup prevents an old session from regaining access after reactivation.
+   - **Required outcome:** Each session and operation requires current active status, the original generation and an eligible local account.
+   - **Depends on:** ID-1, ID-2
 4. **ID-4:** If status is unavailable, allow retry after recovery but grant no session or protected operation. Without current status, the app cannot rule out deactivation. Count denials and failures by app and reason so operators can diagnose outages without logging tokens or provider payloads.
-5. **ID-5:** Block an app's cutover on missing or duplicate mappings for its active local employees. At cutover retire employee sessions, local passwords and reset links together. On failure restore a working provider-enabled release or use employee maintenance mode. Restoring local passwords would let disabled employees bypass the provider.
+   - **Required outcome:** An outage grants nothing. App and reason counters distinguish failures and denials without recording secrets.
+   - **Depends on:** None
+5. **ID-5:** Block an app's cutover on missing or duplicate mappings for its active local employees. Require staging proof of all employee and customer outcomes before cutover. At cutover retire employee sessions, local passwords and reset links together. On failure restore a working provider-enabled release or use employee maintenance mode. Restoring local passwords would let disabled employees bypass the provider.
+   - **Required outcome:** Bad mappings gate cutover; legacy employee credentials and sessions cannot work after migration or during recovery.
+   - **Depends on:** None
 6. **ID-6:** Keep customer authentication separate. A customer session must never authorize an employee operation because a dual-role user can retain customer access after losing employee privileges.
+   - **Required outcome:** Customer credentials never grant employee access.
+   - **Depends on:** None
 
 ## Testing Decisions
 
-1. **Sign-in and permissions.** Extend the existing Inventory and Orders sign-in integration tests. Reuse their test provider and local role fixtures to exercise the shared identity adapter through each app's sign-in flow. Check the destination page and allowed operations, not which helper ran. Include a reassigned email, a response for the wrong app and an Orders-only employee.
-2. **Session enforcement.** A sign-in test can't detect an old session that still authorizes a write. Use the existing protected-request tests to keep a session open across deactivation, reactivation and provider timeouts. Control provider status and generation with fixtures. Assert the response and resulting application state so a denial after a write fails the test.
-3. **Cutover.** Integration fixtures cannot establish that a deployed app retires old passwords and sessions. Rehearse each migration order in staging, keeping a customer session open through cutover and employee maintenance to detect changes to shared routes.
+1. **TD-1: Sign-in and permissions.** Extend the existing Inventory and Orders sign-in integration tests. Reuse their test provider and local role fixtures to exercise the shared identity adapter through each app's sign-in flow. Check the destination page and allowed operations, not which helper ran. Include a reassigned email, a response for the wrong app and an Orders-only employee.
+   - **Required outcome:** Integration tests detect wrong destinations, incorrect role access and invalid identity acceptance.
+   - **Depends on:** None
+2. **TD-2: Session enforcement.** A sign-in test can't detect an old session that still authorizes a write. Use the existing protected-request tests to keep a session open across deactivation, reactivation and provider timeouts. Control provider status and generation with fixtures. Assert the response and resulting application state so a denial after a write fails the test.
+   - **Required outcome:** Protected-request tests detect stale access or a write before denial, including during outages.
+   - **Depends on:** None
+3. **TD-3: Cutover.** Integration fixtures cannot establish that a deployed app retires old passwords and sessions. Rehearse each migration order in staging, keeping a customer session open through cutover and employee maintenance to detect changes to shared routes.
+   - **Required outcome:** Staging rehearsals exercise both migration orders and detect surviving employee credentials or customer disruption.
+   - **Depends on:** ID-5, ID-6
 
 ## Verification
 
-- **Verifier baseline — manual process.** Before implementing session enforcement, run the updated verifier against known stale-session and correctly rejecting fixtures. Retain both results and the change history.
+- **V-1: Verifier baseline — manual process.** Before implementing session enforcement, run the updated verifier against known stale-session and correctly rejecting fixtures. Retain both results and the change history.
   - **User Stories**
     - **US-1** — The verifier flags the stale session that still works and passes the rejecting fixture.
   - **Implementation Decisions**
-    - **ID-1** — The verifier change and baseline run precede the US-3 behavior change.
-- **`verify-employee-access` — Update.** In both apps capture redacted sign-in and protected-write results before and after disabling an employee. Repeat with no requests between disable and re-enable.
+    - **ID-1** — The verifier change and baseline run precede session enforcement for US-3 and US-6.
+- **V-2: `verify-employee-access` — Update.** In both apps capture redacted sign-in and protected-write results before and after disabling an employee. Repeat with no requests between disable and re-enable.
   - **User Stories**
     - **US-2** — The active employee reaches the requested page using company sign-in.
     - **US-3** — While disabled, new sign-ins and existing sessions fail without a write.
     - **US-6** — After reactivation the idle session still fails, but fresh sign-in restores the employee’s permitted operations.
   - **Implementation Decisions**
-    - **ID-3** — A provider trace shows a fresh check on consecutive requests. The pre-deactivation session fails even when the current status is active.
-- **Account and role comparison — manual process.** Compare account IDs, role assignments, account counts and allowed operations before and after migration. Capture denial results for invalid identities.
+    - **ID-3** — A provider trace shows a fresh check on consecutive requests. Check that session creation and subsequent requests reject inactive identities, generation mismatches and ineligible accounts. The pre-deactivation session fails even when the current status is active.
+  - **Testing Decisions**
+    - **TD-2** — Inspect and run the protected-request cases. Retain results showing assertions on both response and persisted state across disable, re-enable and timeout.
+- **V-3: Account and role comparison — manual process.** Compare account IDs, role assignments, account counts and allowed operations before and after migration. Capture denial results for invalid identities.
   - **User Stories**
     - **US-2** — Existing permissions are unchanged. Orders-only employees cannot access Inventory.
   - **Implementation Decisions**
-    - **ID-2** — Inspect the adapter's issuer and subject lookup. A reused email or wrong-app response grants no access and creates no account.
-- **Outage and rollout rehearsal — manual process.** Record each app's cutover state, customer checks, provider failure counters and redacted logs. Simulate missing and duplicate mappings, a status timeout and employee maintenance.
+    - **ID-2** — Inspect the adapter's issuer and subject lookup. A reused email, wrong-app response or missing, duplicate or inactive mapping grants no access and creates no account.
+  - **Testing Decisions**
+    - **TD-1** — Run both sign-in integration suites. Save results and inspect assertions for destinations, invalid identities and local permissions.
+- **V-4: Outage and rollout rehearsal — manual process.** Record each app's cutover state, customer checks, provider failure counters and redacted logs. Simulate missing and duplicate mappings, a status timeout and employee maintenance.
   - **User Stories**
     - **US-4** — Customer sign-in, password recovery and an existing customer operation still work before, during and after each transition.
     - **US-5** — Only the incorrectly mapped app stops rollout. An Orders-only employee without an Inventory account does not block Inventory.
     - **US-7** — A provider timeout returns a temporary error without a write. Retrying after recovery applies the change exactly once.
   - **Implementation Decisions**
-    - **ID-4** — A timeout issues no session and commits no write. The retry succeeds after recovery. Counters reflect the failure without sensitive log content.
-    - **ID-5** — Old employee sessions, passwords and reset links fail after cutover, including during recovery.
+    - **ID-4** — A timeout issues no session and commits no write. The retry succeeds after recovery. Check separate failure and denial counts by app and reason. Inspect logs for leaked tokens or payloads.
+    - **ID-5** — Inspect the cutover gate for required staging evidence. Old employee sessions, passwords and reset links fail after cutover, including during recovery.
     - **ID-6** — A dual-role user's customer session still cannot perform an employee write.
+  - **Testing Decisions**
+    - **TD-3** — Retain a staging record for both migration orders with customer continuity and retired employee credential checks during cutover and recovery.
 
 ## Out of Scope
 

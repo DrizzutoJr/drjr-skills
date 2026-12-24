@@ -43,15 +43,16 @@ flowchart TD
     Assess -->|No| Ready{"Agree: Ready for implementation?"}
     Ready -->|No| Grill["Grilling session: Ask user about<br/>unresolved requirements or acceptance criteria"]
     Grill -->|Reassess after each answer| Assess
-    Ready -->|Yes| Draft["Draft: Plan verification and fill the Task template"]
+    Ready -->|Yes| Draft["Draft: Map criteria to pass/fail checks and list Open Details"]
 
-    Draft --> Preview["Show the full Task and Jira fields. Ask for approval."]
+    Draft --> Preview["Show the Task, Jira fields and any override comment. Ask for approval."]
     Preview -->|User requests changes| Draft
     Preview -->|User approves| Recheck{"Still eligible and no new conflicts?"}
     Recheck -->|No or uncertain| Pause
     Recheck -->|Yes| Save["Publish: Create or update the Task in Jira"]
-    Save -->|Saved fields confirmed| Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
-    Record --> Key["Return the linked Task key and title"]
+    Save -->|Fields and any override comment confirmed| Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
+    Record --> Learn["For reusable feedback, offer a compact guideline update with separate approval"]
+    Learn --> Key["Return the linked Task key and title"]
     Key -.->|Handoff only| Next(["Direct user to implement-task in a new session, then stop"])
 ```
 
@@ -63,4 +64,4 @@ flowchart TD
 
 **Publish:** Only Tasks in the configured project's **To Do** category are editable. Recheck eligibility before updating. If the proposal changes, show the full draft again for approval.
 
-**Handoff:** Never invoke the next skill automatically. If the team needs to agree on the approach first, offer [plan-epic](plan-epic.md) instead and let the user decide.
+**Handoff:** Never invoke the next skill automatically. If the team needs to agree on the approach first, offer [plan-epic](plan-epic.md) instead and let the engineer decide. If they keep the Task, ask why and include their reason in an approved Jira comment.
