@@ -15,7 +15,7 @@ flowchart TD
     Store --> Verify["Discover review and verification skills<br/>Check pstack, harness and dependencies"]
     Verify --> Specs["Confirm spec directory, branch patterns,<br/>approval branch and Slack channel"]
     Specs --> Probe["Read-only Jira, Slack, GitHub and web checks<br/>for authorized targets"]
-    Probe --> Sources["Report gaps and defer only dependent edits<br/>Preserve existing choices and sources"]
+    Probe --> Sources["Report gaps and duplicate sources<br/>Defer only dependent edits"]
 
     Sources --> Rule["Set AGENTS.md rules for reading drjr.md<br/>and delegating decision record access"]
     Rule --> Ready{"Any confirmed changes?"}
@@ -43,7 +43,7 @@ flowchart TD
 
 **Repository instruction:** Create `AGENTS.md` if missing. Preserve unrelated instructions and reuse equivalent rules. A missing rule needs approval even if `docs/agents/drjr.md` is already complete.
 
-**Project changes:** If the Jira project changes, ask which existing project-specific directions and sources still apply. Don't silently carry them over or discard them.
+**Identity:** Verify read access before saving a new or changed Jira site and project ID or Slack workspace and channel ID. If the Jira project or Slack workspace changes, ask which existing project-specific directions and sources still apply. Don't silently carry them over or discard them.
 
 **Readiness:** Run [discovery](../../skills/setup-drjr-skills/checks.md) even on previews and unchanged reruns. Report missing capabilities and affected workflows. Offer to save the confirmed subset; leave unresolved choices for a later run. Spec and implementation PRs need an explicit approval branch. Setup doesn't open or migrate records.
 

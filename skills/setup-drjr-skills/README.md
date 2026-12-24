@@ -31,6 +31,8 @@ example-org instead of the CLI. Keep the same project and sources.
 
 Setup makes [read-only checks](checks.md) through the methods you authorize. It checks Jira project identity, Epic and Task fields and operations; Slack workspace, channel access and messaging features; GitHub repository, approval branch and PR capabilities; and the web reader if you supply a safe test URL. It never creates test issues, posts messages, joins channels or pushes branches.
 
+You can supply names, keys or links. Before saving a new or changed Jira project or Slack approval channel, setup verifies read access and records the Jira site and project ID or Slack workspace ID and channel ID. It keeps the current key or channel name for reference. On reruns it proposes verified IDs for older settings and flags duplicate research sources without merging them.
+
 It also looks for registered and unregistered reviews, app-driving verification skills, test tooling and missing execution dependencies, including pstack and supervision tools. It doesn't run or register skills. Use [create-review-skill](../create-review-skill/README.md) to register a reviewer or native `create-verification-skill` to add coverage.
 
 The [readiness report](checks.md#workflow-readiness) covers planning, Epic specification, Epic implementation, PR announcements, automated reviews and verification separately. Each line shows what works, what needs attention and what to do next. For example, a connector might read a channel but lack support for broadcasting a thread reply. Setup records your approved directions, not temporary failures or credentials. Actual writes still require authorization at use time.
@@ -75,7 +77,7 @@ Once the configuration is saved or unchanged, even if some settings are deferred
 
 > Do you have any external resources to add?
 
-Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource and checks access to it. Skip a blocked resource to continue with others. Setup asks again after each registration, duplicate or skip. Say “No more resources” to continue. Preview-only requests skip registration and installation. For local-only setup, registration is deferred.
+Each yes runs [add-external-resource](../add-external-resource/README.md) for one resource. It checks for duplicates and verifies read access before saving. Skip a blocked resource to continue with others. Setup asks again after each registration, duplicate or skip. Say “No more resources” to continue. Preview-only requests skip registration and installation. For local-only setup, registration is deferred.
 
 ## Optional GitHub workflow
 
