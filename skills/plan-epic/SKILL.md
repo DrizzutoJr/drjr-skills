@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Turn an idea or an existing Epic into direction a fresh agent and human can use to draft a specification together. Use this path when the **team needs to agree on the approach before work begins**, including for maintenance. An Epic is not a collection of Tasks.
 
-Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval.
+Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval. Epic planning hands off for specification, never directly for implementation.
 
 1. **Start:** Follow [prerequisite and target checks](../_shared/planning.md) for **Epic**. Apply the shared review timing and override rules. Offer `plan-task` if implementation PR review would suffice.
 2. **Research:** [Coordinate isolated investigators](../_shared/research/orchestration.md). Complete Jira discovery and resolve overlap first. Then delegate the [existing work checks](../_shared/existing-work.md) for creates and updates. Resolve conflicts before broader research. Automatically use `lookup-decision-records` as directed there and investigate the problem broadly: current capabilities, stakeholder needs, historical decisions, dependencies, risks and comparable approaches in configured sources. Leave detailed design to the spec.

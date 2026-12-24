@@ -1,6 +1,6 @@
 # Plan one Jira issue
 
-Work read-only until the user approves the complete issue under the publication procedure. Don't implement work, write a spec, create verification skills or run verification. Only after confirmed Jira publication may you write a separately approved decision record or [planning guideline](#remember-reusable-feedback).
+Work read-only until the user approves the complete issue under the publication procedure. For a direct request to reassess an existing Task, follow the narrow [reassessment path](#handle-a-blocker). Don't implement work, write a spec, create verification skills or run verification. Only after confirmed Jira publication may you write a separately approved decision record or [planning guideline](#remember-reusable-feedback).
 
 If the user mentioned an additional external resource, defer any `add-external-resource` offer until after delivering the planning result. Registration is a separate task, not part of planning.
 
@@ -12,7 +12,13 @@ Check configuration, not live connectivity to every service. If a prerequisite i
 
 - **Create:** Without a target, plan a new issue. If there's no idea yet, ask what the user wants to accomplish.
 - **Update:** Accept a Jira key or URL alone. Fetch the summary, description, relevant comments and metadata before requesting context. Treat these as a starting point. Distinguish background references from the target; ask if ambiguous. A failed lookup never authorizes creating a replacement.
-- **Eligibility:** Validate every target, including one selected from search. Require the configured project, exact requested type and Jira status **category** `To Do` (`new`), not a matching display name. Never modify `In Progress`, `Done` or unknown categories. Never convert, move, reopen or transition issues. Explain mismatches and stop; for the other supported type, offer a planning handoff. Check [Jira signals](existing-work.md#jira-signals), including conflicting labels, before asking about changes.
+- **Eligibility:** Validate every target, including one selected from search. Require the configured project, exact requested type and Jira status **category** `To Do` (`new`), not a matching display name. Never publish edits or override comments in `In Progress`, `Done` or unknown categories. Never convert, transfer or reopen issues. For a pre-start blocker, [check the impediment](#handle-a-blocker) before proceeding. Otherwise explain mismatches and stop; for the other supported type, offer a planning handoff. Check [Jira signals](existing-work.md#jira-signals), including conflicting labels, before asking about changes.
+
+## Handle a blocker
+
+Keep verified prerequisites, impact and resolution criteria in the plan, or in chat if planning can't finish. Unsettled requirements need human input; a fully defined Task can have a known external start blocker. A key alone isn't permission to move anything.
+
+For an explicit `plan-task` reassessment request, check the configured project, type, labels, Jira discovery, [existing work](existing-work.md) and relevant evidence. If the published plan and verification remain accurate, [reassess the prerequisite](jira-status.md#reassess-a-prerequisite), [apply the event](jira-status.md#apply-one-event) and report the result without republishing, replaying comments or restarting planning. Defer to the current owner if implementation exists. For changed content, recheck eligibility and follow normal approval. Outside `new` allow **only** status reconciliation of an exact, distinct, confirmed `blocked` mapping in `indeterminate` when implementation demonstrably hasn't started. Never move an issue merely to make it editable. For an Epic with a spec, direct reassessment to `create-epic-spec`.
 
 ## Let the user define the change
 

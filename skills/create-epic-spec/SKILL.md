@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Spec design and template adapted from Matt Pocock’s [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) ([MIT license](../_shared/pocock-license.md)).
 
-Write for a fresh `implement-epic` session, not for someone who remembers this conversation. Specify the outcome, establish feasibility and explain the decisions an implementer must preserve. Let `implement-epic` make routine engineering choices against the repository as it exists then. The deliverable is a proposal, not an implementation. The only Jira writes allowed are new, approved comments on the validated Epic: one when the spec PR is raised and one for each published spec revision. Never edit prior comments, change fields or transition the Epic. Resolve references relative to this file; stop if a required reference is missing.
+Write for a fresh `implement-epic` session, not for someone who remembers this conversation. Specify the outcome, establish feasibility and explain the decisions an implementer must preserve. Let `implement-epic` make routine engineering choices against the repository as it exists then. The deliverable is a proposal, not an implementation. On the validated Epic, allow only approved PR comments (one at opening and one per published revision) and associated scoped lifecycle and optional merge-handoff writes. Never edit prior comments or other fields. Resolve references relative to this file; stop if a required reference is missing.
 
 ## 1. Validate one Epic
 
@@ -22,16 +22,19 @@ Fetch the supplied issue directly through the configured Jira access. Read its k
 
 Require local Git access, isolated subagents, the configured systems and [spec and PR settings](../_shared/configuration.md#specs-and-pr-announcements). For missing configuration, point to `setup-drjr-skills` and pause. Verify the configured GitHub repository and exact `Pull Requests` → `Approval branch` as the base. Resolve the spec path and proposal branch from the canonical key. If `drjr-skills:epic` is missing or unconfirmed, explain the [implementation prerequisites](publication.md#implementation-handoff) without blocking specification work. Never add the label or retarget the PR.
 
-Run the [existing work checks](../_shared/existing-work.md) before choosing a starting point, including on revisions and retries. Check Jira signals, branches, worktrees, specs and PRs directly. Resolve implementation activity first, even if the spec PR remains open. Apply the path safety checks before reading or diffing any spec.
+Run the [existing work checks](../_shared/existing-work.md) before choosing a starting point, including on revisions and retries. Check Jira signals, branches, worktrees, specs and PRs directly. Resolve implementation activity first, even if the spec PR remains open. Apply the path safety checks before reading or diffing any spec. [Interpret the Epic's status](../_shared/jira-status.md#interpret-the-mapping) separately from evidence of implementation.
 
 If an open proposal targets another base, pause for resolution rather than retargeting or duplicating it. Read the validated spec, PR description, outstanding feedback and conflict state directly.
 
 - **New:** Summarize the ask and identify the first design decision.
 - **Existing proposal:** Resume the same spec and open PR head, even in a new session. Reconcile local work, team comments, base changes and the current Epic. If the user hasn't said what to fix, show the outstanding items and ask which to address. Preserve settled choices outside the change. Ask before choosing between conflicting versions, branches or PRs.
 - **Already merged:** Start revisions from the current base spec, not the old PR head. For a closed, unmerged PR, ask what to carry forward. Don't reopen, overwrite or reuse stale branches silently.
+- **Reassessment only:** On an explicit request about a cleared blocker or missed merge, [verify all prerequisites](../_shared/jira-status.md#reassess-a-prerequisite) against the current spec and PR or approved branch. If the same reviewed content still holds, [reconcile the status and merge handoff](publication.md#synchronize-the-epic) and stop. Don't open a PR or send publication notices just to reconcile. A substantive change, including an obsolete mandatory blocker in the spec, still requires review and publication.
 - **No spec change needed:** Explain why. For a [publication or notification retry](publication.md), confirm which checks and approvals covered this exact revision. Resume at the first unconfirmed step. An existing file alone isn't evidence of review. Otherwise stop without creating a duplicate.
 
 ## 3. Design together
+
+When work is blocked or the obstacle clears, [distinguish pre-start blockers from pending approval](../_shared/jira-status.md#interpret-the-mapping). Capture the affected requirements, impact and resolution evidence in Feasibility and Constraints. Revisit after design changes, reviews and on handoff. Never turn a readiness assessment into an automatic status change.
 
 Start with the Epic, comments, existing proposal and decisions already made together. Distinguish requirements, current behavior and proposed changes. Before settling a design, [establish feasibility](feasibility.md) through the [research coordinator's specification path](../_shared/research/orchestration.md#choose-the-starting-point), including `lookup-decision-records` and a search for other in-flight Jira work.
 

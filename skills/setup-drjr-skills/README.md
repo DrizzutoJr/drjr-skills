@@ -35,7 +35,30 @@ You can supply names, keys or links. Before saving a new or changed Jira project
 
 It also looks for registered and unregistered reviews, app-driving verification skills, test tooling and missing execution dependencies, including pstack and supervision tools. It doesn't run or register skills. Use [create-review-skill](../create-review-skill/README.md) to register a reviewer or native `create-verification-skill` to add coverage.
 
-The [readiness report](checks.md#workflow-readiness) covers planning, Epic specification, Epic implementation, PR announcements, automated reviews and verification separately. Each line shows what works, what needs attention and what to do next. For example, a connector might read a channel but lack support for broadcasting a thread reply. Setup records your approved directions, not temporary failures or credentials. Actual writes still require authorization at use time.
+The [readiness report](checks.md#workflow-readiness) covers planning, Epic specification, Epic implementation, Jira lifecycle transitions, PR announcements, automated reviews and verification separately. Each line shows what works, what needs attention and what to do next. For example, a connector might read a channel but lack support for broadcasting a thread reply. Setup records your approved directions, not temporary failures or credentials. Actual writes still require authorization at use time.
+
+## How many Jira statuses do I need?
+
+Keep your existing board. Even **To Do → In Progress → Done** works. Setup can map intake, blocked and ready work to To Do, implementation and human review to In Progress, and completed work to Done. The skills use the issue, spec, PR and lifecycle evidence to tell shared states apart. They don't infer readiness from a column.
+
+Setup proposes [six mappings](../_shared/configuration.md#jira-statuses) separately for Epic and Task. Here's one possible Epic map (illustrative IDs):
+
+```markdown
+## Jira Statuses
+
+### Epic (type ID 10)
+
+- needs-planning: Human Needed (status ID 101, category new)
+- blocked: Not Ready (status ID 102, category new)
+- ready: Ready (status ID 103, category new)
+- implementing: In Progress (status ID 104, category indeterminate)
+- in-review: Review (status ID 105, category indeterminate)
+- done: Done (status ID 106, category done)
+```
+
+Atlassian MCP v2 can list statuses by type without a sample issue. Setup flags unverified or changed mappings without replacing them. Jira controls manual creation's initial status. With transition access, the skills [apply routine events](../_shared/jira-status.md#apply-one-event) under the existing publication approval or invocation. Exceptional moves need a separate decision.
+
+Want the six-status board or automatic updates after PR merges? See the independent [Jira installation options](../../jira/README.md). Setup only prepares local configuration and instructions. It never changes Jira.
 
 ## Where should decisions live?
 

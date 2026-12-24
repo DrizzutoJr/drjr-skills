@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Implement an Epic
 
-You are the orchestrator, not the implementer. Run unattended within one repository. Invocation authorizes this workflow's branch, PR, Jira and Slack operations through configured, permitted methods; it doesn't grant missing permissions. Ask only at the gates below or when blocked. Resolve references relative to this file. Stop if required instructions are missing.
+You are the orchestrator, not the implementer. Run unattended within one repository. Invocation authorizes this workflow's branch, PR, Jira label, comment, lifecycle and optional merge-handoff writes, and Slack operations through configured, permitted methods; it doesn't grant missing permissions. Ask only at the gates below or when blocked. Resolve references relative to this file. Stop if required instructions are missing.
 
 ## 1. Check and start
 
 Use native pstack through the active harness's documented loading and model rules. Read and follow **one** execution reference throughout: [Claude Code](harnesses/claude-code.md) or [Pi](harnesses/pi.md). Stop on unsupported harnesses or missing capabilities; never switch silently. The reference governs execution, not scope or approval.
 
-Follow [check, start and resume](start.md) before dispatching engineering work. On resume, enter the first unfinished step, not necessarily step 2. Use [publication](publication.md) for every external delivery. Never merge, deploy, change Jira workflow status, monitor CI or handle human feedback after handoff.
+Follow [check, start and resume](start.md) before dispatching engineering work. On resume, enter the first unfinished step, not necessarily step 2. Use [publication](publication.md) for every external delivery. Never merge, deploy, monitor CI or handle human feedback after handoff. Only the orchestrator may [apply a routine Jira event](../_shared/jira-status.md#apply-one-event). A wait never releases ownership. [Discard](../_shared/jira-status.md#discard-an-implementation) requires an explicit disposition.
 
 ### Dispatch phase agents
 

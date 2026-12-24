@@ -19,8 +19,29 @@ Jira project: <key> (site <canonical base URL>, project ID <id>)
 
 - **Slack:** <workspace ID, read method, PR sender and private implementation thread access>
 - **GitHub:** <organization, repository, Git and PR access methods>
-- **Jira:** <site, read method, authorized issue creation/updates, comments and label changes, or read-only>
+- **Jira:** <site, read method, permitted methods for issue creation/updates, comments, labels, routine lifecycle transitions and optional issue properties, or read-only>
 - **Web:** <how to read authorized URLs>
+
+## Jira Statuses
+
+### Epic (type ID <id>)
+
+- needs-planning: <name> (status ID <id>, category <key>)
+- blocked: <name> (status ID <id>, category <key>)
+- ready: <name> (status ID <id>, category <key>)
+- implementing: <name> (status ID <id>, category <key>)
+- in-review: <name> (status ID <id>, category <key>)
+- done: <name> (status ID <id>, category <key>)
+
+### Task (type ID <id>)
+
+- <logical state>: <name> (status ID <id>, category <key>)
+
+## Jira Automation
+
+- **Repository:** <owner/repo>
+- **Merge handoff:** <disabled or enabled>
+- **Enabled rules:** <only confirmed rules: Epic spec, Epic implementation, Task implementation>
 
 ## Decision Records
 
@@ -46,6 +67,12 @@ Jira project: <key> (site <canonical base URL>, project ID <id>)
 Configure at most one Jira project per repository; a project can span repositories. Name each approved method and enough context to select the right account or instance. Planning still requires one project and directions for all four systems. Resource registration needs the project and the specific system used, not unrelated integrations. A partial file doesn't waive any calling skill's prerequisites.
 
 Record authorized Slack announcement and Jira spec-comment methods. For implementation, establish who can push branches, manage drafts and PRs, update Jira labels and comments, and reach the invoking user via private Slack threads with DM visibility. Record user-confirmed restrictions, not temporary access failures. Check access at use time; missing implementation permissions don't block planning or registration. Read access never authorizes a write.
+
+## Jira statuses
+
+Use the same six [logical states](jira-status.md#interpret-the-mapping) for each type. Repeat the Epic line format for Task. Store one line per confirmed state, repeating a status ID, exact name and category key if multiple states share it. For an explicit opt-out use e.g. `- blocked: disabled`. Omit unresolved entries and empty groups. No workflow dumps, transition IDs or current issue state. Don't treat older free-form mappings as permission to migrate: show the proposed conversion and confirm it. On a project switch resolve the old mappings and automation together. Never transfer IDs by name.
+
+The optional `## Jira Automation` section identifies one verified GitHub repository for [rule generation](../../jira/README.md). Omit it unless requested. Keep Merge handoff disabled and omit Enabled rules until the user confirms installation, tested rules and authorized property access in External Systems. List only verified rule kinds; skipped or unavailable routes stay manual. A missing section means manual merge follow-up. Changing any input to installed rules requires disarming and reconciling them with an administrator, not silently changing their targets. Neither maps nor rule generation grant write access.
 
 ## Resource identity
 

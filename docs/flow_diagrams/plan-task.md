@@ -45,15 +45,16 @@ flowchart TD
     Grill -->|Reassess after each answer| Assess
     Ready -->|Yes| Draft["Draft: Map criteria to pass/fail checks and list Open Details"]
 
-    Draft --> Preview["Show the Task, Jira fields and any override comment. Ask for approval."]
+    Draft --> Preview["Show the Task, mapped status, Jira fields and any override comment. Ask for approval."]
     Preview -->|User requests changes| Draft
     Preview -->|User approves| Recheck{"Still eligible and no new conflicts?"}
     Recheck -->|No or uncertain| Pause
     Recheck -->|Yes| Save["Publish: Create or update the Task in Jira"]
-    Save -->|Fields and any override comment confirmed| Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
+    Save -->|Fields and any override comment confirmed| Status[Reconcile Ready or Not Ready; report any pending move]
+    Status --> Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
     Record --> Learn["For reusable feedback, offer a compact guideline update with separate approval"]
     Learn --> Key["Return the linked Task key and title"]
-    Key -.->|Handoff only| Next(["Direct user to implement-task in a new session, then stop"])
+    Key -.->|Handoff only| Next(["If blocked, report prerequisites; otherwise hand off to implement-task"])
 ```
 
 **Ready for implementation:** Could a fresh agent implement and verify the change using just the Task and repository? Resolve every decision that affects acceptance criteria. Include at least one independently verifiable criterion and a way to prove each one, including important regressions.

@@ -1,0 +1,44 @@
+# Optional Jira Cloud workflow
+
+Use [reference.json](reference.json) to create **DRJR six-state workflow** once, then associate it with **Epic and Task**. This is an optional starting point, not a prerequisite for the skills. If an existing workflow already fits, map its statuses instead. The JSON is a portable definition, not a Jira UI import or a backup: it contains no tenant IDs, accounts or credentials.
+
+- **To Do** (`TODO`, issue category key `new`): `needs-planning` → **Human Needed** (initial), `blocked` → **Not Ready**, `ready` → **Ready**.
+- **In Progress** (`IN_PROGRESS`, `indeterminate`): `implementing` → **In Progress**, `in-review` → **Review**.
+- **Done** (`DONE`, `done`): `done` → **Done**.
+
+Create goes to Human Needed. Each of the six destinations has a transition from **any** status, named after the destination. This lets a person correct an issue, unblock it or reopen it. It also permits skipping stages: Jira permissions still apply, but this graph does not enforce approvals, branch policies or agent behavior. Use Not Ready for a pre-start dependency, not a paused implementation. An active run stays In Progress until verified review handoff or explicit discard.
+
+## Install as code
+
+Run [install.py](install.py) from the repository root with Python 3.9+ (standard library only). This is a separate admin action, **not** part of setup. Try it in a sandbox first. Verify the tenant and current project key or numeric ID independently. Do not run concurrent installs or edits.
+
+Use an approved secret manager to inject `JIRA_EMAIL` (Atlassian account email) and `JIRA_API_TOKEN` into the process environment. Never put them in arguments, the JSON, source control or chat. Remove them from your environment afterward. This client uses [Basic authentication](https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/) directly against `https://<tenant>.atlassian.net`. It does not support tokens requiring the `api.atlassian.com` gateway, custom domains, Data Center or redirects. Use the manual alternative if your policy or credentials require a different client.
+
+```sh
+python3 jira/workflows/install.py --site https://example.atlassian.net --project DEMO --dry-run
+# Only after reviewing the target, status reuse and validation:
+python3 jira/workflows/install.py --site https://example.atlassian.net --project DEMO --apply
+```
+
+- **Dry run is the default, not offline.** It reads Jira and, for a missing workflow, POSTs the proposed payload to `workflows/create/validation` without creating anything. Only a literal `--apply` enables one `workflows/create` POST, and only after fresh discovery and clean validation of that exact payload. An apply is not pinned to a prior preview. The response is checked against the expected graph. A successful create can add **statuses** as well as the workflow.
+- **Company-managed** (`classic`): requires Browse Projects and Administer Jira. `GLOBAL` means the workflow and newly created statuses are site-wide, **not** private to the selected project. **Team-managed** (`next-gen`): uses `PROJECT` with the resolved project ID; requires project visibility and Administer Projects or Administer Jira. Some projects cannot create or attach this workflow through the available API/editor. Do not switch to global scope to work around that.
+- The installer checks the current project identity, style, exact Epic and Task types, permissions and paginated inventories. It reuses unambiguous same-scope status IDs with exact names and categories; missing statuses get request-local UUIDs. It checks same-scope workflows by name, including inactive/unassociated ones. Matching status IDs, categories, initial and global edges and bare rules mean **no-op**, including on `--apply`. Layout, description, ordering and transition IDs are not identity. Neither a match nor a successful create proves association.
+- A conflict, incomplete visibility, inconsistent pagination, validation warning/error or detected drift stops the run (nonzero exit). This includes manual workflow rules added later, such as Resolution actions. Review them; **do not remove required rules to make a rerun pass**. Responses and credentials are not dumped. Nothing is retried, updated, deleted, activated, associated or migrated by the installer. If create fails or its result is uncertain, inspect workflows **and** statuses in Jira first, then run a fresh dry run. Do not blindly repeat `--apply`.
+
+## Manual alternative (no script or token)
+
+1. Have a Jira administrator inspect existing workflows and statuses in the appropriate scope. If the exact graph exists, reuse it. If names collide or categories differ, resolve the design with the administrator rather than changing shared statuses.
+2. In company-managed Jira, open **Jira settings → Work items (Issues) → Workflows** and add an inactive workflow. In team-managed Jira, go to **Project settings → Work types (Issue types)** and edit the workflow for the intended types. If the editor applies changes immediately, work in a sandbox first and complete the impact review below **before saving**.
+3. Use the name and six statuses above, with those categories. Set **Human Needed** as the Create destination. Add one **Any status → destination** transition per status, including Human Needed. Name each transition for its destination. Remove unintended default routes only on the new isolated workflow. If the editor cannot share a workflow across types, reproduce the same design separately and verify each type's own IDs. Continue below.
+
+## Finish manually for either path
+
+1. **Review impact first.** Inspect affected projects, types, shared workflows/schemes, boards and automation. Inventory existing work by type, status and Resolution. Agree on old-to-new mappings (including open, completed and reopened issues), a backup and rollback plan. Do not guess how to migrate ambiguous work. Test in a sandbox and get approval before publishing or accepting any migration prompt.
+2. **Resolution.** In company-managed workflows, use a transition rule/post-function to set an approved Resolution on entry to Done (successful delivery for the merge rule; provide a separate cancellation action or manual admin path for cancelled work) and clear Resolution on every route back to a non-Done status. Never set a value named “Unresolved”; leave the field empty. Check that Create leaves it empty. Where Jira manages Resolution automatically, verify this behavior instead of adding duplicate rules. A Done category alone isn't verification.
+3. **Associate both types.** Company-managed: copy/isolate a shared workflow scheme, preserve other mappings, map only Epic and Task to this workflow and associate the reviewed scheme with the intended project. Review the draft and migration prompts before publishing. Team-managed: in the project's work-type editor, select/apply the workflow to Epic and Task, checking which other types would change before saving. If selection isn't available, use the manual design above rather than assuming a created workflow is live.
+4. **Map boards.** On every affected board, include all six statuses in visible columns. One option: Human Needed / Not Ready / Ready / In Progress / Review / Done, with only Done in the rightmost column. Check board filters, backlog visibility and sprint completion behavior.
+5. **Verify before relying on it.** Inspect the published graph and read `GET /rest/api/3/project/{projectId}/statuses`. Find Epic and Task by their actual type IDs separately; confirm each status name, status ID and `statusCategory.key`. This endpoint does not prove transitions. On authorized sandbox work of each type, check Create, block/unblock, review, completion and reopening, including the actual user's available destinations and Resolution values. Check migrated work and unaffected types. Use the verified IDs for [per-type status mapping](../../skills/_shared/configuration.md#jira-statuses), never transition IDs or request UUIDs. This script doesn't configure the skills or install automation.
+
+## Maintainers
+
+Run `python3 -B -m unittest discover -s jira/workflows -v` for offline fixtures (no Jira connection or real credentials). REST v3 references: [project](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-projects/), [permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-permissions/), [status search](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-status/), [workflow search, validation and creation](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflows/) and [Atlassian OpenAPI](https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json). The installer compiles the definition to `WorkflowCreateRequest` and wraps it in `WorkflowCreateValidateRequest` for validation.

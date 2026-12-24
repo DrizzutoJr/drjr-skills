@@ -12,7 +12,7 @@ State the motivation or benefit.
 
 ## Context
 
-Provide the background a fresh implementer needs: current behavior, relevant constraints, dependencies, decisions and edge cases. Include verified paths, symbols or reference implementations when useful. Scale the guidance to the work; avoid prescribing routine steps.
+Provide the background a fresh implementer needs: current behavior, relevant constraints, dependencies, decisions and edge cases. Include verified paths, symbols or reference implementations when useful. Scale the guidance to the work; avoid prescribing routine steps. For any prerequisite preventing start, state the affected work and how to verify clearance. Distinguish it from a later dependency.
 
 ## Acceptance Criteria
 

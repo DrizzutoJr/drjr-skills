@@ -15,6 +15,10 @@ The [planner](skills/_shared/planning.md#decide-when-the-team-should-review) rec
 
 With separate permission after publication, either planner can save reusable feedback under `## Planning Guidelines` in that project's `docs/agents/drjr.md`. Keep this optional section concise: record only where the team’s preferences differ from the shared defaults, not an issue history.
 
+## Jira lifecycle
+
+Keep your board, install the [optional six-status workflow](jira/README.md), or add [merge automation](jira/automation/README.md) independently. Setup records project-specific Epic and Task mappings. Ready means an agent can start normally, not merely that someone opened a spec PR. Active runs stay In Progress through human waits. A verified implementation moves to Review; a merged implementation can move to Done. Without automation the team confirms merge outcomes manually.
+
 ## From Epic to reviewed spec
 
 Run [`create-epic-spec`](skills/create-epic-spec/README.md) with a Jira Epic key to design the change, get independent security, logic and implementation-readiness reviews, and review the spec locally. With your approval, the skill opens a PR, links it in a comment on the Jira Epic and posts it to your team's Slack approval channel. Run it again with the same key to address feedback on that PR. Each published spec revision adds a new Epic comment summarizing what changed.
@@ -81,7 +85,7 @@ pi install git:github.com/DrizzutoJr/drjr-skills
 
 ### Configure pstack and the project
 
-Open the consuming repository and run [`setup-drjr-skills`](skills/setup-drjr-skills/README.md). Setup checks approved systems read-only, discovers review and verification skills and reports missing dependencies. You can save independent settings now and rerun setup later to fill gaps without replacing existing choices.
+Open the consuming repository and run [`setup-drjr-skills`](skills/setup-drjr-skills/README.md). Setup checks approved systems read-only, [maps existing Jira statuses to the skills’ phases](skills/setup-drjr-skills/README.md#how-many-jira-statuses-do-i-need), discovers review and verification skills and reports missing dependencies. You can save independent settings now and rerun setup later to fill gaps without replacing existing choices.
 
 Only `implement-epic` and the planned `implement-task` require pstack. Setup checks for it but can proceed without it.
 

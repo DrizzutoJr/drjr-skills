@@ -1,0 +1,34 @@
+{
+  "issue": {
+    "key": "OPS-12",
+    "project": {"id": "10042", "key": "OPS"},
+    "issueType": {"id": "10001"},
+    "status": {"id": "10100", "statusCategory": {"key": "new"}},
+    "resolution": null,
+    "labels": ["priority", "drjr-skills:epic"],
+    "properties": {"drjrMerge": {
+      "kind": "spec",
+      "url": "https://github.com/example/app/pull/123",
+      "head": "0123456789abcdef0123456789abcdef01234567"
+    }}
+  },
+  "pullRequest": {
+    "url": "https://github.com/example/app/pull/123",
+    "sourceBranch": "OPS-12/epic-spec-proposal",
+    "destinationBranch": "release/next"
+  },
+  "webResponse": {
+    "status": 200,
+    "body": {
+      "merged": true,
+      "draft": false,
+      "html_url": "https://github.com/example/app/pull/123",
+      "head": {
+        "repo": {"full_name": "example/app"},
+        "ref": "OPS-12/epic-spec-proposal",
+        "sha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "base": {"repo": {"full_name": "example/app"}, "ref": "release/next"}
+    }
+  }
+}

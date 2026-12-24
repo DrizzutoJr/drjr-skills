@@ -1,6 +1,6 @@
 # create-epic-spec
 
-Turn a Jira Epic into a spec that an implementation agent can use without the design conversation. You and the agent settle what matters, three independent reviewers check the proposal, and your engineering team reviews the spec in a pull request. It records the initial PR and each published spec revision in separate Jira comments. It never changes Epic fields or status, implements the change or merges the PR.
+Turn a Jira Epic into a spec that an implementation agent can use without the design conversation. You and the agent settle what matters, three independent reviewers check the proposal, and your engineering team reviews the spec in a pull request. It records the initial PR and each published spec revision in separate Jira comments. Sharing includes the [mapped Jira outcome](publication.md#synchronize-the-epic): Human Needed pending approval or Not Ready for a start blocker. With optional automation an eligible merge moves the Epic to Ready. Otherwise reconcile manually or rerun with the key and evidence of the merge or resolved blocker. It never edits other Epic fields, implements the change or merges the PR.
 
 ## Run the skill
 
@@ -23,7 +23,7 @@ The design process and [template](template.md) are adapted from Matt Pocock’s 
 
 Before settling the design, the agent [checks feasibility](feasibility.md), including network policy, identity and permissions, external services, test infrastructure and hardware, deployment restrictions, repository ownership and verification tools. It also looks for other Jira work that could change the design or delivery order. If inspection can't settle a design question, the agent can run a time-limited experiment in a disposable sandbox. A successful local experiment doesn't establish production access.
 
-**Feasibility and Constraints** separates confirmed capabilities, assumptions, external dependencies and unresolved blockers. **Ready** means evidence supports the design and verification plan without outstanding material assumptions or external prerequisites. **Conditionally ready** names what must be confirmed before each dependent step. **Blocked** explains why the proposed work can't proceed. A team can discuss a blocked design without authorizing implementation.
+**Feasibility and Constraints** separates confirmed capabilities, assumptions, external dependencies and unresolved blockers. **Ready** means evidence supports the design and verification plan without outstanding material assumptions or external prerequisites. **Conditionally ready** names what must be confirmed before each dependent step. **Blocked** explains why the proposed work can't proceed. A team can discuss a blocked design without authorizing implementation. None of these ratings moves the Epic in Jira.
 
 The problem and solution describe the change from the user's perspective. When a diagram helps, the solution ends with Mermaid.
 
