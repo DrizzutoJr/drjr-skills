@@ -1,8 +1,10 @@
 # Local review and publication
 
+Refresh the [existing work checks](../_shared/existing-work.md) before saving locally, immediately before publishing and before any delivery or retry. If implementation has taken over or the proposal is no longer current, pause rather than saving, pushing or announcing a stale spec.
+
 ## Save the reviewed proposal
 
-1. Recheck the target path, branches, working tree and any open PR against the starting point. Confirm the path stays inside the configured directory and repository on the target branch, with no symlink redirection or decision-store overlap. Pause for unexpected changes, unrelated staged work, unsafe switches or branch collisions. Never discard work, reset a branch or force-push.
+1. Compare the target path, branches, working tree and any open PR with the starting point. Verify path safety on the target branch even for a new file. Pause for unexpected changes, unrelated staged work, unsafe switches or branch collisions. Never discard work, reset a branch or force-push.
 2. Use the existing proposal branch for revisions or create the configured branch from the current base for a new proposal. Check the destination again after switching. Resolve only agreed spec conflicts, preserving both sides' intent. If incorporating base changes requires a merge, explain the operation and get permission first. Stop on unrelated conflicts. If a resolution changes meaning, return to design and review.
 3. Create missing directories and write the agreed Markdown to `<Directory>/<EPIC_ID>.md`. Update an existing spec in place. Reread the file, check for conflict markers and compare it with the reviewed version. Present the path, branch and final spec to the user. Highlight changes and wait for explicit approval of the file. If they request changes, revise and present it again. Stop here for local-only work.
 

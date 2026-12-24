@@ -43,7 +43,9 @@ All [registered reviews](../create-review-skill/README.md) apply by default. To 
 
 [View the plan-task workflow diagram](../../docs/flow_diagrams/plan-task.md)
 
-The skill checks Jira for overlapping work first. It then investigates the affected code, existing patterns and verification options. If the requirements are already clear, it can go straight to a draft.
+The skill checks Jira for overlap first, then looks for [existing work](../_shared/existing-work.md) before planning or publishing. Conflicting labels, an existing spec or an open proposal can change the next step. If implementation is underway or already delivered, the skill points you to that work instead of replanning it, even if Jira still says **To Do**.
+
+Once any overlap is resolved, the skill investigates the affected code, existing patterns and verification options. If the requirements are already clear, it can go straight to a draft.
 
 Review the complete [Task draft](examples.md) and proposed Jira fields. Check that the acceptance criteria describe the result you want and that verification would demonstrate it. You can request changes before approving publication. The [Task template](template.md) shows what each section covers.
 

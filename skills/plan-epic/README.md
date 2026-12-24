@@ -40,7 +40,9 @@ You can also describe the change alongside the key or URL.
 
 [View the plan-epic workflow diagram](../../docs/flow_diagrams/plan-epic.md)
 
-The skill checks Jira for overlapping work first. It then investigates current capabilities, constraints and relevant discussions. It asks about decisions that affect the initiative and leaves detailed design for the specification.
+The skill checks Jira for overlap first, then looks for [existing work](../_shared/existing-work.md) before planning or publishing. Conflicting labels, an existing spec or an open proposal can change the next step. If implementation is underway or already delivered, the skill points you to that work instead of replanning it, even if Jira still says **To Do**.
+
+Once any overlap is resolved, the skill investigates current capabilities, constraints and relevant discussions. It asks about decisions that affect the initiative and leaves detailed design for the specification.
 
 Review the complete [Epic draft](examples.md) and proposed Jira fields. You can request changes before approving publication. The [Epic template](template.md) shows what each section covers.
 

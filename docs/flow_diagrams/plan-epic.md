@@ -12,8 +12,13 @@ flowchart TD
     Goal --> Search["Research: Delegate Jira discovery first"]
 
     Search -->|Duplicates found| Choose["Ask user how to proceed"]
-    Search -->|No duplicates found| Sources
-    Choose -->|User continues| Sources["Select required and relevant sources<br/>from docs/agents/drjr.md"]
+    Search -->|No duplicates found| Check
+    Choose -->|User continues| Check["Check labels, specs, branches, worktrees and PRs"]
+    Check -->|Implementation underway or delivered| Stop(["Point to existing work and stop"])
+    Check -->|Spec, conflict or incomplete check| Pause["Show evidence and ask how to resolve it"]
+    Pause -->|Scope changed| Search
+    Pause -->|Clarified or retry| Check
+    Check -->|Clear to plan| Sources["Select required and relevant sources<br/>from docs/agents/drjr.md"]
     Sources --> Dispatch["Delegate focused assignments<br/>to isolated, read-only subagents"]
 
     subgraph Initial["Run independent research in parallel"]
@@ -42,7 +47,9 @@ flowchart TD
 
     Draft --> Preview["Show the full Epic and Jira fields. Ask for approval."]
     Preview -->|User requests changes| Draft
-    Preview -->|User approves| Save["Publish: Create or update the Epic in Jira"]
+    Preview -->|User approves| Recheck{"Still eligible and no new conflicts?"}
+    Recheck -->|No or uncertain| Pause
+    Recheck -->|Yes| Save["Publish: Create or update the Epic in Jira"]
     Save -->|Saved fields confirmed| Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
     Record --> Key["Return the linked Epic key and title"]
     Key -.->|Handoff only| Next(["Direct user to create-epic-spec in a new session, then stop"])
