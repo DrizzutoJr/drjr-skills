@@ -13,11 +13,11 @@ Use this structure for a complete file. Keep `<EPIC_ID>` literal in branch patte
 ```markdown
 # Project
 
-Jira project: <key>
+Jira project: <key> (site <canonical base URL>, project ID <id>)
 
 ## External Systems
 
-- **Slack:** <workspace, read method, PR sender and private implementation thread access>
+- **Slack:** <workspace ID, read method, PR sender and private implementation thread access>
 - **GitHub:** <organization, repository, Git and PR access methods>
 - **Jira:** <site, read method, authorized issue creation/updates, comments and label changes, or read-only>
 - **Web:** <how to read authorized URLs>
@@ -36,7 +36,7 @@ Jira project: <key>
 
 - **Approval branch:** `<existing branch name>`
 - **Epic implementation branch:** `<EPIC_ID>/implementation`
-- **Approval channel:** <Slack channel name or ID>
+- **Approval channel:** workspace <workspace ID>, channel <channel ID> (#<name>)
 
 ## Research Sources
 ```
@@ -46,6 +46,15 @@ Jira project: <key>
 Configure at most one Jira project per repository; a project can span repositories. Name each approved method and enough context to select the right account or instance. Planning still requires one project and directions for all four systems. Resource registration needs the project and the specific system used, not unrelated integrations. A partial file doesn't waive any calling skill's prerequisites.
 
 Record authorized Slack announcement and Jira spec-comment methods. For implementation, establish who can push branches, manage drafts and PRs, update Jira labels and comments, and reach the invoking user via private Slack threads with DM visibility. Record user-confirmed restrictions, not temporary access failures. Check access at use time; missing implementation permissions don't block planning or registration. Read access never authorizes a write.
+
+## Resource identity
+
+Use the same identifiers in setup settings and research source `Location` fields. Resolve names, keys, links and aliases through the approved reader. Keep labels for people and Jira keys for issue references; neither a label nor an unscoped ID proves identity.
+
+- **Slack:** Workspace ID + channel ID, e.g. `workspace T123, channel C456 (#platform)`. For a thread append its parent `thread_ts`; resolve reply links to the parent.
+- **Jira:** Canonical site base URL + project ID, e.g. `OPS (site https://example.atlassian.net, project ID 10042)`. Use the site's verified mapping for aliases or cloud IDs. For an issue append its issue ID and key.
+
+Compare the full pair **and scope**. A rename with the same pair is the same resource. A different workspace or site is distinct even if the other ID matches. A thread differs from its channel and an issue from its project. Preserve narrower scopes and their links.
 
 ## Decision store
 
@@ -64,7 +73,7 @@ Confirm the directory, both branch patterns, approval branch and Slack channel. 
 - **Directory:** Use a repository-relative directory for `<EPIC_ID>.md`. Reject paths outside the repository (including via symlinks), Git metadata and overlap with the local decision store. Changing it doesn't move existing specs.
 - **Branch:** Store the proposal pattern as text, not a command. Substitute the canonical Jira key for `<EPIC_ID>` (e.g. `HOM-123/epic-spec-proposal`). Check the result with `git check-ref-format --branch` as a literal argument; reject shorthand, the base branch and ambiguous substitutions. Recommend including the key to keep proposals separate. Never reuse a branch belonging to another change.
 - **Epic implementation branch:** Apply the same literal branch checks. Require one `<EPIC_ID>` token, e.g. `HOM-123/implementation` after substitution. Reject collisions or Git ref prefix conflicts with the approval branch, the proposal or other work. Derive amendments by appending `-amend-N` to the resolved implementation branch; don't ask for a separate pattern.
-- **Approval channel:** Require one unambiguous channel in the configured Slack workspace for **all** drjr PR announcements. Prefer a stable ID or channel link if available. There's no default. This is a delivery destination, not a research source or permission to post. Changing workspace requires reconfirming the destination. Record which Slack method may send formatted messages and broadcast thread replies. Ask about a sender only if write policy is unspecified. Explicit read-only is a confirmed choice; report delivery as blocked without asking again.
+- **Approval channel:** Require one unambiguous channel in the configured Slack workspace for **all** drjr PR announcements. Save the verified workspace and channel IDs together. There's no default. This is a delivery destination, not a research source or permission to post. Changing workspace requires reconfirming the destination. Record which Slack method may send formatted messages and broadcast thread replies. Ask about a sender only if write policy is unspecified. Explicit read-only is a confirmed choice; report delivery as blocked without asking again.
 
 ## Implementation PR reviews
 
@@ -77,7 +86,7 @@ Each resource is one entry under `## Research Sources`:
 ```markdown
 ### <unique descriptive name>
 
-- **Location:** <specific channel, repository, Jira reference or stable URL>
+- **Location:** <scoped Slack or Jira identity, repository or stable URL>
 - **Access:** <system name from External Systems>
 - **Description:** <what evidence this source provides>
 - **Research when:** <which work requires consulting it>
@@ -87,11 +96,17 @@ Each resource is one entry under `## Research Sources`:
 - Reuse the system name exactly, not its access instructions. For example, a GitHub repository URL can use `GitHub` rather than `Web`. Clarify ambiguous locations or access methods.
 - Preserve the user's selection rule, including differences between Epics and Tasks. Ask if unclear; don't turn “for identity changes” into “always.” Omit `Guidance` unless useful. Guidance can't expand access or override planning rules.
 - During issue planning the local repository and initial Jira project search are automatic. Register only additional, bounded locations. Web access allows specified resources and authorized supporting references, not general search.
-- Compare names and locations, including equivalent URLs and aliases. Skip an identical registration. If the same source has a different rule or a name already identifies another location, resolve the conflict with the user before proposing an edit. Preserve distinct scopes such as a single thread versus a whole channel.
+
+### Duplicate checks
+
+Compare against all `Research Sources` by [resource identity](#resource-identity) or equivalent location for other systems, including URL aliases. The configured planning project already has automatic discovery; don't register that whole project again. An approval channel alone isn't a research registration.
+
+- For a match, show the existing entry and skip the write. A requested change or different selection rule is an update to review in place, never a second entry.
+- If multiple entries match, a name points elsewhere or a legacy name/key could refer to this resource, resolve the ambiguity before writing. Use confirmed mappings or ask for clarification. Don't guess, silently merge entries or rewrite legacy data.
 
 ## Review and save
 
 1. Validate the settings being saved and their dependencies, and the completeness of each new or changed source. Report deferred items separately. Preserve unrelated text, formatting, sources and local edits. If nothing needs changing, skip the write and return to the calling workflow. On unchanged setup, still report check results and proceed to the resource loop unless the request is preview-only.
 2. Show each proposed path and file or diff for preview-only requests, setup and updates to existing entries. Stop after a preview-only request. For setup, present `docs/agents/drjr.md` and the root `AGENTS.md` together, marking unchanged files. Wait for explicit approval of the full proposal, repeating if revised. If declined, leave all files unchanged. For a new entry via `add-external-resource`, the direct request or accepted offer authorizes that addition; no second confirmation is needed.
-3. Recheck the target files before writing. Reconcile concurrent edits and skip additions already present. Get fresh approval if the intended edit changes. Apply only approved changes. For setup, verify `docs/agents/drjr.md` before adding its instruction to `AGENTS.md`. Create missing parent directories as needed. `add-external-resource` edits only `docs/agents/drjr.md`.
+3. Recheck the target files before writing. Reconcile concurrent edits and repeat duplicate checks against the latest file. Skip additions already present. Get fresh approval if the intended edit changes. Apply only approved changes. For setup, verify `docs/agents/drjr.md` before adding its instruction to `AGENTS.md`. Create missing parent directories as needed. `add-external-resource` edits only `docs/agents/drjr.md`.
 4. Re-read the results and compare them with the proposal. Report confirmed changes by path. If a write fails or can't be verified, stop and distinguish completed changes from outstanding work.

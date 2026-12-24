@@ -11,9 +11,12 @@ flowchart TD
     Offer -->|Yes| Setup{"Is drjr.md configured?"}
 
     Setup -->|No| Missing(["Explain what's missing<br/>Point to setup-drjr-skills"])
-    Setup -->|Yes| Identify["Identify location and system<br/>Check for duplicates"]
+    Setup -->|Yes| Identify["Check for local duplicates"]
     Identify -->|Duplicate| Existing(["Show existing entry and stop"])
-    Identify -->|New or requested update| Read{"Already read it<br/>this session?"}
+    Identify -->|Candidate or update| Resolve["Resolve identity and scope<br/>Recheck for duplicates"]
+    Resolve -->|Duplicate| Existing
+    Resolve -->|Unverified identity| Blocked
+    Resolve -->|New or requested update| Read{"Matching read<br/>this session?"}
     Read -->|No| Check["Check read access to this resource only"]
     Check -->|Cannot verify| Blocked["Explain the blocker and pause<br/>Leave drjr.md unchanged"]
     Blocked -->|User resolves blocker| Identify
@@ -33,6 +36,8 @@ flowchart TD
 ```
 
 **When to offer:** Only offer resources the user supplied or discussed, even without a URL. Skip known registrations, the current repository, ordinary Jira planning targets and links found only by investigators. For multiple candidates, ask once which to add. Don't repeat a declined offer.
+
+**Identity:** Match Slack workspace and channel IDs or Jira site and project ID, plus the exact thread or issue where applicable. Resolve ambiguous older entries before editing.
 
 **Access:** A successful read of the exact resource through the configured system counts, including a confirmed investigator read. A pasted excerpt or login screen doesn't. If the location changes, verify the new scope before saving.
 

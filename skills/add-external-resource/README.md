@@ -33,6 +33,7 @@ Or start with a specific location:
 
 A direct request or a “yes” starts registration without another confirmation.
 
-1. The agent checks for duplicates and verifies read access to the specific resource. If it already read that resource in this session, it reuses the result. If it can't confirm access, it leaves the file unchanged.
-2. It asks for missing details, such as when to consult the source. For the link above, you might answer, “Check for sign-in or provisioning changes. Match the deployed version.”
-3. It saves the entry under `Research Sources` in `docs/agents/drjr.md` and reports what it added. Changing an existing entry requires separate approval.
+1. The agent checks for duplicates locally and again after resolving the resource. Slack channels use workspace ID + channel ID; Jira projects use site + project ID. A rename doesn't create a new source. A thread or issue is distinct from its channel or project.
+2. Before adding or updating a source, it verifies read access to that exact scope through the configured reader. A matching read from this session counts. If identity or access is unclear, it leaves the file unchanged.
+3. It asks for missing details, such as when to consult the source. For the link above, you might answer, “Check for sign-in or provisioning changes. Match the deployed version.”
+4. It saves the entry under `Research Sources` in `docs/agents/drjr.md` and reports what it added. Changing an existing entry requires separate approval.

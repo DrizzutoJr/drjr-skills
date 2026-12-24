@@ -32,17 +32,17 @@ Assess these separately:
 
 ## External systems
 
-For each authorized system, **make a minimal live read**, not just a tool inventory. Prefer identity, metadata, permission and scope endpoints. Inspect tool schemas for operation support without invoking mutations. If there's no safe read, mark the check unknown. Don't substitute accounts, broaden access or search unrelated content. On an identity mismatch, stop checks for that target and ask for clarification. Continue the others.
+For each authorized system, **make a minimal live read**, not just a tool inventory. Prefer identity, metadata, permission and scope endpoints. Inspect tool schemas for operation support without invoking mutations. If there's no safe read, mark the check unknown. Don't substitute accounts, broaden access or search unrelated content. Use saved IDs for reruns. For a requested switch, resolve the new target separately; never reuse an ID across workspaces or sites. On an identity mismatch, stop checks for that target and ask for clarification. Continue the others.
 
 ### Jira
 
-1. Resolve the authenticated account and site, then fetch the exact project by key. Compare site, canonical key, project ID and name against the intended project. Don't infer identity from an issue prefix alone.
+1. Resolve the authenticated account and canonical site. Fetch the exact project by ID or resolve its key if the ID is unknown. Check the returned site and project ID against the intended pair. Confirm the current key and name. Require a successful project read and confirmed Browse Projects permission; if permission metadata is unavailable, verify access with a minimal project-scoped issue search. An empty result alone doesn't prove permission. An issue prefix or project listing alone isn't proof.
 2. Read project issue types, following metadata pagination. Identify **Epic** and **Task** separately by name and ID. For each type inspect create metadata for required fields, defaults, allowed values and field operations. Flag unsupported required inputs against the [publication rules](../_shared/publication.md); don't invent values or silently map types.
 3. Check project permissions and connector support for browse, search, issue and comment reads, create, edit, assignment, labels, due dates and adding comments. Distinguish supported fields from editable ones. Use edit metadata only for an explicitly supplied in-scope issue when authorized; otherwise leave issue-specific requirements and operations unknown. Never generalize create metadata to updates or change an issue to test access.
 
 ### Slack
 
-1. Verify the workspace ID, name/domain and authenticated identity for the reader and sender if different. Resolve the approval channel within that workspace. Confirm channel ID, name, archived state, membership and read access using channel metadata and scopes. If needed and authorized, use a minimal history read without retaining messages. Visibility in search alone isn't proof. Don't join channels or open conversations.
+1. Verify the workspace ID, name/domain and authenticated identity for the reader and sender if different. Resolve the approval channel within that workspace. Compare both IDs with the intended destination; check the current name, archived state and membership. Verify read access with a minimal authorized channel history read without retaining messages. Metadata or search visibility alone isn't proof. Don't join channels or open conversations.
 2. Check scopes, channel posting restrictions and sender schemas for top-level posts, history and thread lookup, threaded replies, `reply_broadcast`, formatting, links, mentions and unfurl controls per [Slack delivery](../_shared/slack.md). Check private DM threads and reply visibility separately for implementation. Don't send, schedule or edit messages. Report unsupported features separately from unconfirmed posting rights.
 
 ### GitHub and web
