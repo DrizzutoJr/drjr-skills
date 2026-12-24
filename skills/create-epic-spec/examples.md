@@ -31,6 +31,15 @@ flowchart TD
     Local -->|Yes| Allow[Perform operation]
 ```
 
+## Feasibility and Constraints
+
+**Implementation readiness: Conditionally ready.** Fixture-based work can start. Both apps need registered callbacks and verified mappings before live staging checks and again before their respective cutovers.
+
+- **Confirmed capabilities and constraints:** The [provider contract](https://example.com/identity/consumers) exposes active status and session generation to each app's service identity. The [environment policy](https://example.com/platform/employee-access) permits both workloads to reach the provider in staging and production, but CI has no provider access. The existing protected-request fixtures can simulate generation changes; `verify-employee-access` currently checks only new sign-ins. Neither proves that deployed callbacks work.
+- **Assumptions:** The staging test identities are expected to cover every needed role. Before live checks, compare the available grants with the scenarios below. Request missing fixtures from Identity; don't substitute a privileged account for a denial case.
+- **External dependencies:** A search of open HOM work for sign-in, sessions and the shared adapter found [HOM-128](https://example.atlassian.net/browse/HOM-128) in progress. Identity owns callback registration and account mappings in the identity configuration repository. Check their confirmation for each app and environment, then verify callback acceptance and mapping completeness there. A merged configuration PR alone doesn't prove deployment.
+- **Unresolved blockers:** None known beyond the stated prerequisites.
+
 ## User Stories
 
 1. **US-1:** As an engineer, I want `verify-employee-access` to detect stale sessions so I can catch an offboarding failure before rollout.
@@ -65,7 +74,7 @@ Complete US-1 before implementing the session rules in US-3 and US-6. Account li
     - **US-1** — The verifier flags the stale session that still works and passes the rejecting fixture.
   - **Implementation Decisions**
     - **ID-1** — The verifier change and baseline run precede the US-3 behavior change.
-- **`verify-employee-access` — Update.** In both apps capture redacted sign-in and protected-write results before and after disabling an employee. Repeat with no requests between disable and re-enable.
+- **`verify-employee-access` — Update.** After confirming staging grants, callbacks and mappings, use the staging test identities. In both apps capture redacted sign-in and protected-write results before and after disabling an employee. Repeat with no requests between disable and re-enable.
   - **User Stories**
     - **US-2** — The active employee reaches the requested page using company sign-in.
     - **US-3** — While disabled, new sign-ins and existing sessions fail without a write.
@@ -95,4 +104,4 @@ Complete US-1 before implementing the session rules in US-3 and US-6. Account li
 
 ## Further Notes
 
-The shared identity adapter currently lives in `shared/identity`. The identity team registers each callback and provides verified account mappings. See `docs/identity/consumers.md` for the provider's status and session generation contract. The implementation agent can choose how to share the access checks and how operators inspect mapping discrepancies without exposing identity data.
+The existing adapter in `shared/identity` illustrates how both apps validate the issuer. The implementation agent can choose how to share the access checks and how operators inspect mapping discrepancies without exposing identity data.

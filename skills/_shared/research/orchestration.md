@@ -41,9 +41,9 @@ For issue planning, always assign the current repository, including applicable v
 
 ## Spec-only feasibility checks
 
-When a design decision turns on behavior that inspection can't settle, announce the question and the smallest useful test. Dispatch a separate isolated subagent for that experiment, not the read-only investigator. Give it the question, permitted commands and inputs, excluded decision store and cleanup requirements. No further delegation.
+When a design decision turns on behavior that inspection can't settle, announce the question, smallest useful test and what result would settle it. Dispatch a separate isolated subagent for that experiment, not the read-only investigator. Specify permitted commands and inputs, excluded decision store, a time limit, resource or attempt cap, stop conditions and cleanup. Stop at the first conclusive result, limit or unexpected side effect. Report an inconclusive result rather than expanding the experiment. No further delegation.
 
-Use a disposable sandbox with test fixtures for local code, tests or a minimal prototype. Keep production systems, credentials, persistent data and the working tree untouched. If safe isolation or authorization is unclear, pause and ask. Return the observation, reproduction steps and limits; discard temporary artifacts. Record findings that affect the design, not experimental code. This is not verification of the finished Epic.
+Use a disposable sandbox with test fixtures for local code, tests or a minimal prototype. Keep production and shared systems, credentials, persistent data and the working tree untouched. Use local substitutes for external services. If safe isolation or authorization is unclear, pause and ask. Clean up even on failure or timeout. Return the observation, reproduction steps, limits and cleanup status; report any leftovers. Record findings that affect the design, not experimental code. This is not verification of the finished Epic.
 
 ## Synthesize and follow up
 

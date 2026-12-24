@@ -30,7 +30,7 @@ Include the full list of review talking points across **Key decisions** and **Re
 
 - **Title:** `(spec)<Epic_ID> : <short description>` — for example, `(spec)HOM-123 : Introduce centralized sign-in for internal applications`. This is the PR title, not a Jira rename.
 - **Summary:** Link the Epic and spec. Explain the proposed behavior, why it matters and the scope boundary. Make clear the PR adds a spec, not the implementation.
-- **Key decisions:** Explain consequential choices and rationale, including trade-offs, dependencies and risks. For revisions, call out what changed in response to review.
+- **Key decisions:** Explain consequential choices and rationale, including trade-offs, implementation readiness, dependencies and risks. For revisions, call out what changed in response to review.
 - **Review focus:** Give engineers specific questions or scenarios to check, including how success and regressions will be verified. Don't claim implementation tests ran.
 
 Immediately before publishing, verify the approved file, target, base, remote head and PR state are still current. Reconcile changes and renew approval if needed. Stage and commit only the approved spec, skipping unchanged steps. Inspect the complete proposed PR file list and spec diff before pushing. Stop on unrelated changes. Push only the proposal branch. Create one ready-for-review PR or update the existing one, preserving unrelated description content and review history. Verify the URL, open state, head commit, base, title, body, changed files and resolution of spec conflicts before announcing.
@@ -110,6 +110,8 @@ Report the PR link, Jira comment link or ID and Slack outcome separately, identi
 ### Implementation handoff
 
 Before recommending [implementation](../implement-epic/README.md), check the Epic's `drjr-skills:epic` label and compare the actual PR base with the configured [approval branch](../_shared/configuration.md#specs-and-pr-announcements). If the label is missing or unconfirmed, tell the user to confirm eligibility with the team and arrange labeling if appropriate. For a different base, explain that this spec must reach the configured approval branch first. Report unmet prerequisites instead of presenting the Epic as ready. Don't change labels, retarget the PR or block spec publication.
+
+Distinguish approval for review from readiness to implement. For a **Blocked** spec, explain what must change and revisit the spec instead of recommending a start. For **Conditionally ready**, identify which steps can proceed and the evidence required before each dependent step. If nothing can start yet, report the prerequisites and wait.
 
 For an eligible Epic, recommend a new [supervised Claude Code or Pi session](../../README.md#epic-implementation-requirements) **after merge into the approval branch**. If the user explicitly wants early implementation from an open proposal into that branch, explain that implementation takes over spec review and later proposal edits won't carry over. Use the [current harness syntax](../_shared/publication.md#hand-off-and-stop) with `implement-epic` and the actual key only if installed. Never merge or start implementation.
 

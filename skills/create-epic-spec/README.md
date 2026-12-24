@@ -21,13 +21,17 @@ The agent checks relevant [decisions](../lookup-decision-records/README.md) and 
 
 The design process and [template](template.md) are adapted from Matt Pocock’s [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) ([MIT license](../_shared/pocock-license.md)). The agent builds on what you've already settled and asks only about remaining design choices.
 
-The problem and solution describe the change from the user's perspective. When a diagram helps, the solution ends with Mermaid. The agent can run isolated feasibility experiments. The spec records what they establish, not the experimental code.
+Before settling the design, the agent [checks feasibility](feasibility.md), including network policy, identity and permissions, external services, test infrastructure and hardware, deployment restrictions, repository ownership and verification tools. It also looks for other Jira work that could change the design or delivery order. If inspection can't settle a design question, the agent can run a time-limited experiment in a disposable sandbox. A successful local experiment doesn't establish production access.
+
+**Feasibility and Constraints** separates confirmed capabilities, assumptions, external dependencies and unresolved blockers. **Ready** means evidence supports the design and verification plan without outstanding material assumptions or external prerequisites. **Conditionally ready** names what must be confirmed before each dependent step. **Blocked** explains why the proposed work can't proceed. A team can discuss a blocked design without authorizing implementation.
+
+The problem and solution describe the change from the user's perspective. When a diagram helps, the solution ends with Mermaid.
 
 Before drafting, you agree on where to test the behavior. For example, can the existing sign-in and protected request tests show that an employee lost access, or do you need another way to observe the result? The agent looks for similar tests in the project before proposing a new approach.
 
 Stories are numbered in suggested implementation order. When proof is missing, the agent asks whether to extend an existing skill or process, create one, or document a repeatable check. Schedule verification prerequisites early. For new app-driving skills use pstack's native `create-verification-skill`; prove each new journey once the behavior exists. Independent stories can proceed in parallel.
 
-**Implementation Decisions** gives a reason for every numbered choice. **Testing Decisions** explains what tests to build and why. **Verification** groups the evidence by skill or process, with the user stories and implementation decisions each one proves listed underneath.
+**Implementation Decisions** gives a reason for every numbered choice. The spec preserves contracts and constraints, not a list of files to edit or a guessed migration number. **Testing Decisions** explains what tests to build and why. **Verification** groups the evidence by skill or process, with the user stories and implementation decisions each one proves listed underneath.
 
 ### Implementation PR reviews
 
@@ -111,4 +115,4 @@ against the approval branch and update the existing PR.
 
 The skill reuses the open proposal, checks the revised design and asks before publishing updates. Each approved update gets one reply in the original Slack thread. If the original announcement is **more than one hour old**, the skill also shows that reply in the approval channel using Slack’s “Also send to channel.” At exactly one hour or less, the reply stays in the thread. Later replies don’t restart the clock. A failed Slack post can be retried without opening another PR.
 
-Review the PR with your team and merge it when approved. Spec and implementation PRs target the **Approval branch** you chose in setup. Specification work doesn't require the `drjr-skills:epic` label. **For implementation**, confirm the label and make sure the spec reaches that branch, then run [implement-epic](../implement-epic/README.md) in a new [Claude Code or Pi session with Epic supervision](../../README.md#epic-implementation-requirements) using the Jira key. If you explicitly start from an open proposal targeting that branch, the implementation PR takes over review of the spec. Further edits to the proposal won't carry over.
+Review the PR with your team and merge it when approved. Spec and implementation PRs target the **Approval branch** you chose in setup. Specification work doesn't require the `drjr-skills:epic` label. **For implementation**, check readiness and outstanding prerequisites, confirm the label and make sure the spec reaches that branch, then run [implement-epic](../implement-epic/README.md) in a new [Claude Code or Pi session with Epic supervision](../../README.md#epic-implementation-requirements) using the Jira key. If you explicitly start from an open proposal targeting that branch, the implementation PR takes over review of the spec. Further edits to the proposal won't carry over.
