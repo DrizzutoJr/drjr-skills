@@ -75,6 +75,10 @@ Confirm the directory, both branch patterns, approval branch and Slack channel. 
 - **Epic implementation branch:** Apply the same literal branch checks. Require one `<EPIC_ID>` token, e.g. `HOM-123/implementation` after substitution. Reject collisions or Git ref prefix conflicts with the approval branch, the proposal or other work. Derive amendments by appending `-amend-N` to the resolved implementation branch; don't ask for a separate pattern.
 - **Approval channel:** Require one unambiguous channel in the configured Slack workspace for **all** drjr PR announcements. Save the verified workspace and channel IDs together. There's no default. This is a delivery destination, not a research source or permission to post. Changing workspace requires reconfirming the destination. Record which Slack method may send formatted messages and broadcast thread replies. Ask about a sender only if write policy is unspecified. Explicit read-only is a confirmed choice; report delivery as blocked without asking again.
 
+## Planning guidelines
+
+Preserve optional `## Planning Guidelines` on setup and refresh. Don't seed defaults or ask for examples. The [planners](planning.md#remember-reusable-feedback) maintain this short list only with separate approval.
+
 ## Implementation PR reviews
 
 Keep the optional [review registry](review-skills.md#registry) separate from `Research Sources`. Only `create-review-skill` adds review entries. Don't populate it during setup or reorder it on updates.

@@ -62,6 +62,9 @@ Push the clean validated commit without overwriting remote changes. Target the c
 ## Testing
 {Tests added or changed and confirmed outcomes; distinguish anything not yet run. Disclose any model fallback, requested vs actual, without claiming cross-vendor review.}
 
+## Verification
+{Group by procedure ID. For each required outcome include its requirement ID, observed result and audience-safe evidence reference or pending status. Use section references for legacy specs.}
+
 ## Review focus
 {Specific risks, trade-offs and areas needing human attention}
 ```

@@ -21,7 +21,9 @@ flowchart TD
     Spec -->|No| Proposal{Open proposal into same branch authorized?}
     Proposal -->|Missing spec or declined| Stop
     Proposal -->|Ask if needed, then authorized| Pin[Pin proposal head]
-    Base & Pin --> Check{Owner, supervision, workers, review models and access available?}
+    Base & Pin --> Baseline[Check relevant changes since the research baseline]
+    Baseline -->|Unresolved conflict| Stop
+    Baseline -->|Assumptions hold| Check{Owner, supervision, workers, review models and access available?}
     Check -->|No| Stop
     Check -->|Yes| Recheck{Still safe to start?}
     Recheck -->|State changed| State

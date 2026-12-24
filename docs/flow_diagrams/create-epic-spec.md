@@ -19,7 +19,7 @@ flowchart TD
     State -->|Existing| Feedback[Reconcile team feedback and conflicts]
     State -->|New| Design
     Feedback --> Design[Check prior decisions and discuss design gaps]
-    Design -->|Evidence needed| Research[Announce and delegate focused research]
+    Design -->|Evidence needed| Research[Delegate announced research and capture repository revisions]
     Research --> Design
     Design -->|Feasibility unclear| Experiment[Announce and run an isolated experiment]
     Experiment --> Design
@@ -29,7 +29,7 @@ flowchart TD
     Choice -->|Create or extend| Prereq[Plan verification prerequisites and live proof]
     Choice -->|No reusable tooling| Process[Agree on a repeatable check]
     Coverage -->|No| Order
-    Prereq & Process --> Order[Order stories and map every story and decision to proof]
+    Prereq & Process --> Order[Check stable IDs and dependencies, then map each required outcome to proof]
     Order --> Draft{User agrees on draft?}
     Draft -->|No| Resolve
     Draft -->|Yes| Review[Same draft and evidence, fixed prompts, read-only repository access]

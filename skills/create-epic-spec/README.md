@@ -25,9 +25,9 @@ The problem and solution describe the change from the user's perspective. When a
 
 Before drafting, you agree on where to test the behavior. For example, can the existing sign-in and protected request tests show that an employee lost access, or do you need another way to observe the result? The agent looks for similar tests in the project before proposing a new approach.
 
-Stories are numbered in suggested implementation order. When proof is missing, the agent asks whether to extend an existing skill or process, create one, or document a repeatable check. Schedule verification prerequisites early. For new app-driving skills use pstack's native `create-verification-skill`; prove each new journey once the behavior exists. Independent stories can proceed in parallel.
+The research baseline identifies the repository commits inspected. Stories appear in suggested implementation order, but their IDs don't change when reordered. When proof is missing, the agent asks whether to extend an existing skill or process, create one, or document a repeatable check. Schedule verification prerequisites early. For new app-driving skills use pstack's native `create-verification-skill`; prove each new journey once the behavior exists. Independent stories can proceed in parallel.
 
-**Implementation Decisions** gives a reason for every numbered choice. **Testing Decisions** explains what tests to build and why. **Verification** groups the evidence by skill or process, with the user stories and implementation decisions each one proves listed underneath.
+Each story (US), mandatory implementation decision (ID) and testing decision (TD) has a stable ID, required outcome and explicit dependencies. **Verification** maps each of these to one or more procedures (V) with the evidence they must produce.
 
 ### Implementation PR reviews
 

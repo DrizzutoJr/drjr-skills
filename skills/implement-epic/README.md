@@ -32,6 +32,8 @@ That choice includes the spec in the implementation PR for joint review. Once wo
 
 ## What happens next?
 
+The agent checks relevant changes since the spec's research baseline. Unrelated changes don't trigger a new spec review. Implementation follows mandatory prerequisites, not ID order. The PR ties verification evidence to the required outcomes, including testing decisions.
+
 The agent creates a separate worktree and branch (default `HOM-123/implementation`), comments on the Epic and starts one private Slack thread. Expect progress every 30 minutes while work is active. The first independent completeness check precedes the draft PR. [Registered reviews](../create-review-skill/README.md) run against the draft; changes trigger another completeness check. Independent verification runs the spec's named skills (all project verification skills if none are named) and prescribed procedures. Gaps return to implementation.
 
 If requirements need changing, work pauses. Review the linked amendment PR targeting the implementation branch. **Merge it to resume automatically** using the actual merged spec. No periodic reminders while waiting. If a redesign is needed, the agent preserves progress and stops.
