@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Create an Epic spec
 
+Before asking the user, follow the [shared question guidance](../_shared/questions.md).
+
 Spec design and template adapted from Matt Pocock’s [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) ([MIT license](../_shared/pocock-license.md)).
 
 Write for a fresh `implement-epic` session, not for someone who remembers this conversation. Specify the outcome, establish feasibility and explain the decisions an implementer must preserve. Let `implement-epic` make routine engineering choices against the repository as it exists then. The deliverable is a proposal, not an implementation. The only Jira writes allowed are new, approved comments on the validated Epic: one when the spec PR is raised and one for each published spec revision. Never edit prior comments, change fields or transition the Epic. Resolve references relative to this file; stop if a required reference is missing.

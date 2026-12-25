@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # Create a review skill
 
-Write for an implementation orchestrator opening the file cold, after it has opened a PR. Teach it how to obtain **and resolve** one review. Generate instructions in the consuming repository, not a new reviewer or an integration in this plugin.
+Before asking the user, follow the [shared question guidance](../_shared/questions.md).
+
+Write for an implementation orchestrator opening the file cold, after it has opened a PR. Teach it how to obtain **and resolve** one review. Generate instructions in the consuming repository, not a new reviewer or an integration in the drjr package.
 
 The workflow follows pstack's [create-verification-skill](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/create-verification-skill/SKILL.md) ([license](../_shared/pstack-license.md)). Use native pstack for application verification. Don't generate verification skills here.
 

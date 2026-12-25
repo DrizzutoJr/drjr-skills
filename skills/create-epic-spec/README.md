@@ -4,10 +4,9 @@ Turn a Jira Epic into a spec that an implementation agent can use without the de
 
 ## Run the skill
 
-Run [setup](../setup-drjr-skills/README.md#where-do-specs-and-pr-announcements-go) first, including on existing installations missing the approval branch, spec or Slack settings. Use a harness with isolated subagents. Start a new session with the key from [plan-epic](../plan-epic/README.md) or another Epic in the configured project:
+Run [setup](../setup-drjr-skills/README.md#where-do-specs-and-pr-announcements-go) first, including on existing installations missing the approval branch, spec or Slack settings. Use Pi with isolated subagents. Start a new session with the key from [plan-epic](../plan-epic/README.md) or another Epic in the configured project:
 
-- Claude Code: `/drjr:create-epic-spec HOM-123`
-- Pi: `/skill:create-epic-spec HOM-123`
+`/skill:create-epic-spec HOM-123`
 
 A Jira issue URL from the configured site also works. The skill stops if it cannot verify the site, even if the configured site has an Epic with the same key. Without one identifiable Epic ID, the skill stops and asks you to try again.
 
@@ -109,7 +108,7 @@ Earlier comments stay intact. Retrying the same revision checks for delivery fir
 Continue in the same session or start a new one with the same key. For example:
 
 ```text
-/drjr:create-epic-spec HOM-123 The team wants the spec to clarify what
+/skill:create-epic-spec HOM-123 The team wants the spec to clarify what
 happens to an open session if an employee is disabled and re-enabled
 between requests. Resolve the conflict in the verification steps
 against the approval branch and update the existing PR.
@@ -117,4 +116,4 @@ against the approval branch and update the existing PR.
 
 The skill reuses the open proposal, checks the revised design and asks before publishing updates. Each approved update gets one reply in the original Slack thread. If the original announcement is **more than one hour old**, the skill also shows that reply in the approval channel using Slack’s “Also send to channel.” At exactly one hour or less, the reply stays in the thread. Later replies don’t restart the clock. A failed Slack post can be retried without opening another PR.
 
-Review the PR with your team and merge it when approved. Spec and implementation PRs target the **Approval branch** you chose in setup. Specification work doesn't require the `drjr-skills:epic` label. **For implementation**, check readiness and outstanding prerequisites, confirm the label and make sure the spec reaches that branch, then run [implement-epic](../implement-epic/README.md) in a new [Claude Code or Pi session with Epic supervision](../../README.md#epic-implementation-requirements) using the Jira key. If you explicitly start from an open proposal targeting that branch, the implementation PR takes over review of the spec. Further edits to the proposal won't carry over.
+Review the PR with your team and merge it when approved. Spec and implementation PRs target the **Approval branch** you chose in setup. Specification work doesn't require the `drjr-skills:epic` label. **For implementation**, check readiness and outstanding prerequisites, confirm the label and make sure the spec reaches that branch, then run [implement-epic](../implement-epic/README.md) in a new [Pi session with Epic supervision](../../docs/installation.md#implementation-requirements) using the Jira key. If you explicitly start from an open proposal targeting that branch, the implementation PR takes over review of the spec. Further edits to the proposal won't carry over.

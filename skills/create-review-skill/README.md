@@ -4,18 +4,17 @@ Teach the project how to obtain a PR review, resolve the findings and check the 
 
 Run [setup](../setup-drjr-skills/README.md) first. Then name a reviewer and explain anything the repository can't establish:
 
-- Claude Code: `/drjr:create-review-skill`
-- Pi: `/skill:create-review-skill`
+`/skill:create-review-skill`
 
 For example:
 
 ```text
-/drjr:create-review-skill Our hosted reviewer starts automatically on
+/skill:create-review-skill Our hosted reviewer starts automatically on
 each push. Use PR #42 to learn how to recognize a finished review.
 ```
 
 ```text
-/drjr:create-review-skill Our second reviewer runs locally. Have an
+/skill:create-review-skill Our second reviewer runs locally. Have an
 isolated agent run it against the PR diff after review-hosted.
 ```
 
@@ -28,7 +27,7 @@ Approve the proposed `.agents/skills/review-<name>/SKILL.md`, any helpers and on
 The generator checks an existing PR when possible without fixing it or posting to it. If there's no suitable PR, you can save the skill with validation pending. Return later, for example:
 
 ```text
-/drjr:create-review-skill Validate review-hosted against PR #57.
+/skill:create-review-skill Validate review-hosted against PR #57.
 ```
 
 ## When reviews run
