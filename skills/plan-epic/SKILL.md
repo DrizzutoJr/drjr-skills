@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Plan an Epic
 
+Before asking the user, follow the [shared question guidance](../_shared/questions.md).
+
 Turn an idea or an existing Epic into direction a fresh agent and human can use to draft a specification together. Use this path when the **team needs to agree on the approach before work begins**, including for maintenance. An Epic is not a collection of Tasks.
 
 Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval.

@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Plan a Task
 
+Before asking the user, follow the [shared question guidance](../_shared/questions.md).
+
 Create or refine a self-contained Jira Task that `implement-task` can implement and verify without the planning conversation. Use this path when **team review can wait for the implementation PR**. Related changes can travel together, including one change repeated across many services.
 
 Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval.

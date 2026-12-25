@@ -1,6 +1,6 @@
 # Can a delegated owner invoke poteto-mode?
 
-**The supported mechanism depends on the harness.** [Pi](../../skills/implement-epic/harnesses/pi.md) requires an independent session to expand the command and activate persistent mode. [Claude Code](../../skills/implement-epic/harnesses/claude-code.md) prescribes reading and following the installed instructions. A read isn't a slash-command event.
+[Pi](../../skills/implement-epic/harnesses/pi.md) requires an independent session to expand the command and activate persistent mode. A read isn't a slash-command event. The Claude Code experiments below are historical; see [why only Pi is supported](pstack-project-configuration.md).
 
 ## Pi: observed behavior
 

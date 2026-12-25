@@ -6,6 +6,8 @@ description: >-
 
 # Create a decision record
 
+Before asking the user, follow the [shared question guidance](../_shared/questions.md).
+
 1. Apply the [decision threshold, isolation and store rules](../_shared/decision-records.md). Stop silently for routine or unresolved choices. Respect the caller's write gates, draft-only mode and any explicit refusal.
 2. Use [lookup-decision-records](../lookup-decision-records/SKILL.md) to check whether this choice is already covered, reusing a conclusive answer for the same scope. Cite an existing equivalent instead of proposing a duplicate. If lookup was incomplete or the store is read-only, report the gap and skip the write. Only replace a prior rule when the new choice explicitly overturns it; otherwise flag conflicts without writing.
 3. **Planning, specification or other interactive work:** briefly state the choice, why it matters, destination and any replacement. Ask “Should I create a decision record for this?” and wait for an explicit yes. Approval of a plan, spec or Jira write is separate. Skip on refusal; ask again if the choice changes. **Unattended implementation:** record qualifying choices actually made within the approved scope without prompting. Don't turn an unresolved requirement into policy.

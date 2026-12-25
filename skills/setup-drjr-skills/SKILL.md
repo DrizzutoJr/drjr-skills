@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # Set up drjr-skills
 
-Read the [configuration rules](../_shared/configuration.md) and [read-only checks](checks.md). Stop if the instructions or consuming repository can't be identified safely. Configure that repository, not the plugin installation.
+Before asking the user, follow the [shared question guidance](../_shared/questions.md).
+
+Read the [configuration rules](../_shared/configuration.md) and [read-only checks](checks.md). Stop if the instructions or consuming repository can't be identified safely. Configure that repository, not the installed drjr package.
 
 Run discovery even on previews and unchanged reruns. **Defer only dependent steps.** A missing connector, permission, skill or execution capability isn't a reason to stop setup. Run all checks possible with known inputs before waiting for missing details. Offer to save the confirmed subset. Don't weaken the prerequisites of the workflows being configured.
 
@@ -15,7 +17,7 @@ Run discovery even on previews and unchanged reruns. **Defer only dependent step
 1. **Inspect existing configuration.** Read root `AGENTS.md` and `docs/agents/drjr.md` if present. Compare with the current configuration template, local project instructions, Git remote identity and available tools. Propose newly discoverable settings for missing fields only. Reuse confirmed choices, including custom values and read-only limits. Ask only about gaps, conflicts and requested changes. A different discovery result is a discrepancy to resolve, not permission to replace a setting.
 2. **Identify scope.** Identify one Jira project by site and project ID; a key or issue is a lookup hint. Before switching projects or Slack workspaces, ask which directions and sources still apply. Collect missing Slack, GitHub, Jira and web methods and destinations together, distinguishing authorized reads from writes. Include Git pushes, PR management, Jira publication, comments and labels, Slack announcements and private threads.
 3. **Choose decision storage.** Unless already specified, ask “Where do you keep decision records? Use `docs/decisions` in this repo (default), another local directory, or an external source such as another Git repo?” Resolve the [store details](../_shared/configuration.md#decision-store). Record directions only; don't read, create or move records.
-4. **Discover local capabilities.** Follow the [execution and skill checks](checks.md#local-execution-and-skills). Report available reviews, verification coverage and missing dependencies without running or registering skills.
+4. **Discover local capabilities.** Follow the [execution and skill checks](checks.md#local-execution-and-skills). Report available reviews, verification coverage and missing dependencies without running or registering skills. Follow [repository pstack setup](../_shared/pi-pstack.md#during-setup). Defer it for planning-only projects.
 5. **Confirm [spec and PR settings](../_shared/configuration.md#specs-and-pr-announcements).** Ask for missing choices together. Skip sender questions for explicitly read-only Slack. Show the patterns resolved for an example Epic in the project when known:
    - Where should Epic specs live? (default `docs/specs`)
    - Which branch patterns should proposals and implementations use? (defaults `<EPIC_ID>/epic-spec-proposal` and `<EPIC_ID>/implementation`)
@@ -28,11 +30,11 @@ Run discovery even on previews and unchanged reruns. **Defer only dependent step
 1. Prepare only confirmed settings in `docs/agents/drjr.md`. Report [duplicates](../_shared/configuration.md#duplicate-checks) evident from the file and verified mappings without probing or rewriting existing sources. Preserve them or start an empty `## Research Sources` section. Keep new resource details for the registration loop. Leave unresolved settings out of the edit, following the [partial configuration rules](../_shared/configuration.md#project-and-systems).
 2. Propose creating root `AGENTS.md` if missing. Propose narrowing any older drjr pstack prerequisite to implementation only. Reuse equivalent directions, extend partial rules and resolve conflicts with the user. Include these instructions:
 
-   > Only `implement-epic` and `implement-task` require installed and configured pstack. For every drjr skill, read `docs/agents/drjr.md` from the repository root before project work (if present during initial setup).
+   > Only `implement-epic` and `implement-task` require installed and configured pstack. Pi implementation must use this repository’s `.pi/settings.json` and `.pi/agents/epic-owner.md`, never personal defaults. For every drjr skill, read `docs/agents/drjr.md` from the repository root before project work (if present during initial setup).
 
    > In drjr planning, specification and implementation, automatically use `lookup-decision-records` after required discovery to ask which prior choices constrain the change. Only dedicated subagents may access decision records; exclude them from ordinary searches and diffs. Use `create-decision-record` for lasting, consequential trade-offs: ask during planning and specification, record automatically during unattended implementation.
 
-3. Show [workflow readiness](checks.md#workflow-readiness) alongside both paths in the [shared review](../_shared/configuration.md#review-and-save). Stop on preview-only requests, declined changes or an unverified write. After verifying both files, including an unchanged or partial configuration, continue below.
+3. Show [workflow readiness](checks.md#workflow-readiness) alongside all applicable paths in the [shared review](../_shared/configuration.md#review-and-save). Stop on preview-only requests, declined changes or an unverified write. After verifying all in-scope files, including an unchanged or partial configuration, continue below.
 
 ## Register resources one at a time
 

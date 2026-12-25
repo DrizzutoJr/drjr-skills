@@ -10,13 +10,12 @@ The agent gives you the summary first, then asks whether to add the thread to th
 
 ## Register a resource directly
 
-- Claude Code: `/drjr:add-external-resource`
-- Pi: `/skill:add-external-resource`
+`/skill:add-external-resource`
 
 For example, register a Slack channel with different rules for Epics and Tasks:
 
 ```text
-/drjr:add-external-resource Add #platform-engineering on Slack for shared
+/skill:add-external-resource Add #platform-engineering on Slack for shared
 infrastructure decisions. Check it for every Epic and only for Tasks
 that affect shared services. Read replies for changes to the decision.
 ```
@@ -24,7 +23,7 @@ that affect shared services. Read replies for changes to the decision.
 Or start with a specific location:
 
 ```text
-/drjr:add-external-resource https://docs.example.com/identity/
+/skill:add-external-resource https://docs.example.com/identity/
 ```
 
 ## What happens next
