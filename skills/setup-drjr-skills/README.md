@@ -1,18 +1,17 @@
 # setup-drjr-skills
 
-After [installation](../../README.md#installation), open the repository where you'll plan or implement work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file whenever any drjr skill runs, explicitly or automatically.
+After [installation](../../docs/installation.md), open the repository where you'll plan or implement work. Setup configures `docs/agents/drjr.md` and adds a direction to the root `AGENTS.md` to read that file whenever any drjr skill runs, explicitly or automatically.
 
-You can save part of the configuration and finish later. For example, if Slack is offline, you can still configure Jira, decision storage and GitHub. Planning still needs local repository access, isolated subagents, one Jira project and directions for Slack, GitHub, Jira and the web. [Pstack](../../README.md#configure-pstack-and-the-project) is required for implementation, not setup.
+You can save part of the configuration and finish later. For example, if Slack is offline, you can still configure Jira, decision storage and GitHub. Planning still needs local repository access, isolated subagents, one Jira project and directions for Slack, GitHub, Jira and the web. [Pstack](../../docs/installation.md#implementation-requirements) is required for implementation, not setup.
 
 ## Run the skill
 
-- Claude Code: `/drjr:setup-drjr-skills`
-- Pi: `/skill:setup-drjr-skills`
+`/skill:setup-drjr-skills`
 
 Run the command alone for guided setup, or include what you already know:
 
 ```text
-/drjr:setup-drjr-skills Use Jira project HOM on example.atlassian.net
+/skill:setup-drjr-skills Use Jira project HOM on example.atlassian.net
 through the company Jira connector. Use the Acme Engineering Slack
 connector, the GitHub CLI for example-org and the approved web reader
 for specified URLs. Use the default spec directory and both default branch patterns.
@@ -23,7 +22,7 @@ Start without any extra research sources.
 Rerun the same command to discover new settings, tools and skills. Setup checks existing choices again without replacing them or resetting custom values. To preview without writing, add “preview only.” To change an existing setup, describe just the change:
 
 ```text
-/drjr:setup-drjr-skills We now use the company GitHub connector for
+/skill:setup-drjr-skills We now use the company GitHub connector for
 example-org instead of the CLI. Keep the same project and sources.
 ```
 
@@ -60,6 +59,17 @@ Atlassian MCP v2 can list statuses by type without a sample issue. Setup flags u
 
 Want the six-status board or automatic updates after PR merges? See the independent [Jira installation options](../../jira/README.md). Setup only prepares local configuration and instructions. It never changes Jira.
 
+## Pi implementation settings
+
+Run `/skill:setup-drjr-skills Configure Pi implementation for this repository` as the project maintainer. Setup proposes two version-controlled files:
+
+- `.pi/settings.json` — the native `pstack` budget, explicit model and reasoning effort for each role, and ordered reviewer panels.
+- `.pi/agents/epic-owner.md` — the separate implementation owner's model, effort and startup instructions.
+
+Review [the required choices](../_shared/pi-pstack.md#project-files) and commit the approved files together. Setup doesn't run `setup-pstack`, change personal settings or install extensions. Existing project choices are reused. Missing choices can be deferred without blocking planning or specs.
+
+Developers and cloud agents use the same committed settings. Start Pi at the root of a trusted checkout with the [required extensions](../../docs/installation.md#set-up-pstack-in-pi) and provider access. If the project settings are missing or can't be honored, implementation stops instead of using personal defaults.
+
 ## Where should decisions live?
 
 Setup asks where you keep decision records. Accept `docs/decisions` in this repository, choose another local directory, or identify an external store. For example:
@@ -84,7 +94,7 @@ Setup asks for five settings and saves them in `docs/agents/drjr.md`:
 
 If your configuration predates **Approval branch**, rerun setup before creating a spec or implementing an Epic. No branch is assumed and existing PRs aren't retargeted. Implementation requires a spec on the approval branch or an explicitly authorized open proposal targeting it. Amendments still target the implementation branch.
 
-Include the method for posting approved Task override and spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) requires the [owner setup for Claude Code or Pi](../../README.md#epic-implementation-requirements) and also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, setup reports the limitation; other skills don't need these implementation permissions.
+Include the method for posting approved Task override and spec PR comments in the Jira access directions, or specify read-only access. Setup never posts a comment. [Epic implementation](../implement-epic/README.md) requires the [Pi owner setup](../../docs/installation.md#implementation-requirements) and also needs Git pushes, GitHub PR management, Jira comments and label updates, and private threaded Slack delivery to the initiator. If unavailable, setup reports the limitation; other skills don't need these implementation permissions.
 
 Specify how to send Slack messages as well as how to read them, or choose read-only access. Setup won't ask again about a sender if you've chosen read-only. If posting is allowed, you might say, “Read threads with the workspace connector. For approved PR announcements, use Slack’s native Web API through our authorized bot integration.” This is useful if a connector reformats links or mentions. Never include a token in setup instructions.
 
@@ -94,7 +104,7 @@ Setup doesn't move files, create branches or register the approval channel as a 
 
 [View the setup-drjr-skills workflow diagram](../../docs/flow_diagrams/setup-drjr-skills.md)
 
-The skill asks about missing settings, then shows both paths and any proposed changes together for approval. It creates `AGENTS.md` if missing and reuses an equivalent instruction on later runs. An unchanged rerun reports findings without rewriting either file. It doesn't install connectors or sign you in.
+The skill asks about missing settings, then shows all applicable paths and proposed changes together for approval. It creates `AGENTS.md` if missing and reuses an equivalent instruction on later runs. An unchanged rerun reports findings without rewriting files. It doesn't install connectors or sign you in.
 
 Once the configuration is saved or unchanged, even if some settings are deferred, setup asks:
 

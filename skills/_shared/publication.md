@@ -36,4 +36,4 @@ After confirming the Jira write and before handoff, apply the [decision threshol
 
 ## Hand off and stop
 
-Apply [reusable feedback](planning.md#remember-reusable-feedback) if applicable. Return the confirmed linked key and title. If the next step is blocked, explain what must clear first instead of recommending a start. Otherwise tell the user to start a **new session** with the next skill and key. Use the current harness syntax: Claude Code `/drjr:<skill> KEY` or Pi `/skill:<skill> KEY`. If the skill isn't installed, identify it as the intended next step, not an available command. Never run it yourself.
+Apply [reusable feedback](planning.md#remember-reusable-feedback) if applicable. Return the confirmed linked key and title. If the next step is blocked, explain what must clear first instead of recommending a start. Otherwise tell the user to start a **new session** with the next skill and key. Use Pi syntax: `/skill:<skill> KEY`. If the skill isn't installed, identify it as the intended next step, not an available command. Never run it yourself.

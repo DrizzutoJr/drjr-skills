@@ -6,6 +6,8 @@ description: >-
 
 # Add an external resource
 
+Before asking the user, follow the [shared question guidance](../_shared/questions.md).
+
 ## Decide when to start
 
 - **Direct request:** An explicit invocation (even with just a link), a request to register a resource, or acceptance of a previous offer is permission to add it. Continue without asking whether to add it. If no resource is identifiable, ask which one.

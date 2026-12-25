@@ -6,7 +6,7 @@ If the user mentioned an additional external resource, defer any `add-external-r
 
 ## Identify the project and target
 
-Read the project's agent instructions and `docs/agents/drjr.md` in the **repository being planned**, not the plugin. Require local repository access, isolated subagents, one Jira project and configured access to Slack, GitHub, Jira and the web. Projects can span repositories. Follow the project's access instructions, not a hardcoded tool choice.
+Read the project's agent instructions and `docs/agents/drjr.md` in the **repository being planned**, not the installed drjr package. Require local repository access, isolated subagents, one Jira project and configured access to Slack, GitHub, Jira and the web. Projects can span repositories. Follow the project's access instructions, not a hardcoded tool choice.
 
 Check configuration, not live connectivity to every service. If a prerequisite is missing, stop and explain what to set up. For missing or incomplete repository configuration, direct the user to `setup-drjr-skills` without invoking it. Handle temporary access failures separately. You may read the supplied target and handle Jira metadata and publication directly; delegate all exploratory reads.
 

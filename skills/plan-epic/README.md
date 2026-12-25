@@ -6,17 +6,14 @@ If review can wait for the implementation PR, consider [a Task](../plan-task/REA
 
 ## Run the skill
 
-- Claude Code: `/drjr:plan-epic`
-- Pi: `/skill:plan-epic`
-
-The examples below use Claude Code syntax. In Pi, replace the command and keep the rest of the prompt.
+`/skill:plan-epic`
 
 ### Start a new Epic
 
 Describe the problem, who it affects and what you'd like to change. Mention constraints you already know. You don't need to write a Jira title or settle the technical design first.
 
 ```text
-/drjr:plan-epic We need employees to sign in with their company username
+/skill:plan-epic We need employees to sign in with their company username
 and password. After their first successful sign-in, create an application
 account if they don't already have one. Today an administrator has to
 set up each account by hand, which delays onboarding.
@@ -27,7 +24,7 @@ set up each account by hand, which delays onboarding.
 A Jira key or URL is enough. Only Epics in the configured project's **To Do** status category can have their planning fields updated. Publication normally leaves the Epic in the mapped intake state (Human Needed). Use `create-epic-spec` to reassess Epic blockers. A pre-start block in In Progress still prevents planning edits.
 
 ```text
-/drjr:plan-epic HOM-123
+/skill:plan-epic HOM-123
 ```
 
 If you provide only the key or URL, the skill reads the Epic and its comments, then asks:

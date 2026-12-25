@@ -88,7 +88,7 @@ flowchart TD
     Eligible -->|No or unknown| Explain([Explain unmet prerequisites without changing labels or base])
     Eligible -->|Yes| CanStart{Can implementation start?}
     CanStart -->|Blocked or start prerequisites unmet| Explain
-    CanStart -->|Yes, preserving any later prerequisites| Next([New Claude Code or Pi session with implement-epic and the key])
+    CanStart -->|Yes, preserving any later prerequisites| Next([New Pi session with implement-epic and the key])
 ```
 
 **Implementation:** [implement-epic](implement-epic.md) uses the merged spec or an authorized proposal. Once implementation starts, the implementation branch owns further spec changes.

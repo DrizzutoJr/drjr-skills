@@ -6,17 +6,14 @@ If the planner recommends [an Epic](../plan-epic/README.md), you can still choos
 
 ## Run the skill
 
-- Claude Code: `/drjr:plan-task`
-- Pi: `/skill:plan-task`
-
-The examples below use Claude Code syntax. In Pi, replace the command and keep the rest of the prompt.
+`/skill:plan-task`
 
 ### Start a new Task
 
 Explain what happens today, what should change and what should stay the same. Include the reason if you know it. You don't need to write the acceptance criteria yourself.
 
 ```text
-/drjr:plan-task We keep development logs for 30 days, but engineers often
+/skill:plan-task We keep development logs for 30 days, but engineers often
 need logs from the previous release to investigate regressions. Increase
 retention to 90 days in development. Leave staging and production alone.
 ```
@@ -26,7 +23,7 @@ retention to 90 days in development. Leave staging and production alone.
 A Jira key or URL is enough. Only Tasks in the configured project's **To Do** status category can have their planning fields updated. Publication includes the mapped Ready or Not Ready outcome. To [reassess](../_shared/planning.md#handle-a-blocker) without replanning, give the Task key and evidence that a prerequisite has cleared. A pre-start block in In Progress still prevents planning edits.
 
 ```text
-/drjr:plan-task https://example.atlassian.net/browse/HOM-456
+/skill:plan-task https://example.atlassian.net/browse/HOM-456
 ```
 
 If you provide only the key or URL, the skill reads the Task and its comments, then asks:

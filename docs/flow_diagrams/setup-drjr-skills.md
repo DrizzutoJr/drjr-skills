@@ -13,7 +13,10 @@ flowchart TD
     Project --> Systems["Collect Slack, GitHub, Jira and web directions<br/>including available implementation writes"]
     Systems --> Store["Confirm decision store: docs/decisions by default,<br/>another local directory or external source"]
     Store --> Verify["Discover review and verification skills<br/>Check pstack, harness and dependencies"]
-    Verify --> Specs["Confirm spec directory, branch patterns,<br/>approval branch and Slack channel"]
+    Verify --> Pi{"Configure Pi implementation?"}
+    Pi -->|Yes| Models["Confirm repository budget, roles,<br/>review panels and owner profile"]
+    Pi -->|No or deferred| Specs
+    Models --> Specs["Confirm spec directory, branch patterns,<br/>approval branch and Slack channel"]
     Specs --> Probe["Read-only Jira, Slack, GitHub and web checks<br/>for authorized targets"]
     Probe --> Map["Check Epic and Task statuses separately<br/>Confirm lifecycle mappings or opt-outs; offer optional admin guides"]
     Map --> Sources["Report gaps and duplicate sources<br/>Defer only dependent edits"]
@@ -23,13 +26,13 @@ flowchart TD
     Ready -->|No changes needed| Unchanged{Preview only?}
     Unchanged -->|Yes| Stop
     Unchanged -->|No| More
-    Ready -->|Ready to create or update| Preview["Show both paths and<br/>proposed changes together"]
+    Ready -->|Ready to create or update| Preview["Show all paths and<br/>proposed changes together"]
     Preview -->|Preview only or declined| Stop(["Stop without writing"])
     Preview -->|User requests changes| Revise["Revise and validate the proposal"]
     Revise --> Preview
     Preview -->|User approves| Recheck["Recheck for local edits"]
     Recheck -->|Proposal changed| Revise
-    Recheck -->|Approval still applies| Save["Apply approved edits and verify<br/>drjr.md first, then AGENTS.md"]
+    Recheck -->|Approval still applies| Save["Apply approved edits and verify<br/>drjr.md before AGENTS.md and any Pi files"]
     Save -->|Not verified| Failed(["Report the problem and stop"])
     Save -->|Verified| More{"Ask: Any external<br/>resources to add?"}
     More -->|Yes| Add["Run add-external-resource<br/>for one resource"]
@@ -43,6 +46,8 @@ flowchart TD
 ```
 
 **Repository instruction:** Create `AGENTS.md` if missing. Preserve unrelated instructions and reuse equivalent rules. A missing rule needs approval even if `docs/agents/drjr.md` is already complete.
+
+**Pi:** Include the [repository model settings and owner profile](../../skills/_shared/pi-pstack.md) in the same approval. Never write personal configuration. Missing project choices block only Pi implementation.
 
 **Identity:** Verify read access before saving a new or changed Jira site and project ID or Slack workspace and channel ID. If the Jira project or Slack workspace changes, ask which existing project-specific directions and sources still apply. Don't silently carry them over or discard them.
 

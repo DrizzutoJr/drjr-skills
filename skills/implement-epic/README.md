@@ -4,10 +4,9 @@ Turn one Jira Epic into a verified PR ready for human review in the current repo
 
 ## Run
 
-Complete [setup](../../README.md#setup), including the approval branch, implementation branch pattern, write access and [harness requirements](../../README.md#epic-implementation-requirements). Keep the session open.
+Complete [setup](../../docs/installation.md#configure-the-project), including the approval branch, implementation branch pattern, write access and [Pi requirements](../../docs/installation.md#implementation-requirements). Keep the session open.
 
-- Claude Code: `/drjr:implement-epic HOM-123`
-- Pi: `/skill:implement-epic HOM-123`
+`/skill:implement-epic HOM-123`
 
 A Jira issue URL on the configured site also works. Use a fresh session. The issue must be an Epic in the configured project with the `drjr-skills:epic` label. Invocation authorizes scoped Git pushes and PRs, Jira labels and comments, private Slack updates and the final channel announcement. The agent won't merge, deploy or monitor CI. Invocation covers the configured In Progress and Review transitions and optional merge handoff. Human waits stay In Progress; [discarding implementation](../_shared/jira-status.md#discard-an-implementation) requires a separate decision. A blocked Epic in Jira's In Progress category isn't proof an implementation has started.
 
@@ -15,10 +14,9 @@ A Jira issue URL on the configured site also works. Use a fresh session. The iss
 
 The [dispatch template](SKILL.md#dispatch-phase-agents) pairs [shared rules](agents/shared.md) with one role prompt: [implementation](agents/implementation.md), [validation](agents/validation.md), [review](agents/review.md), [verification](agents/verification.md), [investigation](agents/investigation.md) or [amendment](agents/amendment.md). Pstack workers, registered reviews and decision-record skills keep their own instructions.
 
-The orchestrator checks the owner's worktree and native pstack loading before automatically authorizing engineering. Both harnesses require a separate trail reviewer.
+The orchestrator checks the owner's worktree and native pstack loading before automatically authorizing engineering. A separate trail reviewer is required.
 
-- [Claude Code](harnesses/claude-code.md) uses the official plugin's read-and-follow instructions and native nested agents. If the plugin maps a non-Claude reviewer to the session model, the workflow discloses that same-vendor fallback.
-- [Pi](harnesses/pi.md) requires an independent RPC owner, verified `/skill:poteto-mode` activation and actual cross-vendor review. Reading the skill alone isn't sufficient. See the [dispatch experiments](../../docs/research/poteto-mode-dispatch.md).
+[Pi](harnesses/pi.md) requires the [repository’s model settings and owner profile](../setup-drjr-skills/README.md#pi-implementation-settings) at the selected revision, an independent RPC owner, verified `/skill:poteto-mode` activation and actual cross-vendor review. Reading the skill alone isn't sufficient. See the [dispatch experiments](../../docs/research/poteto-mode-dispatch.md).
 
 ## Which spec will it use?
 

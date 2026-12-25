@@ -11,7 +11,7 @@ The consuming repository's `docs/agents/drjr.md` is the source of truth. Under `
 2. [review-local](../../.agents/skills/review-local/SKILL.md) — Run the local reviewer and resolve findings.
 ```
 
-Each link's name must match its directory and skill frontmatter. Resolve links relative to the configuration file, not the plugin. Only accept the corresponding repository-local `.agents/skills/review-<name>/SKILL.md`. A duplicate, unsafe or broken registration needs correction, not a silent skip.
+Each link's name must match its directory and skill frontmatter. Resolve links relative to the configuration file, not the installed drjr package. Only accept the corresponding repository-local `.agents/skills/review-<name>/SKILL.md`. A duplicate, unsafe or broken registration needs correction, not a silent skip.
 
 For **Epic and Task implementation PRs**, use all registered skills except the approved [review exclusions](#review-exclusions), in document order, one at a time, after opening the PR. Each skill owns its review through resolution. Pass the current PR and head to the next skill only after the preceding one passes or confirms it does not apply. After a fix changes the head, resume at the earliest review missing a result for the new revision. Reuse confirmed results for that exact revision. Stop and report repeated conflicting fixes rather than cycling indefinitely. No section, no entries or no remaining reviews means skip this step without a warning. This list does not govern spec PRs, independent spec reviewers, CI or verification.
 

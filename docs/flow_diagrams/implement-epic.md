@@ -1,6 +1,6 @@
 # implement-epic workflow
 
-Run [implement-epic](../../skills/implement-epic/SKILL.md) explicitly with one Jira Epic key or URL. See the [usage guide](../../skills/implement-epic/README.md). The orchestrator owns delivery in one repository; the implementation owner follows native pstack and delegates engineering to its workers. Use the active harness's [Claude Code](../../skills/implement-epic/harnesses/claude-code.md) or [Pi](../../skills/implement-epic/harnesses/pi.md) instructions throughout.
+Run [implement-epic](../../skills/implement-epic/SKILL.md) explicitly with one Jira Epic key or URL. See the [usage guide](../../skills/implement-epic/README.md). The orchestrator owns delivery in one repository; the implementation owner follows native pstack and delegates engineering to its workers. Use the [Pi](../../skills/implement-epic/harnesses/pi.md) instructions throughout.
 
 ## Check and start
 
@@ -37,11 +37,8 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Implement{Fresh read-only owner on which harness?}
-    Implement -->|Claude Code| Claude[Background general-purpose agent reads official adapter and installed poteto-mode]
-    Implement -->|Pi| Pi["Independent RPC session: /skill:poteto-mode + assignment"]
-    Claude -->|Verify both reads| Active{Correct loading, worktree and assignment confirmed?}
-    Pi -->|Verify expansion and persistent mode| Active
+    Implement["Start a fresh read-only Pi RPC owner: /skill:poteto-mode + assignment"]
+    Implement --> Active{Expansion, persistent mode, project models and worktree verified?}
     Active -->|No or unknown| Stop([Withhold authorization and resolve blocker])
     Active -->|Yes| Go[Automatically authorize the same owner to implement and prepare verification]
     Go --> Result{Workers accounted for and stopped, independent trail review confirmed and candidate committed?}
@@ -72,7 +69,7 @@ flowchart TD
     Publish -->|Confirmed| Done([Clean up safe owned worktrees and return links])
 ```
 
-Use one session-bound 30-minute timer for progress checks and private updates. Inspect agent status without waking workers. Pi requires cross-vendor review. Claude Code permits its documented model fallback with disclosure, never self-review. Deliver results immediately. A blocked check is not a pass. At any stage, investigate blockers or repeated lack of progress rather than retrying blindly.
+Use one session-bound 30-minute timer for progress checks and private updates. Inspect agent status without waking workers. Pi requires the committed [project model settings and owner profile](../../skills/_shared/pi-pstack.md), verified dispatch and cross-vendor review. Deliver results immediately. A blocked check is not a pass. At any stage, investigate blockers or repeated lack of progress rather than retrying blindly.
 
 ## Blockers and amendments
 
@@ -85,9 +82,8 @@ flowchart TD
     Investigate -->|Need human direction| Ask[Notify user and wait]
     Ask -->|Direction received| Answer
     Investigate -->|Spec must change| Pause[Pause all work cooperatively]
-    Pause -->|Pi| Interrupt[Owner interrupts workers and checks process termination]
-    Pause -->|Claude Code| Root[Root stops any remaining writer tasks by ID]
-    Interrupt & Root --> Safe{Every writer and subprocess confirmed stopped?}
+    Pause --> Interrupt[Owner interrupts workers and checks process termination]
+    Interrupt --> Safe{Every writer and subprocess confirmed stopped?}
     Safe -->|No or unknown| Hold([Preserve work and reconcile detached workers])
     Safe -->|Yes| Save[Checkpoint, push and confirm before releasing workers]
     Save --> Feasible{Focused amendment preserves Epic intent?}
