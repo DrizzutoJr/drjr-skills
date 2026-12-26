@@ -57,12 +57,13 @@ flowchart TD
     Material -->|No| Save[Write and present the reviewed spec locally]
     Save --> File{User approves file?}
     File -->|No| Resolve
-    File -->|Yes| Share{Approve PR, Epic comment and Slack delivery?}
+    File -->|Yes| Share{Approve PR, Epic status, merge handoff and notices?}
     Share -->|No| Resolve[Ask what needs resolving if unclear]
     Resolve -->|Revise| Design
     Resolve -->|Stop| Local([Stop without publishing])
     Share -->|Yes| PR[Create or update and verify one PR]
-    PR -->|Open and ready for review| Posted{This PR revision recorded on the Epic?}
+    PR -->|Open and ready for review| Sync[Reconcile intake or blocker and optional merge handoff]
+    Sync --> Posted{This PR revision recorded on the Epic?}
     Posted -->|Missing initial publication| Raised[Append PR raised comment]
     Posted -->|Missing revision| Updated[Append new comment with change summary]
     Raised & Updated --> Comment[Verify Jira comment for this publication]

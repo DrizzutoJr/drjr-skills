@@ -10,7 +10,7 @@ Before asking the user, follow the [shared question guidance](../_shared/questio
 
 Create or refine a self-contained Jira Task that `implement-task` can implement and verify without the planning conversation. Use this path when **team review can wait for the implementation PR**. Related changes can travel together, including one change repeated across many services.
 
-Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval.
+Read references relative to this file only when you reach their step. Stop if a required reference is missing. Stay read-only until publication approval, except for [focused prerequisite reassessment](../_shared/planning.md#handle-a-blocker) on explicit request.
 
 1. **Start:** Follow [prerequisite and target checks](../_shared/planning.md) for **Task**. Apply the shared review timing and override rules. Offer `plan-epic` for decisions worth reviewing before coding.
 2. **Research:** [Coordinate isolated investigators](../_shared/research/orchestration.md). Complete Jira discovery and resolve overlap first. Then delegate the [existing work checks](../_shared/existing-work.md) for creates and updates. Resolve conflicts before broader research. Automatically use `lookup-decision-records` as directed there and keep research focused on the affected behavior, implementation patterns, constraints, dependencies, edge cases and verification coverage needed to establish acceptance criteria.
@@ -20,7 +20,7 @@ Read references relative to this file only when you reach their step. Stop if a 
 
 ## Ready for implementation
 
-Could a fresh agent implement and verify the change using just the issue and repository, without a spec, the planning conversation or another substantive requirements question?
+Once any named start prerequisites are met, could a fresh agent implement and verify the change using just the issue and repository, without a spec, the planning conversation or another substantive requirements question? A complete plan can be published as `blocked`; missing decisions are not delegated by moving it there.
 
 - Establish the current and desired behavior, why it matters, what must stay unchanged, and relevant edge cases or dependencies.
 - Include enough verified technical context to remove ambiguity. Let the implementer choose routine steps. Specify an approach or sequence only when it matters for correctness, safety or an explicit decision.

@@ -1,0 +1,64 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "name": "drjr @@projectKey@@ @@repository@@: @@issueType@@ @@kind@@ merged",
+      "description": "@@issueType@@ @@from@@ -> @@to@@ only for an armed @@kind@@ PR. Confirm single-project scope, actor, GitHub access and workflow guards before enabling.",
+      "state": "DISABLED",
+      "actor": {"type": "ACCOUNT_ID", "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"},
+      "projects": [{"projectId": "@@projectId@@", "projectTypeKey": "software"}],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "labels": [],
+      "tags": [{"tagType": "USES_DEVOPS_INTEGRATION", "tagValue": "PULL_REQUEST"}],
+      "trigger": {
+        "component": "TRIGGER",
+        "type": "devops.pr.event.trigger:merged",
+        "value": {"tagType": "USES_DEVOPS_INTEGRATION", "tagValue": "PULL_REQUEST"}
+      },
+      "components": [
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{pullRequest.url}}", "operator":"REGEX_MATCHES", "second":"@@prRegex@@"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{pullRequest.destinationBranch}}", "operator":"REGEX_MATCHES", "second":"@@baseRegex@@"}},
+        "@@issueGuards@@",
+        {
+          "component": "ACTION",
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://api.github.com/repos/@@repository@@/pulls/{{pullRequest.url.substringAfterLast(\"/\")}}",
+            "headers": [{"id":"_header_1", "name":"Accept", "value":"application/vnd.github+json", "headerSecure":false}],
+            "method": "GET",
+            "sendIssue": false,
+            "contentType": "empty",
+            "customBody": null,
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          }
+        },
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.status}}", "operator":"EQUALS", "second":"200"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.merged}}", "operator":"EQUALS", "second":"true"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.draft}}", "operator":"EQUALS", "second":"false"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.html_url}}", "operator":"REGEX_MATCHES", "second":"@@urlRegex@@"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.base.repo.full_name}}", "operator":"REGEX_MATCHES", "second":"@@repoRegex@@"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.head.repo.full_name}}", "operator":"REGEX_MATCHES", "second":"@@repoRegex@@"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.base.ref}}", "operator":"REGEX_MATCHES", "second":"@@baseRegex@@"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.head.ref}}", "operator":"REGEX_MATCHES", "second":"@@sourceRegex@@"}},
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.head.sha}}", "operator":"REGEX_MATCHES", "second":"(?-i)\\A{{issue.properties.drjrMerge.head}}\\z"}},
+        {"component":"ACTION", "type":"jira.issue.refresh.issue", "value":{}},
+        "@@issueGuards@@",
+        {"component":"CONDITION", "type":"jira.comparator.condition", "value":{"first":"{{webResponse.body.head.sha}}", "operator":"REGEX_MATCHES", "second":"(?-i)\\A{{issue.properties.drjrMerge.head}}\\z"}},
+        {
+          "component": "ACTION",
+          "type": "jira.issue.transition",
+          "schemaVersion": 11,
+          "value": {
+            "operations": [],
+            "advancedFields": null,
+            "sendNotifications": true,
+            "destinationStatus": {"type": "ID", "value": "@@destinationId@@"},
+            "transitionMatch": ""
+          }
+        }
+      ]
+    }
+  ]
+}

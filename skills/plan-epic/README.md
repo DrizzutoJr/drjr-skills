@@ -21,7 +21,7 @@ set up each account by hand, which delays onboarding.
 
 ### Refine an existing Epic
 
-A Jira key or URL is enough. Only Epics in the configured project's **To Do** status category can be updated.
+A Jira key or URL is enough. Only Epics in the configured project's **To Do** status category can have their planning fields updated. Publication normally leaves the Epic in the mapped intake state (Human Needed). Use `create-epic-spec` to reassess Epic blockers. A pre-start block in In Progress still prevents planning edits.
 
 ```text
 /skill:plan-epic HOM-123

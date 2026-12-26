@@ -1,0 +1,14 @@
+{
+  "name": "DRJR six-state workflow",
+  "issueTypes": ["Epic", "Task"],
+  "initial": "needs-planning",
+  "transitions": "GLOBAL",
+  "states": [
+    {"key": "needs-planning", "name": "Human Needed", "statusCategory": "TODO"},
+    {"key": "blocked", "name": "Not Ready", "statusCategory": "TODO"},
+    {"key": "ready", "name": "Ready", "statusCategory": "TODO"},
+    {"key": "implementing", "name": "In Progress", "statusCategory": "IN_PROGRESS"},
+    {"key": "in-review", "name": "Review", "statusCategory": "IN_PROGRESS"},
+    {"key": "done", "name": "Done", "statusCategory": "DONE"}
+  ]
+}

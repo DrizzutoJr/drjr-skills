@@ -1,0 +1,32 @@
+{
+  "projectKey": "OPS",
+  "projectId": "10042",
+  "repository": "example/app",
+  "approvalBranch": "release/next",
+  "specBranch": "<EPIC_ID>/epic-spec-proposal",
+  "implementationBranch": "<EPIC_ID>/implementation",
+  "types": {
+    "Epic": {
+      "id": "10001",
+      "statuses": {
+        "needs-planning": "10100",
+        "blocked": "10101",
+        "ready": "10102",
+        "implementing": "10103",
+        "in-review": "10104",
+        "done": "10105"
+      }
+    },
+    "Task": {
+      "id": "10002",
+      "statuses": {
+        "needs-planning": "10200",
+        "blocked": "10201",
+        "ready": "10202",
+        "implementing": "10203",
+        "in-review": "10204",
+        "done": "10205"
+      }
+    }
+  }
+}

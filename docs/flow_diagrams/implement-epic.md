@@ -28,7 +28,8 @@ flowchart TD
     Check -->|Yes| Recheck{Still safe to start?}
     Recheck -->|State changed| State
     Recheck -->|Yes| Claim[Add epic-started and create isolated branch and worktree from pinned revision]
-    Claim --> Post[Comment on Epic and start private Slack thread]
+    Claim --> Status[Reconcile implementing after confirming ownership]
+    Status --> Post[Comment on Epic and start private Slack thread]
     Post --> Run([Enter implementation loop])
 ```
 
@@ -58,7 +59,7 @@ flowchart TD
     Verify -->|Yes| Current{Same verified head and spec?}
     Current -->|No| Validate
     Current -->|Yes| Ready[Refresh description and mark ready for review]
-    Ready --> Publish[Recheck head before each action: Jira labels, completion comment, Slack announcement and private reply]
+    Ready --> Publish[Recheck head before each action: Jira labels, Review status, optional merge handoff, completion comment and Slack deliveries]
     Publish -->|Partial| Retry[Check receipts and retry only missing deliveries for the verified head]
     Retry -->|Same head| Publish
     Ready & Publish & Retry -->|Head changed| Recover{Can we restore and confirm the same PR in draft?}
@@ -101,4 +102,4 @@ flowchart TD
     Rejected -->|No| Ask
 ```
 
-A human wait has no approval deadline. Recover from interruptions using existing Git, GitHub, Jira, Slack and harness state; never start a second writer or recreate a confirmed PR.
+A human wait has no approval deadline. Keep implementation ownership and status during pauses. [Discard](../../skills/_shared/jira-status.md#discard-an-implementation) requires an explicit choice and retirement of active work. Recover from interruptions using existing Git, GitHub, Jira, Slack and harness state; never start a second writer or recreate a confirmed PR.

@@ -18,7 +18,8 @@ flowchart TD
     Pi -->|No or deferred| Specs
     Models --> Specs["Confirm spec directory, branch patterns,<br/>approval branch and Slack channel"]
     Specs --> Probe["Read-only Jira, Slack, GitHub and web checks<br/>for authorized targets"]
-    Probe --> Sources["Report gaps and duplicate sources<br/>Defer only dependent edits"]
+    Probe --> Map["Check Epic and Task statuses separately<br/>Confirm lifecycle mappings or opt-outs; offer optional admin guides"]
+    Map --> Sources["Report gaps and duplicate sources<br/>Defer only dependent edits"]
 
     Sources --> Rule["Set AGENTS.md rules for reading drjr.md<br/>and delegating decision record access"]
     Rule --> Ready{"Any confirmed changes?"}

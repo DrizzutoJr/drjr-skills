@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Implement an Epic
 
-You are the orchestrator, not the implementer. Run unattended within one repository. Invocation authorizes this workflow's branch, PR, Jira and Slack operations through configured, permitted methods; it doesn't grant missing permissions. Ask only at the gates below or when blocked, following the [shared question guidance](../_shared/questions.md). Resolve references relative to this file. Stop if required instructions are missing.
+You are the orchestrator, not the implementer. Run unattended within one repository. Invocation authorizes this workflow's branch, PR, Jira label, comment, lifecycle and optional merge-handoff writes, and Slack operations through configured, permitted methods; it doesn't grant missing permissions. Ask only at the gates below or when blocked, following the [shared question guidance](../_shared/questions.md). Resolve references relative to this file. Stop if required instructions are missing.
 
 ## 1. Check and start
 
 Require Pi and follow the [Pi execution reference](harnesses/pi.md) throughout. Stop before starting work on any other harness or if required capabilities are missing. The reference governs execution, not scope or approval.
 
-Follow [check, start and resume](start.md) before dispatching engineering work. On resume, enter the first unfinished step, not necessarily step 2. Use [publication](publication.md) for every external delivery. Never merge, deploy, change Jira workflow status, monitor CI or handle human feedback after handoff.
+Follow [check, start and resume](start.md) before dispatching engineering work. On resume, enter the first unfinished step, not necessarily step 2. Use [publication](publication.md) for every external delivery. Never merge, deploy, monitor CI or handle human feedback after handoff. Only the orchestrator may [apply a routine Jira event](../_shared/jira-status.md#apply-one-event). A wait never releases ownership. [Discard](../_shared/jira-status.md#discard-an-implementation) requires an explicit disposition.
 
 ### Dispatch phase agents
 

@@ -45,12 +45,13 @@ flowchart TD
     Grill -->|Reassess after each answer| Assess
     Ready -->|Yes| Draft["Draft: Plan verification and fill the Epic template"]
 
-    Draft --> Preview["Show the full Epic and Jira fields. Ask for approval."]
+    Draft --> Preview["Show the full Epic, mapped status and Jira fields. Ask for approval."]
     Preview -->|User requests changes| Draft
     Preview -->|User approves| Recheck{"Still eligible and no new conflicts?"}
     Recheck -->|No or uncertain| Pause
     Recheck -->|Yes| Save["Publish: Create or update the Epic in Jira"]
-    Save -->|Saved fields confirmed| Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
+    Save -->|Saved fields confirmed| Status[Reconcile intake for specification, not implementation readiness]
+    Status --> Record["create-decision-record: Skip if duplicates can't be ruled out.<br/>Ask before saving a new qualifying choice."]
     Record --> Learn["For reusable feedback, offer a compact guideline update with separate approval"]
     Learn --> Key["Return the linked Epic key and title"]
     Key -.->|Handoff only| Next(["Direct user to create-epic-spec in a new session, then stop"])

@@ -2,13 +2,17 @@
 
 Ask the blocked agent for the requirement, observed obstacle, attempted approaches and what would unblock it. Answer from confirmed context first. If needed, use the [standard dispatch](SKILL.md#dispatch-phase-agents) for a [read-only investigator](agents/investigation.md). Supply the focused question, affected requirement, observations, prior attempts and authorized project resources. Handle decision questions separately through [dedicated lookup](../_shared/decision-records.md). Return a supported answer directly to the blocked agent. Don't turn difficulty, a preferred design or missing access into a requirement change. For unresolved access or authority, explain the required action and wait.
 
+## Jira status
+
+Keep the issue in `implementing` during pauses, human waits, verification problems, investigations and amendments. Explain the obstacle, impact and resolution criteria in the appropriate [notices](publication.md#blockers). Preserve ownership, lifecycle labels and resume gates. A status change or merged amendment alone doesn't clear other impediments. Recheck before resuming. Only a verified handoff or [explicit discard](../_shared/jira-status.md#discard-an-implementation) releases implementation ownership.
+
 ## Pause before changing requirements
 
 If a spec change is necessary, pause **all** implementation, validation, review and verification. Follow the selected execution reference's **Pause** procedure. Request native Pause Safely and a worker-by-worker stop report. Don't cancel the owner as a shortcut. Confirm every writer has stopped, including detached workers and their write-capable processes. If uncertain, [recover supervision](start.md#resume) before proceeding.
 
 Use the last integrated state if the owner has finished. Integrate recoverable work, retain the blocking evidence and remaining work, and commit and push scoped progress to the implementation branch. You own the push. Verify the remote checkpoint before releasing agents or temporary checkouts. Preserve work on failure; don't open an amendment against a stale checkpoint.
 
-Favor a focused amendment even across several sections. Only if the original Epic outcome is no longer reasonably achievable this way, [notify Jira and the user](publication.md#blockers), recommend revisiting `create-epic-spec` and end the run with work preserved. Don't launch a redesign or discard the implementation.
+Favor a focused amendment even across several sections. Only if the original Epic outcome is no longer reasonably achievable this way, [notify Jira and the user](publication.md#blockers), recommend a confirmed discard for redesign and preserve the checkpoint. Until disposition is confirmed leave the issue implementing. Don't launch a redesign or discard the implementation.
 
 ## Propose one amendment
 
@@ -30,4 +34,4 @@ On pickup, confirm both notices were delivered and repair only missing ones. Use
 1. Fetch and pin the remote implementation tip. Confirm it includes the amendment PR's actual merge result, including for squash or rebase. Reconcile any unrelated changes before proceeding.
 2. Require the owned implementation worktree, expected checked-out branch, no active writers and a clean tree. If behind, fast-forward **only** to the pinned SHA (`git merge --ff-only --no-overwrite-ignore <sha>` in that worktree). If dirty, ahead, divergent or uncertain, preserve the work and reconcile before retrying. Never reset, overwrite edits or create a merge commit.
 3. Confirm local HEAD and the current remote tip both equal the pinned SHA. Recheck path safety and read the **actual merged spec** at that revision. Verify the working copy matches it. If the tip moved, repeat reconciliation. Reassess ordering, completed work, review exclusions and verification selection. Discard stale results.
-4. Remove the amendment worktree only if owned, clean, safely incorporated and pushed. Notify the user and use native Session Pickup with a [fresh owner](SKILL.md#2-implement) and the confirmed revision. Don't resume stale workers. No new resume prompt within the active run.
+4. Remove the amendment worktree only if owned, clean, safely incorporated and pushed. Recheck [Jira status](#jira-status) and remaining impediments. Once clear, notify the user and use native Session Pickup with a [fresh owner](SKILL.md#2-implement) and the confirmed revision. Don't resume stale workers. No new resume prompt within the active run.

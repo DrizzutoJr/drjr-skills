@@ -20,7 +20,7 @@ retention to 90 days in development. Leave staging and production alone.
 
 ### Refine an existing Task
 
-A Jira key or URL is enough. Only Tasks in the configured project's **To Do** status category can be updated.
+A Jira key or URL is enough. Only Tasks in the configured project's **To Do** status category can have their planning fields updated. Publication includes the mapped Ready or Not Ready outcome. To [reassess](../_shared/planning.md#handle-a-blocker) without replanning, give the Task key and evidence that a prerequisite has cleared. A pre-start block in In Progress still prevents planning edits.
 
 ```text
 /skill:plan-task https://example.atlassian.net/browse/HOM-456
@@ -48,4 +48,4 @@ Review the complete [Task draft](examples.md) and proposed Jira fields. Check ea
 
 A [decision lookup](../lookup-decision-records/README.md) runs automatically during research. After publication, the planner asks separately before [recording a lasting choice](../create-decision-record/README.md). Declining leaves the published Task intact.
 
-Keep the Jira key and start a **new session** for implementation. The planned `implement-task` skill will use that key to begin work.
+Keep the Jira key. Once start prerequisites are satisfied, start a **new session** for implementation. The planned `implement-task` skill will use that key to begin work.
